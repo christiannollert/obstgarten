@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Obstgarten-Kalender</title>
+<meta name="description" content="Pflege- und Erntekalender für Obstbäume und Beerensträucher im eigenen Garten: was gerade zu tun ist, mit Anleitung, Quellen und Erinnerung im Kalender.">
+<meta name="theme-color" content="#F4F5EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111612" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<script>/* Samsung Internet soll die App nicht selbst installieren, siehe Fußzeile */if(/SamsungBrowser/i.test(navigator.userAgent))document.querySelector('link[rel="manifest"]').remove();</script>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Obstgarten">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: Kopf mit Ortssuche, darunter Hauptspalte (Aufgaben nach Fälligkeit) + Seitenspalte (Standort, Mein Garten), dann Jahresplan über die volle Breite.
+   Farben und Schriften wie Saisonobst, eigener Akzent (Grün statt Violett). */
+:root{
+  --paper:#F4F5EE; --surface:#FFFFFF; --ink:#1F2A22; --muted:#5B6A60; --line:#D9DFD2;
+  --accent:#2F6A45; --accent-soft:#E3EFE5; --on-accent:#FFFFFF;
+  --t-schnitt:#8A5A2B; --t-pflege:#2C7A8C; --t-kontrolle:#B0452F; --t-ernte:#4F8F2E; --t-winterschutz:#5268A8;
+  --empty:#E8ECE3; --warn:#9A5B12; --warn-soft:#FBF0DD;
+  --f-display:"Alegreya", Georgia, "Times New Roman", serif;
+  --f-body:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111612; --surface:#19201B; --ink:#E4EBE3; --muted:#9AA79C; --line:#2C362E;
+  --accent:#7CC596; --accent-soft:#203A2A; --on-accent:#0F1C14;
+  --t-schnitt:#D19A62; --t-pflege:#5FB4C7; --t-kontrolle:#E57E66; --t-ernte:#8DC86A; --t-winterschutz:#93A6E0;
+  --empty:#222A24; --warn:#E0A75A; --warn-soft:#2E2414; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#111612; --surface:#19201B; --ink:#E4EBE3; --muted:#9AA79C; --line:#2C362E;
+  --accent:#7CC596; --accent-soft:#203A2A; --on-accent:#0F1C14;
+  --t-schnitt:#D19A62; --t-pflege:#5FB4C7; --t-kontrolle:#E57E66; --t-ernte:#8DC86A; --t-winterschutz:#93A6E0;
+  --empty:#222A24; --warn:#E0A75A; --warn-soft:#2E2414; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 48px}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Kopf */
+.masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 40px;align-items:end;padding-block:36px 20px}
+.brand h1{font-size:clamp(2.3rem,5vw,3.4rem);font-weight:800;letter-spacing:-.01em}
+.brand h1 b{color:var(--accent);font-weight:inherit}
+.brand p{margin:6px 0 0;font-size:1.1rem;color:var(--muted);max-width:42ch}
+.search{position:relative;display:flex;flex-direction:column;gap:6px}
+.search label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.search-row{display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);font-size:1.05rem}
+.search input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{border:0;border-radius:var(--r);padding:12px 16px;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.small{padding:7px 12px;font-size:.92rem}
+.hint{font-size:.85rem;color:var(--muted);min-height:1.3em}
+.hint.err{color:var(--warn)}
+.suggest{position:absolute;top:100%;left:0;right:0;z-index:20;margin:4px 0 0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 30px rgba(0,0,0,.14);max-height:320px;overflow:auto}
+.suggest li{padding:8px 10px;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.suggest li[aria-selected="true"],.suggest li:hover{background:var(--accent-soft)}
+.suggest small{color:var(--muted);white-space:nowrap}
+
+/* Zusammenfassung */
+.summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-block:20px 8px}
+.summary h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700}
+.title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.counts{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted)}
+.counts b{color:var(--ink);font-size:1.15rem}
+.counts button{border:0;background:none;padding:0;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.counts button:hover{color:var(--ink);text-decoration-color:var(--accent)}
+.linkbtn{display:none;border:0;background:none;padding:6px 0;color:var(--accent);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding-block:6px 4px}
+.example{margin:8px 0 0;padding:10px 14px;border-left:4px solid var(--warn);background:var(--warn-soft);border-radius:8px;font-size:.93rem}
+
+/* Haupt-Layout */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;padding-top:12px}
+.group{display:flex;flex-direction:column;gap:10px;padding-bottom:26px;scroll-margin-top:12px}
+.group-head{display:flex;align-items:center;gap:10px}
+.group-head h3{font-size:1.35rem}
+.group-head h3:focus{outline:none}
+.group-head .count{font-size:.9rem;color:var(--muted)}
+.group p.empty{margin:0;color:var(--muted)}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+/* Aufgabenzeile: Farbleiste nach Art der Arbeit, Text, Erledigt-Knopf. Höchstens 72 px am Handy (Kriterium 15). */
+.task{display:grid;grid-template-columns:5px 44px minmax(0,1fr) auto;align-items:center;gap:0 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 8px 8px 0;overflow:hidden}
+.task:hover{border-color:var(--accent)}
+.task .bar{align-self:stretch;margin-block:-8px;background:var(--tc)}
+.task-img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--empty);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;color:var(--muted)}
+.task-open{border:0;background:none;padding:2px 0;text-align:left;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:1px}
+.task-name{font-weight:700;font-size:1.02rem;line-height:1.25}
+.task-meta{font-size:.86rem;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-meta .typ{color:var(--tc);font-weight:700}
+.check{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;color:transparent;flex:none}
+.check:hover{border-color:var(--accent)}
+.check svg{width:20px;height:20px}
+.check[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.task.done .task-name{text-decoration:line-through;text-decoration-color:var(--muted)}
+.task.done{opacity:.72}
+.t-schnitt{--tc:var(--t-schnitt)} .t-pflege{--tc:var(--t-pflege)} .t-kontrolle{--tc:var(--t-kontrolle)} .t-ernte{--tc:var(--t-ernte)} .t-winterschutz{--tc:var(--t-winterschutz)}
+.more{border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;padding:6px 0;text-align:left}
+
+/* Erste Schritte: Pflanzen antippen */
+.start{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.start h3{font-size:1.4rem;margin-bottom:4px}
+.start p{margin:0 0 14px;color:var(--muted)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pick button{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--paper);border-radius:var(--r);padding:6px 10px 6px 6px;cursor:pointer;text-align:left;font-weight:500;line-height:1.2;min-height:48px}
+.pick button img,.pick .mono{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:none}
+.pick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.mono{display:grid;place-items:center;background:var(--empty);font-family:var(--f-display);font-weight:700;color:var(--muted)}
+
+/* Seitenspalte */
+aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(env(safe-area-inset-top, 0px) + 16px);max-height:calc(100vh - env(safe-area-inset-top, 0px) - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+aside>*{flex:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h3{font-size:1.15rem;margin-bottom:10px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.panel-head h3{margin:0}
+.eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+.loc-name{font-family:var(--f-display);font-size:1.45rem;font-weight:700;line-height:1.2;margin:2px 0 2px}
+.loc-sub{font-size:.9rem;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fields label,.form label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);font-weight:700}
+.fields input,.fields select,.form input,.form select,.form textarea{padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-weight:400;font-size:.98rem;min-width:0;color:var(--ink)}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.93rem}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+.note{font-size:.85rem;color:var(--warn);margin:10px 0 0}
+.plants{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.plants li+li{border-top:1px solid var(--line)}
+.plants button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 0;cursor:pointer;text-align:left}
+.plants img,.plants .mono{width:32px;height:32px;border-radius:6px;object-fit:cover;flex:none}
+.plants .pn{font-weight:700;line-height:1.2}
+.plants .ps{display:block;font-size:.84rem;color:var(--muted);font-weight:400}
+.tools{display:flex;flex-direction:column;gap:8px}
+.tools p{margin:0;font-size:.86rem;color:var(--muted)}
+
+/* Jahresplan */
+.plan{padding-top:16px}
+.plan-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:12px}
+.plan-head h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--muted);margin:0;padding:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;background:var(--tc)}
+/* position:relative hält die unsichtbaren Zellentexte (.vh, absolut positioniert) in der Scrollbox, sonst wird die Seite am Handy breiter */
+.table-scroll{position:relative;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:720px}
+th,td{padding:0}
+thead th{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:10px 0 8px;text-align:center;border-bottom:1px solid var(--line)}
+thead th.sel{color:var(--accent)}
+th.rowh{position:sticky;left:0;z-index:2;background:var(--surface);text-align:left;padding:0 12px;width:200px;min-width:160px;border-right:1px solid var(--line)}
+thead th.rowh{z-index:3}
+th.rowh button{display:block;width:100%;border:0;background:transparent;padding:8px 0;cursor:pointer;text-align:left;font-weight:500;font-size:.95rem;color:var(--ink)}
+th.rowh button:hover{color:var(--accent)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--paper) 45%,transparent)}
+td.cell{padding:6px 2px;vertical-align:middle}
+td.cell.sel{background:var(--accent-soft)!important}
+.dots{display:flex;flex-direction:column;gap:2px}
+.dots i{display:block;height:5px;border-radius:2px;background:var(--tc)}
+
+/* Dialog */
+dialog{border:0;border-radius:14px;padding:0;max-width:min(580px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,12,.45)}
+.dlg{padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px}
+.dlg-head{display:flex;align-items:center;gap:12px}
+.dlg-head h2{font-size:1.6rem;flex:1}
+.dlg-img{order:-1;flex:none;width:64px;height:64px;border-radius:var(--r);object-fit:cover;background:var(--empty)}
+.close{border:0;background:var(--empty);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.2rem;line-height:1;flex:none}
+.dlg p{margin:0}
+.dlg h4{margin:0 0 4px;font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.dlg ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:999px;color:#fff;background:var(--tc)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill{color:#111}}
+:root[data-theme="dark"] .pill{color:#111}
+.src{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.src a{color:var(--accent);font-weight:700}
+.src span{display:block;color:var(--muted);font-size:.85rem}
+.foto-credit{margin:0;font-size:.78rem;color:var(--muted)}
+.foto-credit a{color:inherit}
+.atasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.atasks button{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 10px 7px 0;cursor:pointer;text-align:left;overflow:hidden}
+.atasks button i{align-self:stretch;margin-block:-7px;background:var(--tc)}
+.atasks small{color:var(--muted);white-space:nowrap}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .wide{grid-column:1 / -1}
+.form-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.danger{border:0;background:none;color:var(--warn);font-weight:700;cursor:pointer;padding:8px 0;text-decoration:underline}
+
+/* Methodik */
+.method{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.93rem}
+.method summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.method p{max-width:75ch}
+
+@media (max-width: 900px){
+  .masthead{grid-template-columns:1fr;padding-block:24px 16px}
+  .layout{grid-template-columns:1fr}
+  aside{position:static;max-height:none;overflow:visible}
+}
+@media (max-width: 560px){
+  .search-row{flex-wrap:wrap}
+  .search-row input{flex-basis:100%}
+  .search-row .btn{flex:1}
+  /* Mit gespeichertem Ort: Einleitung und Ortsfeld weg, die erste Aufgabe soll ohne Scrollen sichtbar sein */
+  .has-loc .masthead{padding-block:14px 8px;gap:10px}
+  .has-loc .brand h1{font-size:1.55rem}
+  .has-loc .brand p,.has-loc .search:not(.open){display:none}
+  .has-loc .linkbtn{display:inline-block}
+  .summary{padding-block:12px 4px}
+  .counts{gap:6px}
+  .counts b{font-size:1rem}
+  .counts button{border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:5px 11px;text-decoration:none}
+  .task{grid-template-columns:5px 40px minmax(0,1fr) auto;gap:0 10px;padding:6px 6px 6px 0}
+  .task .bar{margin-block:-6px}
+  .task-img{width:40px;height:40px}
+  .task-name{font-size:.98rem}
+  .task-meta{font-size:.82rem}
+  .form{grid-template-columns:1fr}
+  .dlg{padding:18px 16px 16px}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+/* App-Fassung: Fußzeile */
+.appfoot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.appfoot p{max-width:75ch;margin:.4em 0}
+.appfoot a{color:var(--accent)}
+.appfoot-links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.appfoot button{font:inherit;font-weight:700;color:var(--on-accent);background:var(--accent);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+.appfoot button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.appfoot #update{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;padding:10px 18px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+/* App-Fassung: Hinweis für Samsung Internet */
+.samsung{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--surface);font-size:.92rem}
+.samsung[hidden]{display:none}
+.samsung p{margin:0 0 .5em}
+.samsung .samsung-btns{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0}
+.samsung-btn{display:inline-block;font-weight:700;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}
+.samsung-zu{font:inherit;color:var(--muted);background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}
+.samsung-btn:focus-visible,.samsung-zu:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="samsung" class="samsung" hidden>
+    <p><strong>Als App installieren?</strong> Im Samsung-Browser blockiert Google Play Protect die Installation oft als „Unsichere App“. Öffne die Seite dafür in Chrome. Ohne Installation funktioniert hier alles.</p>
+    <p class="samsung-btns"><a id="inchrome" class="samsung-btn" href="#">In Chrome öffnen</a><button type="button" id="samsung-zu" class="samsung-zu">Nicht mehr anzeigen</button></p>
+  </div>
+  <header class="masthead">
+    <div class="brand">
+      <h1>Obstgarten-<b>Kalender</b></h1>
+      <p>Was an deinen Obstbäumen und Beerensträuchern gerade zu tun ist: schneiden, pflegen, kontrollieren, ernten.</p>
+    </div>
+    <div class="search" id="ortsuche">
+      <label for="q">Dein Garten liegt in</label>
+      <div class="search-row">
+        <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Ort, PLZ oder Koordinaten (48.1, 11.6)"
+               role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+        <button class="btn" id="go" type="button">Übernehmen</button>
+        <button class="btn ghost" id="geo" type="button" hidden>Mein Standort</button>
+      </div>
+      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+      <div class="hint" id="hint" aria-live="polite">Der Ort verschiebt Blüte, Ausdünnen und Ernte. Zum Beispiel „Freiburg“, „95028“ oder „Linz“.</div>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="title-row"><h2 id="title">Im Garten zu tun</h2><button type="button" class="linkbtn" id="ortbtn" aria-expanded="false" aria-controls="ortsuche">Ort ändern</button></div>
+    <div class="counts num" id="counts"></div>
+  </section>
+  <div id="beispiel"></div>
+
+  <div class="layout">
+    <main id="main"></main>
+    <aside>
+      <section class="panel" id="garten"></section>
+      <section class="panel" id="erinnern">
+        <h3>Erinnerungen</h3>
+        <div class="tools">
+          <button type="button" class="btn" id="ics">In Kalender übernehmen</button>
+          <p>Lädt alle Aufgaben der nächsten zwölf Monate als Kalenderdatei (.ics) mit Erinnerung um 8 Uhr. Öffne sie mit deiner Kalender-App. Wenn sich dein Garten ändert, einfach neu übernehmen.</p>
+        </div>
+      </section>
+      <section class="panel" id="profile"></section>
+      <section class="panel">
+        <h3>Sichern</h3>
+        <div class="tools">
+          <p>Dein Garten ist nur auf diesem Gerät gespeichert. Sichere ihn als Datei, um ihn auf ein anderes Gerät mitzunehmen.</p>
+          <div class="toolbar"><button type="button" class="btn ghost small" id="export">Garten sichern</button><button type="button" class="btn ghost small" id="import">Sicherung einlesen</button></div>
+          <input type="file" id="importfile" accept=".json,application/json" hidden>
+          <p id="sicherung-status" role="status"></p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="plan" id="plan" hidden>
+    <div class="plan-head">
+      <div>
+        <div class="eyebrow">Jahresplan</div>
+        <h2>Dein Garten über das Jahr</h2>
+      </div>
+      <ul class="legend" id="legend"></ul>
+    </div>
+    <div class="table-scroll"><table id="plantab"></table></div>
+  </section>
+
+  <details class="method">
+    <summary>Woher die Termine kommen</summary>
+    <p>Jede Aufgabe stammt aus Merkblättern und Ratgebern öffentlicher Fachstellen, etwa der Bayerischen Gartenakademie, der Landwirtschaftskammern oder der Gartenakademien der Länder. Die Quellen stehen in der Detailansicht jeder Aufgabe. Die Texte sind eigene Zusammenfassungen, keine Zitate. Wo eine Quelle beschreibt, was zu tun ist, aber keinen Termin nennt (etwa „nach der Ernte“ oder „wenn die Knospen schwellen“), ist das Zeitfenster daraus abgeleitet. Sortenzeiten stammen meist aus Sortenlisten, die nur den Reifebeginn nennen, ihr Ende ist geschätzt.</p>
+    <p>Die Zeitfenster gelten zunächst für ein mittleres Klima in Deutschland (etwa München oder Leipzig im Flachland, Apfelblüte Ende April bis Anfang Mai). Termine, die der Natur folgen, also Blüte, Fruchtentwicklung und Ernte, verschiebt die App für deinen Ort: Sie rechnet aus Breitengrad und Höhe einen „effektiven Breitengrad“. 122 Höhenmeter wirken etwa wie ein Breitengrad weiter nördlich, warme Lagen wie Weinbaugebiete rechnet sie 1,5 Grad wärmer. Je Grad verschiebt sich ein Termin um etwa 3 Tage, höchstens um 40 Tage. Winterschnitt und andere Arbeiten nach dem Kalender bleiben, wo sie sind. Dasselbe Modell nutzt die App Saisonobst.</p>
+    <p>Das Pflanzjahr entscheidet über den Schnitt: In den ersten drei Standjahren zeigt die App den Erziehungsschnitt, danach den Erhaltungsschnitt. Ohne Pflanzjahr gilt die Pflanze als eingewachsen. Bei der Ernte zählt die Sorte, wenn sie bekannt ist.</p>
+    <p>Pflanzenschutz: Die App nennt Kontrollen, vorbeugende und mechanische Maßnahmen. Pflanzenschutzmittel nennt sie nicht, weil sich Zulassungen ändern. Bei starkem Befall hilft die Pflanzenschutzberatung deines Bundeslands.</p>
+    <p>Grenzen: Wetter verschiebt alles von Jahr zu Jahr um ein bis zwei Wochen. Schau deshalb auf deine Pflanzen, die App gibt nur den Rahmen vor.</p>
+  </details>
+  <footer class="appfoot">
+    <p><strong>Ohne Gewähr:</strong> Die Termine stammen aus Fachquellen und einem einfachen Klimamodell. Wetter, Sorte und Lage verschieben sie von Jahr zu Jahr. Schau auf deine Pflanzen.</p>
+    <p>Online-Ortssuche: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), Ortsdaten von <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0). Schriften: Alegreya und Alegreya Sans (SIL Open Font License), lokal eingebunden. Fotos: Wikimedia Commons, Urheber und Lizenzen im Bildnachweis. Schwester-App: <a href="../saisonobst/">Saisonobst &amp; -gemüse vor Ort</a>.</p>
+    <p class="appfoot-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="bildnachweis.html">Bildnachweis</a><button type="button" id="install" hidden>App installieren</button><span id="appstate" aria-live="polite"></span></p>
+    <button type="button" id="update" hidden>Neue Version da: jetzt neu laden</button>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="dlg" id="dlg-body"></div></dialog>
+
+<script>
+"use strict";
+/* ---------- Kalender-Grundlagen ---------- */
+const MONTHS=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const MSHORT=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+const MD=[31,28,31,30,31,30,31,31,30,31,30,31];
+const CUM=[0,31,59,90,120,151,181,212,243,273,304,334];
+const REF=51.5;
+const mod=x=>((Math.round(x)%365)+365)%365;
+const d0=s=>{const [m,d]=s.split("-").map(Number);return CUM[m-1]+d-1;};
+const inRange=(d,a,b)=>mod(d-a)<=mod(b-a);
+function monthOf(d){d=mod(d);let m=11;while(CUM[m]>d)m--;return m;}
+function fmt(d){d=mod(d);const m=monthOf(d);const day=d-CUM[m]+1;return (day<=10?"Anfang ":day<=20?"Mitte ":"Ende ")+MONTHS[m];}
+
+/* ---------- Inhalte: erzeugt von tools/inhalte.mjs aus inhalte/*.json, nicht von Hand ändern ---------- */
+/* @@INHALTE-ANFANG@@ */
+const KATALOG=[
+{"id":"apfel","n":"Apfel","bot":"Malus domestica","typ":"baum","kurz":"Robuster Gartenbaum; im Hausgarten schorfarme Sorten auf schwacher Unterlage.","aufgaben":[{"id":"erziehungsschnitt","typ":"schnitt","n":"Erziehungsschnitt junger Bäume","f":["02-01","04-10"],"ph":0,"bis":3,"kurz":"Krone aus Mitte und drei bis vier Leitästen aufbauen","schritte":["Drei bis vier rundum verteilte, in der Höhe versetzte Seitentriebe als Leitäste wählen","Konkurrenztriebe sowie steil oder nach innen wachsende Triebe am Ansatz entfernen","Leitäste um etwa ein Drittel einkürzen, sodass ihre Spitzen auf einer Höhe enden","Immer knapp über einer nach außen zeigenden Knospe schneiden","Mitteltrieb beim Pflanzschnitt rund 30 cm über den Enden der Leitäste anschneiden","Leitäste schräg binden, etwa 60° zur Senkrechten, nicht waagerecht","Bei Spindelbäumen Mitte nicht kürzen, nur Seitentriebe flacher stellen"],"warum":"Gut verteilte, nicht zu steile Leitäste brechen später unter der Fruchtlast nicht aus, und eine lockere Krone trocknet schneller ab.","q":["kern-lfulg-schnitt-apfel","kern-lwg-winterschnitt-apfel","kern-lfulg-pflanzschnitt"]},{"id":"erhaltungsschnitt","typ":"schnitt","n":"Erhaltungsschnitt im Spätwinter","f":["01-15","04-10"],"ph":0,"ab":4,"kurz":"Fruchtholz verjüngen, Krone licht halten","schritte":["Abgetragene, nach unten hängende Fruchtäste auf einen jungen, nach außen stehenden Trieb ableiten","Steile, kräftige Triebe entfernen oder flach stellen, Konkurrenz- und Innentriebe herausnehmen","Zu dicht stehende, sich reibende, kranke und abgestorbene Äste entfernen","Weiß bepuderte Triebspitzen mit Mehltau abschneiden","Auf Astring schneiden, keine Stummel stehen lassen","Starkwüchsige Bäume nur schwach schneiden, sehr starken Rückschnitt auf mehrere Jahre verteilen"],"warum":"Der Apfel trägt am besten an jungem Holz; regelmäßiges Erneuern hält Ertrag und Fruchtqualität, eine lichte Krone mindert Krankheiten.","q":["kern-lfulg-schnitt-apfel","kern-lwg-winterschnitt-apfel","kern-lfl-kernobst"]},{"id":"sommerschnitt","typ":"schnitt","n":"Sommerschnitt nach Triebabschluss","f":["08-20","09-05"],"ph":1,"ab":4,"kurz":"Schattende Wassertriebe entfernen, damit die Äpfel Licht bekommen","schritte":["Abwarten, bis die Triebe nicht mehr weiterwachsen","Wasserschosse und dichte Neutriebe entfernen, die Früchte beschatten","Günstig stehende junge Triebe als künftiges Fruchtholz stehen lassen","Aufwand lohnt vor allem bei Bäumen bis etwa 3 m Höhe"],"warum":"Mehr Licht in der Krone verbessert Färbung und Geschmack der Äpfel.","q":["kern-lfulg-schnitt-apfel","kern-lfulg-sommerschnitt"]},{"id":"duengen","typ":"pflege","n":"Düngen und Baumscheibe mulchen","f":["03-20","04-15"],"ph":0,"kurz":"Kompost und etwas Hornmehl auf die Baumscheibe","schritte":["Baumscheibe von etwa 1 m Durchmesser von Gras freihalten","Rund 4 l reifen Kompost auf der Baumscheibe verteilen","Dazu 70 bis 100 g Hornmehl je Baum leicht einarbeiten","Junge Bäume: 1 bis 1,5 l Kompost und etwa 10 g Hornmehl genügen","Baumscheibe über den Sommer mit organischem Material mulchen, bei Jungbäumen ohne frische Holzhäcksel","Alle vier bis fünf Jahre eine Bodenprobe untersuchen lassen"],"warum":"Obstbäume brauchen nur mäßig Stickstoff; zu viel davon führt zu weichem Holz, mehr Schädlingen und weniger Blüten.","q":["kern-lwg-duengung"]},{"id":"giessen","typ":"pflege","n":"Gießen bei Trockenheit","f":["05-15","08-31"],"ph":0,"kurz":"Nach zwei Wochen ohne Regen durchdringend gießen","schritte":["Gießen, wenn etwa zwei Wochen kein nennenswerter Regen gefallen ist","Junge oder schwachwüchsige Bäume mit 20 bis 30 l je Gabe versorgen","Große, alte Bäume nur in langen Trockenphasen gießen, dann 50 bis 70 l je Baum","Einmal kräftig statt täglich wenig wässern","In den ersten zwei bis drei Standjahren besonders auf Wasser achten","Ohne Fruchtbehang oder nach der Ernte weniger gießen"],"warum":"Bäume auf schwachen Unterlagen haben wenig Wurzelraum und leiden früh unter Trockenheit; Wasser macht zudem Nährstoffe verfügbar.","q":["kern-lwg-bewaesserung"]},{"id":"ausduennen","typ":"pflege","n":"Früchte ausdünnen","f":["06-01","06-30"],"ph":1,"kurz":"Nach dem Junifruchtfall überzählige Jungfrüchte entfernen","schritte":["Nach dem natürlichen Junifruchtfall den Behang prüfen","Je Meter Fruchtast sechs bis acht Äpfel lassen, also etwa alle 12 bis 15 cm einen","Je Büschel höchstens zwei, bei großfrüchtigen Sorten höchstens drei Früchte lassen","Schiefe, kleine und angebohrte Früchte zuerst entfernen","Mit spitzer Schere schneiden, Früchte nicht durch die Krone fallen lassen","Junge Bäume begrenzen: Pflanzjahr bis 2, zweites Jahr bis 15, drittes Jahr bis 50 Früchte"],"warum":"Weniger Früchte werden größer, färben besser aus und schmecken besser; zeitiges Ausdünnen mildert den Ertragseinbruch im Folgejahr.","q":["kern-lfulg-ausduennung","kern-lwg-apfelsorten"]},{"id":"apfelwickler","typ":"kontrolle","n":"Apfelwickler eindämmen","f":["06-15","09-30"],"ph":1,"kurz":"Wellpappringe anlegen und wurmige Äpfel laufend absammeln","schritte":["Ab Mitte Juni einen leimfreien Wellpappring um den Stamm legen","Ring alle 14 Tage abnehmen, Raupen darin vernichten, Ring neu anbringen","Bis Mitte oder Ende September fortsetzen","Äpfel mit Bohrloch und Kotkrümeln laufend pflücken oder vom Boden auflesen","Befallene Früchte über die Biotonne entsorgen","Nistkästen für Meisen aufhängen"],"warum":"Die Raupen fressen sich bis ins Kerngehäuse; in zwei Generationen pro Jahr wächst der Befall, wenn man nicht laufend eingreift.","q":["kern-lwg-apfelwickler","kern-lfl-kernobst"]},{"id":"herbsthygiene","typ":"kontrolle","n":"Herbsthygiene unter dem Baum","f":["09-15","11-30"],"ph":1,"kurz":"Mulch abräumen, Fallobst und Falllaub entfernen","schritte":["Ab September den Mulch von der Baumscheibe nehmen, damit Wühlmäuse keinen Unterschlupf finden","Fallobst und befallene Früchte regelmäßig auflesen und entsorgen","Nach dem Blattfall das Laub zusammenrechen und entfernen"],"warum":"Der Schorfpilz überwintert im alten Laub; wer es beseitigt, mindert den Befall im nächsten Jahr oft schon deutlich.","q":["kern-lfl-kernobst","kern-lwg-duengung","kern-lwg-apfelwickler"]},{"id":"ernte","typ":"ernte","n":"Äpfel ernten und einlagern","f":["09-01","10-20"],"ph":1,"kurz":"Pflückreif ernten, Lageräpfel knapp reif","schritte":["Reife prüfen: Grundfarbe wechselt von Grün nach Gelbgrün, Deckfarbe wird klar, Frucht duftet","Braune Kerne sind kein Reifezeichen","In mehreren Durchgängen im Abstand von 7 bis 10 Tagen nur reife Früchte pflücken","Sommer- und Herbstäpfel nicht zu spät ernten und bald essen","Nur einwandfreie Äpfel bei etwa 5 °C und hoher Luftfeuchte lagern","Lager regelmäßig auf Fäulnis und Stippe durchsehen"],"warum":"Nur zur richtigen Pflückreife geerntete Äpfel entwickeln ihren Sortengeschmack und halten im Lager lange.","q":["kern-lwg-apfelsorten","kern-lfulg-erntetermin","kern-rlp-apfelsorten"],"sorten":{"Discovery":["08-01","08-15"],"Gravensteiner":["08-20","08-31"],"Alkmene":["09-01","09-10"],"Santana":["09-01","09-15"],"Rubinola":["09-10","09-20"],"Berlepsch":["09-25","10-08"],"Roter Boskoop":["09-25","10-15"],"Topaz":["10-01","10-20"],"Florina":["10-01","10-10"],"Winterbanane":["10-10","10-20"]}}]},
+{"id":"birne","n":"Birne","bot":"Pyrus communis","typ":"baum","kurz":"Wärmebedürftiger als der Apfel und früher in Blüte; braucht warmen Platz.","aufgaben":[{"id":"erziehungsschnitt","typ":"schnitt","n":"Erziehungsschnitt junger Bäume","f":["02-01","04-10"],"ph":0,"bis":3,"kurz":"Mitte und drei bis vier gut verteilte Leitäste aufbauen","schritte":["Drei bis vier gleichmäßig um den Stamm verteilte Triebe als Leitäste wählen","Zu steile Leitäste vermeiden, sie können später unter Fruchtlast ausbrechen","Konkurrenztriebe sowie steil aufrecht und nach innen wachsende Triebe entfernen","Immer über einer nach außen zeigenden Knospe oder einem Außentrieb schneiden"],"warum":"Ein stabiler, lockerer Kronenaufbau trägt später die Früchte sicher und trocknet schnell ab, was Pilzkrankheiten vorbeugt.","q":["kern-lwg-winterschnitt-apfel","kern-lfulg-schnitt-apfel"]},{"id":"erhaltungsschnitt","typ":"schnitt","n":"Erhaltungsschnitt im Spätwinter","f":["01-15","04-10"],"ph":0,"ab":4,"kurz":"Krone auslichten, hängende Äste über Jungtriebe verjüngen","schritte":["Steil aufrecht und nach innen wachsende Triebe sowie Konkurrenztriebe entfernen","Herabgebogene, abgetragene Astteile bis auf einen kräftigen Jungtrieb am Bogenscheitel zurücknehmen","Starkwüchsige Bäume nur schwach schneiden","Auf Astring schneiden, keine Stummel stehen lassen"],"warum":"Birnen treiben stark am Scheitel gebogener Äste aus; diese Jungtriebe eignen sich gut, um die Krone zu verjüngen.","q":["kern-lwg-winterschnitt-apfel","kern-lfulg-schnitt-apfel"]},{"id":"sommerkorrektur","typ":"schnitt","n":"Konkurrenz- und Wassertriebe ausreißen","f":["06-10","07-15"],"ph":1,"kurz":"Unerwünschte Neutriebe um Sommeranfang noch grün ausreißen","schritte":["Bei Jungbäumen den Konkurrenztrieb neben der Stammverlängerung vorsichtig ausreißen","Neue Triebe am Stamm und steile, starke Triebe im Kronenkopf mit einem Ruck nach unten abreißen","Brauchbare Jungtriebe als künftiges Fruchtholz stehen lassen","Vor dem Verholzen der Triebe erledigen"],"warum":"Gerissene Wunden heilen schnell, und an der Ansatzstelle treiben weniger schlafende Augen neu aus als nach einem Winterschnitt.","q":["kern-lfulg-sommerschnitt"]},{"id":"duengen","typ":"pflege","n":"Düngen und Baumscheibe mulchen","f":["03-20","04-15"],"ph":0,"kurz":"Kompost und etwas Hornmehl auf die Baumscheibe","schritte":["Rund 4 l reifen Kompost auf der etwa 1 m breiten Baumscheibe verteilen","Dazu 70 bis 100 g Hornmehl je Baum leicht einarbeiten","Junge Bäume: 1 bis 1,5 l Kompost und etwa 10 g Hornmehl genügen","Baumscheibe über den Sommer mulchen und den Mulch ab September wegräumen"],"warum":"Mäßige Düngung hält den Baum im Gleichgewicht zwischen Triebwachstum und Fruchtbildung.","q":["kern-lwg-duengung"]},{"id":"giessen","typ":"pflege","n":"Gießen bei Trockenheit","f":["05-10","08-31"],"ph":0,"kurz":"Nach zwei Wochen ohne Regen durchdringend gießen","schritte":["Gießen, wenn etwa zwei Wochen kein nennenswerter Regen gefallen ist","Junge oder schwachwüchsige Bäume, etwa auf Quitte, mit 20 bis 30 l je Gabe versorgen","Große, alte Bäume nur in langen Trockenphasen gießen, dann 50 bis 70 l","Einmal kräftig statt täglich wenig wässern"],"warum":"Birnen auf schwacher Quittenunterlage haben einen kleinen Wurzelraum und brauchen in Trockenphasen Hilfe.","q":["kern-lwg-bewaesserung"]},{"id":"birnengitterrost","typ":"kontrolle","n":"Birnengitterrost kontrollieren","f":["05-20","07-31"],"ph":1,"kurz":"Orange Blattflecken prüfen und Wacholder in der Nähe kontrollieren","schritte":["Ab Ende Mai Blätter auf orange Flecken prüfen","Früh befallene Einzelblätter abzupfen","Wenige Flecken je Blatt hinnehmen, sie mindern den Ertrag kaum","Wacholder im Garten auf spindelförmige Verdickungen an Zweigen prüfen","Befallene Wacholderzweige großzügig herausschneiden","Keine anfälligen Wacholder neben Birnen pflanzen; heimischer Heidewacholder ist kein Wirt"],"warum":"Der Rostpilz wechselt zwischen Wacholder und Birne; stark befallene Blätter schwächen den ganzen Baum. Resistente Sorten gibt es nicht.","q":["kern-lwg-birnengitterrost","kern-lfl-kernobst","kern-lwg-birnensorten"]},{"id":"feuerbrand","typ":"kontrolle","n":"Auf Feuerbrand achten","f":["05-01","07-31"],"ph":1,"kurz":"Welke, schwarzbraune Triebspitzen erkennen und weit zurückschneiden","schritte":["Triebspitzen, Blüten und Blätter auf braunschwarzes Welken prüfen, das am Baum hängen bleibt","Auf hakenförmig gekrümmte junge Triebe und Schleimtropfen achten","Verdächtige Triebe weit bis ins gesunde Holz zurückschneiden","Schnittgut über den Restmüll entsorgen und Werkzeug desinfizieren","Bei mehreren oder wiederkehrenden Befallsstellen Rodung erwägen und Pflanzenschutzberatung fragen","In der Nähe von Baumschulen oder Obstanlagen einen Verdacht dem Pflanzenschutzdienst melden"],"warum":"Die Bakterienkrankheit verbreitet sich bei feuchtwarmem Wetter rasch und kann Bäume absterben lassen; wirksame Mittel gibt es nicht.","q":["kern-lfulg-feuerbrand","kern-lfl-kernobst"]},{"id":"leimring","typ":"kontrolle","n":"Leimring gegen Frostspanner","f":["11-01","02-10"],"ph":0,"kurz":"Leimring im November anlegen, Anfang Februar abnehmen","schritte":["Ab Anfang November einen Leimring dicht und bündig um den Stamm legen","Raue Borke vorher glätten, auch einen vorhandenen Baumpfahl beringen","Leim nicht direkt auf die Rinde streichen","Ring öfter prüfen und anklebende Blätter oder Zweige entfernen","Anfang Februar Ring abnehmen, im Hausmüll entsorgen und den Stamm darunter abbürsten"],"warum":"Die flugunfähigen Weibchen klettern am Stamm in die Krone; der Ring fängt sie ab. Sinnvoll vor allem bei frei stehenden Bäumen.","q":["kern-stuttgart-frostspanner","kern-lfulg-stammpflege"]},{"id":"ernte","typ":"ernte","n":"Birnen ernten","f":["08-10","10-15"],"ph":1,"kurz":"Frühe Sorten knapp reif pflücken, späte zum Lagern","schritte":["Frühe Sorten ernten, sobald die Grundfarbe von Grün nach Gelbgrün wechselt","Frühe Sorten rasch essen, sie werden schnell weich","Nur späte Sorten mit Reife ab Oktober einlagern, sie halten bis etwa Dezember","Alexander Lucas für die Lagerung noch grünschalig pflücken"],"warum":"Birnen reifen vom Kern her nach; zu spät gepflückte Frühsorten werden teigig.","q":["kern-lwg-birnensorten"],"sorten":{"Clapps Liebling":["08-01","08-15"],"Williams Christ":["08-15","08-31"],"Gellerts Butterbirne":["09-15","09-30"],"Conference":["09-25","10-10"],"Köstliche von Charneu":["09-25","10-08"],"Vereinsdechant":["10-01","10-10"],"Alexander Lucas":["10-01","10-15"]}}]},
+{"id":"suesskirsche","n":"Süßkirsche","bot":"Prunus avium","typ":"baum","kurz":"Braucht warmen, tiefgründigen Boden; im Garten am besten kleinkronig.","aufgaben":[{"id":"jungbaum-formieren","typ":"schnitt","n":"Jungbaum als Spindel formieren","f":["03-15","05-31"],"ph":0,"bis":3,"kurz":"Seitentriebe flach stellen statt schneiden, Mitte führen lassen","schritte":["Seitentriebe mit Klammern, Gewichten oder Schnur waagrecht stellen und nicht einkürzen","Nach Mitte März 4 bis 5 Knospen direkt unter der Spitzenknospe am Mitteltrieb ausbrechen","Kurz nach der Blüte kleine Triebe am Mitteltrieb mit Wäscheklammern flach stellen","Neutriebe entfernen, die steil nach oben oder nach unten wachsen","Klammern, Schnüre und Gewichte spätestens nach einem Jahr abnehmen, damit nichts einwächst"],"warum":"Flach gestellte, ungeschnittene Äste tragen früher und bremsen den Wuchs. So bleibt der Baum klein genug für Netz und Ernte.","q":["stein-lwg-suesskirsche-spindel","stein-lfulg-suesskirschen"]},{"id":"sommerschnitt","typ":"schnitt","n":"Sommerschnitt nach der Ernte","f":["07-01","08-31"],"ph":1,"ab":4,"kurz":"Direkt nach der Ernte auslichten, steile Triebe entfernen","schritte":["Gleich nach der Ernte steil wachsende und zu starke Triebe herausnehmen","Schwache und ins Kroneninnere wachsende Triebe entfernen","Auf flach stehende Verzweigungen ableiten","Bei Bedarf die Mittelachse auf einen jungen, flachen Trieb zurücksetzen","Ältere Bäume in Etappen über zwei bis drei Jahre verjüngen","Zwischen Mitte September und Ende Februar nicht schneiden"],"warum":"Im Sommer verheilen Schnittwunden gut und der Neuaustrieb im Folgejahr bleibt mäßig. Im Winter heilen Wunden schlecht und Rindenkrankheiten dringen leichter ein.","q":["stein-lwg-suesskirsche-spindel","stein-lfulg-suesskirschen","stein-lwg-sauerkirsche-schnitt","stein-sga-steinobstzeit"]},{"id":"duengen","typ":"pflege","n":"Düngen im Frühjahr","f":["03-20","04-15"],"ph":0,"kurz":"Kompost und etwas organischen Stickstoff auf die Baumscheibe","schritte":["Ende März bis Anfang April etwa 4 l reifen Kompost auf die Baumscheibe (rund 1 m) streuen","Dazu 100 bis 140 g Hornmehl je kleinkronigem Baum leicht einarbeiten","Stickstoff nur mäßig geben, sonst wachsen Triebe weich und werden anfälliger","Alle 4 bis 5 Jahre eine Bodenprobe untersuchen lassen"],"warum":"Eine maßvolle Düngung hält Wachstum und Fruchtbildung im Gleichgewicht. Zu viel Stickstoff macht Triebe weich und frostempfindlich.","q":["stein-lwg-duengung","stein-lfulg-suesskirschen"]},{"id":"mulchen-giessen","typ":"pflege","n":"Baumscheibe mulchen, bei Trockenheit gießen","f":["05-01","09-15"],"ph":0,"kurz":"Baumscheibe frei halten und mulchen, junge Bäume wässern","schritte":["Baumscheibe von Gras freihalten und über den Sommer mit organischem Material mulchen","Junge Bäume und Bäume auf schwachen Unterlagen in Trockenphasen gründlich wässern","Bei jungen Bäumen den Mulch ab September wegräumen, weil sich darunter Wühlmäuse verstecken","Unter dem Baum nicht tief hacken, damit sich keine Wurzelschosse bilden"],"warum":"Gras entzieht Wasser und Nährstoffe; Mulch hält den Boden feucht. Schwach wachsende Unterlagen wurzeln flach und brauchen in Dürrephasen Wasser.","q":["stein-lwg-duengung","stein-lwg-suesskirsche-spindel","stein-lfulg-suesskirschen"]},{"id":"kirschfruchtfliege","typ":"kontrolle","n":"Kirschfruchtfliege abwehren","f":["05-01","07-20"],"ph":1,"kurz":"Netze ab Farbumschlag, Gelbtafeln zur Kontrolle, alles abernten","schritte":["Ab Ende der Blüte feinmaschiges Gemüsenetz auf den kurz gemähten Boden unter der Krone legen","Kleinkronige Bäume spätestens beim Farbumschlag von Grün nach Gelb mit engmaschigem Netz einhausen","Gelbtafeln vor dem Umfärben an Süd-, Südost- und Südwestseite hängen, um den Flug zu erkennen","Gelbtafeln drei Wochen nach dem ersten Fang abnehmen, um Nützlinge zu schonen","Alle Kirschen ernten und heruntergefallene Früchte früh auflesen"],"warum":"Die Fliege legt Eier in umfärbende Kirschen, die Maden verpuppen sich im Boden unter dem Baum. Netze und vollständiges Abernten senken den Befall im Folgejahr; frühe Sorten bleiben meist madenfrei.","q":["stein-lwg-kff","stein-lfulg-suesskirschen","stein-lwg-sorten-3160"]},{"id":"kirschessigfliege","typ":"kontrolle","n":"Kirschessigfliege vorbeugen","f":["06-01","08-10"],"ph":1,"kurz":"Späte Sorten einnetzen, zügig und vollständig ernten","schritte":["Bei mittleren und späten Sorten 3 bis 4 Wochen vor der Pflückreife ein Netz mit 0,8 mm Maschenweite dicht schließen","Netz nur zum Ernten kurz öffnen","In kurzen Abständen vollständig ernten und keine Früchte am Baum oder Boden lassen","Befallene Früchte nicht kompostieren, sondern in geschlossener Tüte einige Tage in die Sonne legen","Krone durch Auslichten luftig halten"],"warum":"Die Kirschessigfliege legt Eier in gesunde, reifende Früchte; späte Süßkirschen sind besonders gefährdet. Für den Hausgarten gibt es keine zugelassenen Mittel, deshalb zählen Netz und Hygiene.","q":["stein-lwg-kef","stein-lwg-kff"]},{"id":"vogel-regenschutz","typ":"kontrolle","n":"Früchte vor Vögeln und Platzen schützen","f":["05-25","07-25"],"ph":1,"kurz":"Kleine Bäume einnetzen, bei Dauerregen mit Folie überdachen","schritte":["Kleinkronige Bäume vor der Reife mit Vogelschutznetz überspannen","Netz so anbringen, dass sich Igel oder kleine Vögel nicht darin verfangen","Bei längerem Regen kleine Bäume mit Folie überdachen, damit weniger Früchte platzen","Flatterbänder, Attrappen oder Geräusche nur als Notbehelf nutzen, Vögel gewöhnen sich schnell","Bei Neupflanzung platzfestere Sorten wie Kordia oder Regina wählen"],"warum":"Vor allem frühe Kirschen werden von Staren geplündert. Nach anhaltendem Regen platzen viele Sorten auf.","q":["stein-lfulg-suesskirschen","stein-sga-steinobstzeit","stein-lwg-sorten-2025"]},{"id":"ernte","typ":"ernte","n":"Süßkirschen ernten","f":["06-05","08-01"],"ph":1,"kurz":"Je nach Sorte Juni bis Ende Juli, Fruchtholz am Baum lassen","schritte":["Kirschen so pflücken, dass das Fruchtholz am Baum bleibt","Leitern standsicher aufstellen und abstützen","Baum vollständig abernten und heruntergefallene Früchte auflesen","Ernte bis zum Verzehr im Kühlschrank lagern"],"warum":"Abgerissenes Fruchtholz kostet Ertrag im nächsten Jahr. Restfrüchte fördern Kirschfruchtfliege und Kirschessigfliege.","q":["stein-sga-steinobstzeit","stein-lwg-sorten-3160","stein-lwg-sorten-2025","stein-lfulg-suesskirschen","stein-lwg-kff","stein-lwg-kef"],"sorten":{"Burlat":["06-08","06-25"],"Kordia":["06-28","07-15"],"Regina":["07-10","08-01"]}}]},
+{"id":"sauerkirsche","n":"Sauerkirsche","bot":"Prunus cerasus","typ":"baum","kurz":"Kleiner, robuster Baum; blüht später als die Süßkirsche.","aufgaben":[{"id":"schnitt-schattenmorelle","typ":"schnitt","n":"Schnitt hängender Sorten (Schattenmorelle-Typ)","f":["07-20","08-31"],"ph":1,"kurz":"Nach der Ernte hängende Zweige auf junge Neutriebe ableiten","schritte":["Jedes Jahr nach der Ernte einen Teil der langen, überhängenden Zweige entfernen","Dabei auf einen jungen Neutrieb an der Basis des alten Triebs zurückschneiden","Den belassenen Neutrieb nicht einkürzen; er trägt im nächsten Jahr","Wenn nötig auch ältere Äste auf einen jungen Trieb zurücknehmen, um Licht in die Krone zu bringen","Von Monilia-Spitzendürre befallene Triebe weit ins gesunde Holz zurückschneiden"],"warum":"Schattenmorelle, Morellenfeuer und Gerema tragen vor allem am einjährigen Holz und verkahlen schnell. Der Schnitt nach der Ernte schafft neues Fruchtholz, und die Wunden schließen sich noch im selben Jahr.","q":["stein-lwg-sauerkirsche-schnitt","stein-lfulg-sauerkirschen"]},{"id":"schnitt-aufrechte-sorten","typ":"schnitt","n":"Auslichten aufrecht wachsender Sorten","f":["07-15","08-31"],"ph":1,"kurz":"Morina, Safir, Karneol & Co.: nur schwache und innere Triebe weg","schritte":["Nach der Ernte nur schwache und ins Kroneninnere wachsende Triebe entfernen","Steil auf der Astoberseite wachsende Triebe rechtzeitig herausnehmen","Bei Spindeln die Mitte bei gewünschter Höhe auf einen flachen Trieb zurücksetzen","Dürre Triebspitzen bis ins gesunde Holz zurückschneiden","Nicht im Spätherbst oder Winter schneiden; ersatzweise ab Anfang März"],"warum":"Diese Sorten verzweigen und tragen auch am älteren Holz und verkahlen kaum. Ein lockerer Kronenaufbau trocknet schneller ab und bleibt gesünder.","q":["stein-lwg-sauerkirsche-schnitt","stein-lfulg-sauerkirschen"]},{"id":"monilia-spitzenduerre","typ":"kontrolle","n":"Monilia-Spitzendürre ausschneiden","f":["04-25","06-30"],"ph":1,"kurz":"Welke Triebspitzen nach der Blüte sofort tief ausschneiden","schritte":["Nach der Blüte auf plötzlich welkende Blütenbüschel und vertrocknende Triebspitzen achten","Befallene Triebe sofort mindestens 20 cm tief ins gesunde Holz zurückschneiden","Schnittgut nicht als Mulch nutzen; nur mit Erde abgedeckt kompostieren","Nach feuchtkühlem Wetter in der Blüte besonders gründlich nachsehen","Bei Befall jedes Jahr Pflanzenschutzberatung fragen; bei Neupflanzung robuste Sorten wie Morina oder Safir wählen"],"warum":"Der Pilz dringt bei nasskaltem Blütewetter über die Blüte ins Holz ein und lässt die Triebspitzen absterben. Befallene Zweige sind die Infektionsquelle für das nächste Jahr; die Schattenmorelle ist besonders anfällig.","q":["stein-lwg-monilia","stein-sga-monilia","stein-lwg-sauerkirsche-schnitt"]},{"id":"fruchtmumien","typ":"kontrolle","n":"Fruchtmumien und dürre Zweige entfernen","f":["02-15","03-20"],"ph":0,"kurz":"Vor der Blüte eingetrocknete Früchte und Monilia-Reste beseitigen","schritte":["Eingetrocknete Fruchtmumien vom Baum pflücken und aus dem Garten entfernen","Schwarz vertrocknete Blütenreste und abgestorbene Zweige des Vorjahres herausschneiden","Dabei mindestens 20 cm ins gesunde, nicht verfärbte Holz zurückschneiden"],"warum":"Fruchtmumien und dürre Zweige tragen Monilia-Sporen, die im Frühjahr die neuen Blüten infizieren.","q":["stein-lwg-monilia","stein-sga-monilia"]},{"id":"duengen","typ":"pflege","n":"Düngen im Frühjahr","f":["03-20","04-15"],"ph":0,"kurz":"Kompost und etwas organischen Stickstoff auf die Baumscheibe","schritte":["Ende März bis Anfang April etwa 4 l reifen Kompost auf die Baumscheibe (rund 1 m) verteilen","Dazu 100 bis 140 g Hornmehl je kleinkronigem Baum leicht einarbeiten","Stickstoff nur mäßig geben, damit kein weiches, anfälliges Holz entsteht","Alle 4 bis 5 Jahre eine Bodenprobe untersuchen lassen"],"warum":"Jährlicher Neutrieb ist für Sauerkirschen wichtig, braucht aber keine Überdüngung. Zu viel Stickstoff fördert Krankheiten und Frostschäden.","q":["stein-lwg-duengung","stein-lfulg-sauerkirschen"]},{"id":"baumscheibe-giessen","typ":"pflege","n":"Baumscheibe pflegen, bei Trockenheit gießen","f":["05-01","09-15"],"ph":0,"kurz":"Baumscheibe frei halten, mulchen und in Dürrephasen wässern","schritte":["Baumscheibe von Kraut und Gras freihalten und im Sommer mit organischem Material mulchen","Auf trockenen Standorten und bei langer Trockenheit zusätzlich gießen","Bei Bäumen auf Steinweichsel-Unterlage nicht tief hacken, sie wurzelt flach","Bei jungen Bäumen Mulch ab September entfernen, wegen Wühlmäusen"],"warum":"Ausreichend Wasser sichert die Fruchtentwicklung. Verletzte flache Wurzeln treiben Wurzelschosse.","q":["stein-lfulg-sauerkirschen","stein-lwg-duengung"]},{"id":"kirschessigfliege","typ":"kontrolle","n":"Kirschessigfliege vorbeugen","f":["06-20","08-15"],"ph":1,"kurz":"Kleine Bäume einnetzen, zügig und vollständig ernten","schritte":["Kleine Bäume 3 bis 4 Wochen vor der Pflückreife mit Netz (0,8 mm Maschenweite) dicht einhüllen","Netz nur zum Ernten kurz öffnen","Zügig und vollständig ernten, keine beschädigten oder eingetrockneten Früchte hängen lassen","Befallene Früchte nicht kompostieren, sondern verschlossen in der Sonne oder mit kochendem Wasser abtöten","Größere Bäume durch Schnitt in Reichweite halten"],"warum":"Sauerkirschen gehören zu den stark gefährdeten Obstarten. Im Hausgarten helfen nur Netz, gründliche Ernte und Hygiene.","q":["stein-lwg-kef"]},{"id":"ernte","typ":"ernte","n":"Sauerkirschen ernten","f":["07-01","08-10"],"ph":1,"kurz":"Meist Juli; Morina etwas früher als Schattenmorelle","schritte":["Vollreife Kirschen pflücken; Morina löst sich trocken vom Stiel","Baum vollständig abernten und Fallobst auflesen","Faule und eingetrocknete Früchte gleich mit entfernen","Ernte bis zur Verarbeitung kühl lagern"],"warum":"Sauerkirschen eignen sich besonders zum Einmachen, für Saft und Kuchen. Restfrüchte fördern Kirschessigfliege und Monilia.","q":["stein-lwg-sauerkirsche-sorten","stein-lwg-sorten-3160","stein-lwg-sorten-2025","stein-lfulg-sauerkirschen","stein-lwg-kef","stein-lwg-monilia"],"sorten":{"Morina":["07-05","07-25"],"Schattenmorelle":["07-12","08-05"]}}]},
+{"id":"kirschpflaume","n":"Kirschzwetschge (Kirschpflaume)","bot":"Prunus cerasifera","typ":"baum","kurz":"Robuster Kleinbaum, auch für trockene, leichte Böden; Früchte süßsauer.","aufgaben":[{"id":"auslichten","typ":"schnitt","n":"Krone bei Bedarf auslichten","f":["08-20","09-30"],"ph":1,"kurz":"Wenig schneiden; nur zu dichte Kronen nach der Ernte lichten","schritte":["Nur schneiden, wenn die Krone zu dicht wird; regelmäßiger Schnitt ist nicht nötig","Nach der Ernte einzelne zu dicht stehende Äste vorsichtig herausnehmen","Abgestorbene und vertrocknete Triebe dabei mit entfernen","Nicht im Spätherbst oder Winter schneiden, weil Wunden dann nicht verheilen"],"warum":"Die Kirschpflaume kommt mit wenig Schnitt aus, und jede Wunde ist eine Eintrittspforte für Krankheiten. Eine lockere Krone trocknet schneller ab.","q":["stein-lsbb-wildobst","stein-sga-monilia","stein-lfulg-pfirsich"]},{"id":"fruchtmumien","typ":"kontrolle","n":"Fruchtmumien und Gespinstmotten-Gelege entfernen","f":["02-15","03-20"],"ph":0,"kurz":"Vor dem Austrieb Fruchtmumien, dürre Zweige und Eigelege beseitigen","schritte":["Eingetrocknete Fruchtmumien vom Baum pflücken und entsorgen","Abgestorbene Zweige bis ins gesunde Holz herausschneiden","Zweige auf dunkel überzogene Eigelege der Gespinstmotte absuchen und diese abkratzen"],"warum":"Fruchtmumien und dürres Holz übertragen Monilia im Frühjahr auf die Blüten. Abgekratzte Gelege verhindern die nächste Raupengeneration.","q":["stein-lwg-monilia","stein-lksh-gespinstmotten"]},{"id":"gespinstmotten","typ":"kontrolle","n":"Gespinstmotten-Nester entfernen","f":["05-01","06-20"],"ph":1,"kurz":"Kleine Raupengespinste früh ausschneiden","schritte":["Ab Mai Triebe auf weiße Raupengespinste kontrollieren","Erste, noch kleine Gespinste samt Raupen ausschneiden oder absammeln","Befallenes Material nicht im Garten oder auf dem Kompost lassen","Bei Kahlfraß Ruhe bewahren: Bäume treiben nach der Verpuppung Ende Juni neu aus"],"warum":"Frühes Entfernen verhindert den Falterflug und neue Eiablage. Spritzen wirkt kaum, weil das Gespinst die Raupen schützt.","q":["stein-lksh-gespinstmotten","stein-lsbb-wildobst"]},{"id":"baumscheibe-giessen","typ":"pflege","n":"Baumscheibe offen halten, jung gießen","f":["04-15","09-15"],"ph":0,"kurz":"Baumscheibe frei halten, junge Bäume in Trockenheit wässern","schritte":["Baumscheibe frei von Gras und Kraut halten","In den ersten drei bis fünf Standjahren bei Trockenheit gründlich gießen","Nur sparsam düngen; die Art kommt mit wenig Nährstoffen aus"],"warum":"Die Kirschpflaume verträgt Trockenheit gut, wenn sie eingewurzelt ist. Bis dahin entscheidet eine ausgewogene Wasserversorgung über das Anwachsen.","q":["stein-lsbb-wildobst","stein-uhoh-kirschpflaume"]},{"id":"pflanzen","typ":"pflege","n":"Im Herbst pflanzen","f":["10-15","11-30"],"ph":0,"kurz":"Herbstpflanzung an sonnigem Platz, Befruchter mitpflanzen","schritte":["Im Herbst pflanzen, damit die Wurzeln vor dem Austrieb anwachsen","Sonnigen bis leicht schattigen Platz wählen; schwere, nasse Böden meiden","Eine zweite Kirschpflaume als Befruchter in die Nähe setzen, da die Blüten selbstunfruchtbar sind"],"warum":"Herbstgepflanzte Gehölze überstehen trockene Sommer besser. Ohne passenden Befruchter setzt die Kirschpflaume kaum Früchte an.","q":["stein-lsbb-wildobst"]},{"id":"ernte","typ":"ernte","n":"Kirschpflaumen ernten","f":["07-15","09-10"],"ph":1,"kurz":"Je nach Herkunft Mitte Juli bis Anfang September","schritte":["Früchte pflücken, wenn sie ihre gelbe, rote oder violette Endfarbe haben","Faulende Früchte, besonders in dichten Büscheln, absammeln","Früchte rasch verarbeiten, sie halten nicht lange","Für Kompott, Marmelade, Gelee oder Saft nutzen; roh sind viele recht sauer"],"warum":"Bei feuchtwarmem Wetter faulen gehäufte Früchte schnell. Die oft säuerlichen Früchte eignen sich vor allem zur Verarbeitung.","q":["stein-lsbb-wildobst","stein-uhoh-kirschpflaume"]}]},
+{"id":"pfirsich","n":"Pfirsich","bot":"Prunus persica","typ":"baum","kurz":"Wärmeliebend, braucht geschützten, sonnigen Platz; trägt am einjährigen Holz.","aufgaben":[{"id":"kraeusel-knospenschwellen","typ":"kontrolle","n":"Kräuselkrankheit beim Knospenschwellen vorbeugen","f":["12-15","03-31"],"ph":1,"kurz":"Knospenschwellen abpassen, Spalier vor Regen schützen","schritte":["Im Dezember einige Triebe mit wetterfestem Farbspray markieren; platzt die Farbe ab, schwellen die Knospen","Ab Januar die Knospen beobachten; in milden Wintern beginnt das Schwellen sehr früh","Spaliere an der Wand ab Knospenschwellen mit Folie überdachen, damit Regen keine Sporen einspült","Behandlung wirkt nur beim Knospenschwellen; bei starkem Befall in Vorjahren Pflanzenschutzberatung fragen","Bei Neupflanzung weniger anfällige Sorten wie Benedicte oder Roter Ellerstädter wählen"],"warum":"Der Pilz infiziert bei feuchtem Wetter, sobald sich die Knospenschuppen öffnen. Später ist nichts mehr zu machen, starker Befall schwächt den Baum über Jahre.","q":["stein-lwg-kraeusel","stein-sga-steinobstzeit","stein-lwg-sorten-2025"]},{"id":"kraeusel-befall","typ":"kontrolle","n":"Befallene Blätter entfernen","f":["04-10","05-31"],"ph":1,"kurz":"Gekräuselte Blätter und Triebspitzen früh abschneiden","schritte":["Nach dem Austrieb auf verdickte, gekräuselte, rötliche Blätter achten","Befallene Blätter und Triebspitzen möglichst bald entfernen, bevor im Mai neue Sporen entstehen","Entferntes Laub aus dem Garten bringen"],"warum":"Auf den kranken Blättern bilden sich im Mai neue Sporen, die an den Zweigen überwintern. Frühes Entfernen senkt den Befallsdruck fürs nächste Jahr.","q":["stein-lwg-kraeusel"]},{"id":"fruchtholzschnitt","typ":"schnitt","n":"Fruchtholzschnitt zur Blüte","f":["03-25","05-10"],"ph":1,"kurz":"Kurz vor bis nach der Blüte schneiden, wahre Fruchttriebe einkürzen","schritte":["Kurz vor, während oder nach der Blüte schneiden, wenn Blüten- und Blattknospen gut erkennbar sind","Wahre Fruchttriebe (zwei Blütenknospen neben einer Blattknospe) auf 4 bis 6 Knospen einkürzen","Falsche Fruchttriebe mit lauter Einzelblütenknospen ganz entfernen oder auf 1 bis 2 Augen kürzen","Reine Holztriebe auf 1 bis 3 Augen zurückschneiden; kurze Bukett-Triebe nicht schneiden","Auf Stummel mit 2 bis 3 Augen statt auf Astring schneiden, da Pfirsich leicht verkahlt"],"warum":"Pfirsich trägt nur an den Trieben des Vorjahres und verkahlt ohne jährlichen Schnitt. Zur Blüte sind die Triebarten gut zu unterscheiden, und Wunden heilen zügig.","q":["stein-lwg-pfirsich-schnitt","stein-lfulg-pfirsich","stein-rlp-pfirsich"]},{"id":"duengen","typ":"pflege","n":"Düngen Anfang März","f":["03-01","03-31"],"ph":0,"kurz":"Kompost oder Volldünger auf die Baumscheibe","schritte":["Anfang März etwa 5 l Kompost je m² Baumscheibe ausbringen","Alternativ rund 50 g Volldünger je m² Baumscheibe streuen","Stickstoff nicht übertreiben, sonst reift das Holz schlecht aus und erfriert leichter"],"warum":"Kräftige wahre Fruchttriebe entstehen nur bei guter Nährstoffversorgung. Überdüngung macht das Holz frostempfindlich.","q":["stein-rlp-pfirsich","stein-lwg-duengung"]},{"id":"ausduennen","typ":"pflege","n":"Früchte ausdünnen","f":["05-01","06-20"],"ph":1,"kurz":"Bei starkem Behang Früchte vereinzeln, spätestens Mitte Juni","schritte":["Früchte vereinzeln, sobald sie etwa haselnussgroß sind","An kräftigen Fruchttrieben nur etwa 5 bis 6 Früchte stehen lassen","Dicht in Büscheln sitzende Früchte bis spätestens Mitte Juni auf eine je Fruchtstand reduzieren","Zu lange, schwer behangene Triebe einkürzen, damit das brüchige Holz nicht abbricht"],"warum":"Weniger Früchte werden größer und besser. Dicht hängende Früchte reiben aneinander und faulen leichter, und das Holz bricht unter zu viel Last.","q":["stein-lfulg-pfirsich","stein-lwg-monilia","stein-lwg-pfirsich-schnitt"]},{"id":"baumscheibe-giessen","typ":"pflege","n":"Baumscheibe mulchen, bei Trockenheit gießen","f":["05-01","09-15"],"ph":0,"kurz":"Baumscheibe frei halten und abdecken, in Dürre zusätzlich wässern","schritte":["Baumscheibe dauerhaft frei von Unterwuchs halten","Baumscheibe mit organischem Material abdecken, um Verdunstung zu verringern","In langen Trockenphasen, besonders an Hauswänden, zusätzlich gießen"],"warum":"Für eine gute Fruchtentwicklung braucht der Pfirsich während der ganzen Saison genug Wasser. Spaliere an Hauswänden trocknen besonders schnell aus.","q":["stein-lfulg-pfirsich"]},{"id":"sommer-verjuengung","typ":"schnitt","n":"Sommerschnitt und Verjüngung nach der Ernte","f":["07-01","09-30"],"ph":1,"kurz":"Dichte Krone lichten, vergreiste Äste nach der Ernte verjüngen","schritte":["Zu dichte Kronenbereiche im Sommer auslichten, damit Licht und Luft hineinkommen","Vergreiste Seitenäste direkt nach der Ernte bis ins alte Holz auf einen jungen Trieb zurücksetzen","Schnittgut aus dem Garten bringen; das senkt den Sporenvorrat der Kräuselkrankheit","Nicht im Spätherbst oder Winter schneiden, da Wunden dann nicht verheilen"],"warum":"Ein kräftiger Rückschnitt nach der Ernte regt jungen Austrieb an, an dem der Pfirsich fruchtet. Zugleich verschwinden mit dem Schnittgut viele Sporen der Kräuselkrankheit.","q":["stein-lwg-pfirsich-schnitt","stein-lwg-kraeusel","stein-lfulg-pfirsich"]},{"id":"stamm-weisseln","typ":"winterschutz","n":"Stamm weißeln","f":["11-01","12-15"],"ph":0,"kurz":"Heller Stammanstrich gegen Frostschäden am Stamm","schritte":["Vor dem Winter den Stamm mit einem weißen Stammanstrich streichen"],"warum":"Ein heller Anstrich beugt Frostschäden am Stamm vor, die Pfirsich und anderes Steinobst schwächen können.","q":["stein-lwg-sorten-2025"]},{"id":"ernte","typ":"ernte","n":"Pfirsiche ernten","f":["08-01","09-20"],"ph":1,"kurz":"Vollreif pflücken, je nach Sorte August bis Mitte September","schritte":["Früchte erst vollreif pflücken, dann sind sie am aromatischsten","Vorsichtig anfassen, reife Pfirsiche sind sehr druckempfindlich","Zügig und vollständig abernten und Fallobst auflesen","Ernte bis zum Verzehr kühl lagern"],"warum":"Im Handel werden Pfirsiche hart und unreif geerntet; der Vorteil des eigenen Baums ist die Vollreife. Pfirsiche zählen außerdem zu den von der Kirschessigfliege stark gefährdeten Früchten.","q":["stein-lwg-pfirsich-schnitt","stein-lfulg-pfirsich","stein-lwg-sorten-3160","stein-lwg-kef"],"sorten":{"Redhaven":["08-01","08-20"],"Benedicte":["08-08","08-31"],"Roter Ellerstädter":["09-01","09-20"]}}]},
+{"id":"walnuss","n":"Walnuss","bot":"Juglans regia","typ":"baum","kurz":"Großer, spät austreibender Baum für milde Lagen; veredelt bleibt er kleiner.","aufgaben":[{"id":"sommerschnitt","typ":"schnitt","n":"Korrekturschnitt im Hochsommer","f":["07-01","08-31"],"ph":0,"kurz":"Nur bei Bedarf im Juli oder August schneiden","schritte":["Nur schneiden, wenn es nötig ist; einen Erziehungsschnitt braucht die Walnuss nicht","Konkurrenztriebe und nach innen wachsende Triebe entfernen","Sehr dichte Kronen etwas auslichten, damit das Laub schneller abtrocknet","Werkzeug reinigen, um Bakterienbrand nicht zu verschleppen"],"warum":"Im Hochsommer heilen die Wunden am besten und es tritt deutlich weniger Saft aus als bei einem Schnitt in der Ruhezeit.","q":["kern-lwg-walnuss","kern-lfl-walnuss-hasel"]},{"id":"fruchtfliege-netz","typ":"kontrolle","n":"Boden gegen Walnussfruchtfliege abdecken","f":["06-15","09-30"],"ph":1,"kurz":"Folie oder feines Netz unter die Krone, Gelbtafeln aufhängen","schritte":["Ab Ende Juni Folie oder engmaschiges Netz am Boden unter der ganzen Krone auslegen","Ab Juli einige Gelbtafeln in die Krone hängen, um Flug und Befall zu erkennen","Herabfallende Früchte auf der Abdeckung regelmäßig absammeln","Hühner unter dem Baum können überwinternde Puppen aus dem Boden picken"],"warum":"Die Abdeckung hindert schlüpfende Fliegen am Ausflug und Maden am Abwandern in den Boden; Mittel für den Garten gibt es nicht.","q":["kern-lksh-walnuss","kern-lfl-walnuss-hasel"]},{"id":"fruchtfliege-sammeln","typ":"kontrolle","n":"Befallene Nüsse aufsammeln","f":["08-01","10-15"],"ph":1,"kurz":"Schwarz gewordene, weiche Nüsse laufend entfernen","schritte":["Auf Nüsse mit bräunlicher, schnell schwarz und weich werdender Hülle achten","Solche Früchte am Baum und am Boden regelmäßig aufsammeln und entfernen","Abfallende Früchte nicht liegen lassen, die Maden verpuppen sich im Boden"],"warum":"Jede entfernte befallene Nuss senkt die Zahl der Fliegen, die im nächsten Sommer schlüpfen.","q":["kern-lksh-walnuss","kern-lfl-walnuss-hasel","kern-lwg-walnuss"]},{"id":"gras-kurz","typ":"pflege","n":"Gras unter dem Baum kurz mähen","f":["08-25","09-20"],"ph":1,"kurz":"Vor dem Nussfall die Fläche unter der Krone mähen","schritte":["Vor Beginn des Nussfalls das Gras unter der Krone kurz mähen","Während der Erntezeit kurz halten, damit Nüsse gut zu finden sind"],"warum":"Im kurzen Gras lassen sich die herabfallenden Nüsse schnell und vollständig auflesen.","q":["kern-lwg-walnuss"]},{"id":"laub-entfernen","typ":"kontrolle","n":"Falllaub und kranke Früchte entfernen","f":["10-15","11-30"],"ph":1,"kurz":"Laub und befallene Nüsse gegen Blattflecken beseitigen","schritte":["Nach dem Blattfall das Laub unter dem Baum zusammenrechen und entfernen","Hängengebliebene oder liegende kranke Früchte mit entfernen","Abgestorbene, befallene Triebe herausschneiden"],"warum":"Marssonina-Pilz und Bakterienbrand überwintern auf Falllaub und Pflanzenresten; Spritzmittel gibt es dagegen nicht.","q":["kern-lksh-walnuss","kern-lfl-walnuss-hasel"]},{"id":"ernte","typ":"ernte","n":"Walnüsse ernten und trocknen","f":["09-10","10-20"],"ph":1,"kurz":"Herabgefallene Nüsse auflesen, schälen und gut trocknen","schritte":["Reife Nüsse mit aufgeplatzter Hülle regelmäßig vom Boden auflesen","Anhaftende grüne Hülle mit Gummihandschuhen und Bürste entfernen, sie färbt stark","Nüsse einschichtig auf Gittern regengeschützt ausbreiten und täglich wenden","Nicht wärmer als 30 °C trocknen; das dauert zwei bis sechs Wochen","Schimmelige Nüsse wegwerfen","Ganze Nüsse luftig in Netzen lagern oder Kerne einfrieren"],"warum":"Nur gründlich getrocknete Nüsse halten sich; Schimmel an Walnüssen ist gesundheitsschädlich.","q":["kern-lwg-walnuss"]}]},
+{"id":"haselnuss","n":"Haselnuss","bot":"Corylus avellana","typ":"strauch","kurz":"Anspruchsloser, starkwüchsiger Strauch; braucht eine zweite Sorte als Bestäuber.","aufgaben":[{"id":"auslichten","typ":"schnitt","n":"Strauch auslichten","f":["11-15","02-28"],"ph":0,"kurz":"Dichte Stellen auslichten, einjährige Fruchttriebe erhalten","schritte":["Nach innen wachsende Triebe und Wasserschosse entfernen","Zu dichte Partien auslichten, damit Licht und Luft in den Strauch kommen","Einjährige Triebe von 20 bis 40 cm Länge als Fruchtholz stehen lassen","Schwach wachsende Sträucher stärker, stark wachsende nur wenig schneiden","Schere vor und nach dem Schnitt reinigen und desinfizieren"],"warum":"Ein lichter Strauch trocknet schneller ab und ist weniger anfällig für Mehltau, Blattflecken und Monilia; der Schnitt bremst zudem den starken Wuchs.","q":["kern-lwg-haselnuss-vortrag","kern-lfl-walnuss-hasel","kern-lfulg-haselnuss"]},{"id":"wurzelschosser","typ":"schnitt","n":"Wurzelschosser entfernen","f":["05-15","08-31"],"ph":1,"kurz":"Überzählige Schosser direkt an der Basis abreißen","schritte":["Neue Schosser aus dem Wurzelbereich direkt an der Basis abreißen oder abstechen","Zwei- bis dreimal im Sommer wiederholen"],"warum":"Die Haselnuss bildet laufend neue Schosser und wird ohne Eingriff schnell zu breit und dicht.","q":["kern-lfulg-haselnuss","kern-lwg-haselnuss-vortrag"]},{"id":"kompost","typ":"pflege","n":"Mit Kompost versorgen","f":["03-15","04-30"],"ph":0,"kurz":"Im Frühjahr etwas reifen Kompost unter dem Strauch verteilen","schritte":["Im Frühjahr eine dünne Schicht reifen Kompost unter dem Strauch ausbringen","Nach Juli nicht mehr düngen","Alle vier bis fünf Jahre den Boden untersuchen lassen und nur bei Bedarf kalken"],"warum":"Ein humoser, nährstoffreicher Boden fördert den Fruchtansatz; späte Düngung lässt das Holz schlecht ausreifen.","q":["kern-lwg-haselnuss-vortrag","kern-lfulg-haselnuss","kern-lwg-duengung"]},{"id":"giessen","typ":"pflege","n":"Junge Sträucher gießen","f":["05-01","09-15"],"ph":0,"bis":3,"kurz":"In den ersten Standjahren bei Trockenheit durchdringend gießen","schritte":["In Trockenphasen durchdringend gießen, nicht täglich wenig","Bewuchs rund um den jungen Strauch kurz halten oder entfernen"],"warum":"Die flach wurzelnde Haselnuss braucht vor allem in den ersten Jahren nach der Pflanzung zusätzliches Wasser.","q":["kern-lwg-haselnuss-vortrag","kern-unikassel-haselnuss"]},{"id":"bohrer-abklopfen","typ":"kontrolle","n":"Haselnussbohrer abklopfen","f":["05-01","06-15"],"ph":1,"kurz":"Käfer frühmorgens auf ein helles Tuch abklopfen","schritte":["Ein helles Tuch unter den Strauch legen","Frühmorgens die Zweige abklopfen, solange die Käfer noch träge sind","Herabgefallene Rüsselkäfer einsammeln und entfernen","Mehrmals in kurzen Abständen wiederholen"],"warum":"Die Weibchen bohren ab Juni die jungen Nüsse zur Eiablage an; jeder vorher entfernte Käfer verhindert befallene Nüsse.","q":["kern-lksh-haselnussbohrer","kern-lfl-walnuss-hasel"]},{"id":"bohrer-sammeln","typ":"kontrolle","n":"Befallene Nüsse auflesen","f":["07-01","08-31"],"ph":1,"kurz":"Früh braune, vorzeitig abfallende Nüsse einsammeln","schritte":["Nüsse, die sich früh braun färben oder vorzeitig fallen, regelmäßig aufsammeln","Einsammeln, bevor die Larven die Nuss verlassen","Gesammelte Nüsse vernichten"],"warum":"Die Larven wandern im Spätsommer zur Überwinterung in den Boden; vorher entfernt, sinkt der Befall im Folgejahr.","q":["kern-lksh-haselnussbohrer","kern-lfl-walnuss-hasel"]},{"id":"herbsthygiene","typ":"kontrolle","n":"Herbsthygiene unter dem Strauch","f":["10-01","11-30"],"ph":1,"kurz":"Falllaub und Fruchtmumien entfernen, Boden flach lockern","schritte":["Falllaub unter dem Strauch zusammenrechen und entfernen","Vertrocknete, hängengebliebene Fruchtstände restlos abnehmen","Boden unter dem Strauch flach lockern, damit Vögel an Bohrerlarven kommen"],"warum":"Mehltau und Blattflecken überwintern im Laub, Monilia an Fruchtmumien; Bodenbearbeitung trifft einen Teil der Bohrerlarven.","q":["kern-lfl-walnuss-hasel","kern-lksh-haselnussbohrer"]},{"id":"ernte","typ":"ernte","n":"Haselnüsse ernten","f":["08-25","09-30"],"ph":1,"kurz":"Herabgefallene Nüsse mehrmals pro Woche auflesen und trocknen","schritte":["Vor der Ernte Gras unter dem Strauch kurz halten oder ein Netz auslegen","Reife, herabgefallene Nüsse mehrmals pro Woche auflesen, bei Nässe öfter","Hohle Nüsse mit Bohrloch aussortieren","Gleich nach der Ernte trocknen, damit nichts schimmelt","Trocken, sauber und vor Mäusen geschützt lagern"],"warum":"Bei feuchter Herbstwitterung schimmeln am Boden liegende Nüsse schnell.","q":["kern-lwg-haselnuss-vortrag","kern-unikassel-haselnuss","kern-lksh-haselnussbohrer"]}]},
+{"id":"himbeere-sommer","n":"Sommerhimbeere","bot":"Rubus idaeus","typ":"strauch","kurz":"Flachwurzler für sonnige, durchlässige Böden; trägt an den Vorjahresruten.","aufgaben":[{"id":"ruten-nach-ernte","typ":"schnitt","n":"Abgetragene Ruten nach der Ernte entfernen","f":["07-25","09-15"],"ph":1,"kurz":"Alte Ruten bodennah weg, 8–12 kräftige Jungruten je Meter lassen","schritte":["Abgetragene Ruten direkt über dem Boden abschneiden, keine Stummel stehen lassen.","Schwache, krumme und kranke Jungruten ebenfalls bodennah entfernen.","Je laufendem Meter 8 bis 12 kräftige, gesunde Jungruten stehen lassen.","Schnittgut aus der Anlage bringen."],"warum":"Die Jungruten tragen im nächsten Sommer. Ein lichter Bestand trocknet schneller ab und senkt das Risiko für Rutenkrankheiten.","q":["rubus-lwg-himbeerschnitt","rubus-sn-rutensterben","rubus-lksh-himbeere"]},{"id":"ruten-einkuerzen","typ":"schnitt","n":"Zu lange Ruten einkürzen und nachlichten","f":["10-15","03-15"],"ph":0,"kurz":"Überlange Ruten auf etwa 2 m kürzen, Bestand im Winter nachlichten","schritte":["Ruten, die über das Gerüst hinausgewachsen sind, auf etwa 2 m einkürzen.","Bestand im Winter nochmals prüfen und 10 bis 12 kräftige Ruten je Meter belassen.","Ruten mit verfärbten Rindenflecken bodennah herausschneiden."],"warum":"Kürzere Ruten bleiben am Gerüst stabil und lassen sich leichter beernten. Das Nachlichten sorgt für Luft und Licht im Bestand.","q":["rubus-lwg-himbeerschnitt","rubus-sn-himbeerpflege","rubus-sn-rutensterben"]},{"id":"anbinden","typ":"pflege","n":"Tragruten am Draht anbinden","f":["03-01","04-15"],"ph":0,"kurz":"Jede Tragrute einzeln am Drahtgerüst festbinden","schritte":["Gerüst prüfen: Pfähle fest, zwei bis drei Spanndrähte straff gespannt.","Jede Tragrute einzeln am Draht anbinden, damit sie nicht am Draht scheuert.","Bindematerial locker genug wählen, damit die Rinde nicht einschnürt."],"warum":"Himbeeren sind nicht standfest. Fest angebundene Ruten reiben nicht und bekommen keine Wunden, über die Pilze eindringen.","q":["rubus-sn-himbeeranbau","rubus-lwg-himbeerschnitt"]},{"id":"mulchen-duengen","typ":"pflege","n":"Mulchen und maßvoll düngen","f":["03-15","05-15"],"ph":1,"kurz":"Organischen Mulch auflegen, wenig Stickstoff, chloridfrei düngen","schritte":["Pflanzstreifen mit lockerem organischem Material wie Stroh, Laub oder Grasschnitt abdecken.","Nicht hacken, Unkraut nur ganz flach entfernen; die Wurzeln liegen dicht unter der Oberfläche.","Maßvoll düngen: wenig Stickstoff und nur chloridfreie Dünger verwenden."],"warum":"Himbeeren sind Flachwurzler und Starkzehrer. Mulch schützt vor Verdunstung und Wurzelverletzungen, zu viel Stickstoff fördert Rutenkrankheiten.","q":["rubus-sn-rutenkrankheiten","rubus-sn-rutensterben","rubus-lksh-himbeere","rubus-sn-himbeerpflege"]},{"id":"giessen","typ":"pflege","n":"Bei Trockenheit gleichmäßig gießen","f":["05-15","08-31"],"ph":1,"kurz":"Morgens in den Wurzelbereich gießen, Blätter trocken halten","schritte":["In Trockenperioden durchdringend wässern, damit der Boden gleichmäßig feucht bleibt.","Morgens und nur in den Wurzelbereich gießen, Blätter nicht benetzen.","Staunässe vermeiden; das Wasser muss gut abziehen können."],"warum":"Bei Trockenheit reißen die Ruten längs auf, und über die Risse dringen Pilze ein. Nasses Laub fördert Pilzbefall zusätzlich.","q":["rubus-uba-beeren","rubus-lksh-himbeere","rubus-sn-rutensterben","rubus-sn-rutenkrankheiten"]},{"id":"himbeerkaefer","typ":"kontrolle","n":"Himbeerkäfer abklopfen","f":["04-25","06-15"],"ph":1,"kurz":"Frühmorgens Käfer von den Ruten auf ein Tuch klopfen","schritte":["Frühmorgens ein helles Tuch oder einen Eimer unter die Ruten halten.","Ruten abklopfen und die herabfallenden graubraunen, 4–5 mm großen Käfer einsammeln.","Alle paar Tage wiederholen, bis die Blüte vorbei ist."],"warum":"Die Käfer fressen an Knospen und legen ihre Eier in die Blüten. Die Larven sind die „Maden“ in reifen Himbeeren.","q":["rubus-lksh-himbeere","rubus-uba-beeren"]},{"id":"rutenkrankheit","typ":"kontrolle","n":"Junge Ruten auf Rutenkrankheit prüfen","f":["05-15","09-15"],"ph":1,"kurz":"Violette bis braune Rindenflecken suchen, befallene Ruten entfernen","schritte":["Junge Ruten im unteren Bereich auf violett-blaue bis braune Rindenflecken prüfen.","Auf Längsrisse und verbräunte, eingesunkene Stellen mit rötlichen Larven achten.","Befallene Ruten sofort möglichst tief herausschneiden und aus dem Garten bringen.","Bei starkem Befall Pflanzenschutzberatung fragen."],"warum":"Mehrere Pilze lassen die Ruten absterben, oft kurz vor der Ernte. Die Himbeerrutengallmücke öffnet ihnen über Wunden den Weg.","q":["rubus-sn-rutenkrankheiten","rubus-sn-rutensterben","rubus-lksh-himbeere"]},{"id":"wurzelfaeule","typ":"kontrolle","n":"Auf Wurzelfäule achten","f":["05-01","07-15"],"ph":1,"kurz":"Welkende, kümmernde Ruten prüfen, Staunässe vermeiden","schritte":["Auf welkende, kümmernde Ruten und braune Blattränder achten, vor allem in Senken.","Rutenbasis und Wurzeln prüfen: dunkelbraunes Gewebe und faulende Wurzeln sprechen für Wurzelfäule.","Erkrankte Pflanzen sofort entfernen und an dieser Stelle keine Himbeeren nachpflanzen.","Neuanlagen auf einen Damm setzen und wenig anfällige Sorten wählen."],"warum":"Der Bodenpilz tritt vor allem bei Verdichtung und Staunässe auf und lässt ganze Pflanzen absterben. Direkt bekämpfen lässt er sich im Garten nicht.","q":["rubus-sn-rutenkrankheiten","rubus-lksh-himbeere","rubus-sn-himbeeranbau"]},{"id":"ernte","typ":"ernte","n":"Sommerhimbeeren ernten","f":["06-20","08-05"],"ph":1,"kurz":"Alle 2–3 Tage vollständig durchpflücken","schritte":["Alle 2 bis 3 Tage durchpflücken und dabei vollständig abernten.","Beschädigte oder madige Früchte nicht hängen oder liegen lassen.","Befallene Früchte in verschlossenem Beutel einige Tage in die Sonne legen, dann in den Restmüll.","Erntegut bis zur Verwendung im Kühlschrank lagern."],"warum":"Häufiges, vollständiges Pflücken lässt der Kirschessigfliege kaum Zeit für die Eiablage. Frühe Sommersorten sind meist abgeerntet, bevor sie stark auftritt.","q":["rubus-lwg-sorten-2017","rubus-lwg-sorten-2025","rubus-lwg-kef"],"sorten":{"Elida":["06-20","07-20"],"Meeker":["06-28","07-25"],"Glen Ample":["07-10","08-05"],"TulaMagic":["07-15","08-10"]}}]},
+{"id":"himbeere-herbst","n":"Herbsthimbeere","bot":"Rubus idaeus","typ":"strauch","kurz":"Trägt an den diesjährigen Ruten; jeden Spätwinter ganz zurückschneiden.","aufgaben":[{"id":"rueckschnitt","typ":"schnitt","n":"Alle Ruten bodennah abschneiden","f":["02-01","03-15"],"ph":0,"kurz":"Sämtliche Vorjahresruten vor dem Austrieb bodennah schneiden","schritte":["Sämtliche Ruten des Vorjahres dicht über dem Boden abschneiden.","Schnittgut aus dem Beet entfernen.","Ausläufer außerhalb des Pflanzstreifens abstechen."],"warum":"Herbstsorten tragen an den Ruten, die im selben Jahr wachsen. Der Komplettschnitt unterbricht außerdem die Übertragung der Rutenkrankheit.","q":["rubus-lwg-himbeerschnitt","rubus-lwg-sorten-2017","rubus-lwg-sorten-2025","rubus-sn-himbeerpflege"]},{"id":"auslichten","typ":"schnitt","n":"Jungruten auslichten","f":["05-01","06-30"],"ph":1,"kurz":"Auf 10–15 Ruten je Meter und 50–60 cm Reihenbreite auslichten","schritte":["Bestand auf etwa 10 bis 15 Ruten je laufenden Meter auslichten.","Reihe auf 50 bis 60 cm Breite begrenzen, Triebe außerhalb bodennah entfernen.","Schwache und kranke Ruten zuerst herausnehmen."],"warum":"Herbstsorten wachsen üppig. Ein schmaler, lichter Bestand bekommt mehr Licht und Luft und lässt sich besser beernten.","q":["rubus-lwg-himbeerschnitt","rubus-lwg-sorten-2025"]},{"id":"stuetzgitter","typ":"pflege","n":"Stützgitter auflegen","f":["04-15","05-31"],"ph":1,"kurz":"Gitter auf niedrige Pfosten legen, Ruten hindurchwachsen lassen","schritte":["Je zwei etwa 80 cm hohe Pfosten mit Querlatte setzen.","Ein Gitter aus Wildschutzdraht, Schnüren oder Drähten darauflegen.","Die neuen Ruten durch das Gitter wachsen lassen."],"warum":"Das Gitter hält die fruchtenden Ruten aufrecht, ohne dass jede einzeln angebunden werden muss.","q":["rubus-lwg-himbeerschnitt"]},{"id":"mulchen-giessen","typ":"pflege","n":"Mulchen, düngen und gießen","f":["04-15","09-15"],"ph":1,"kurz":"Organisch mulchen, maßvoll düngen, bei Trockenheit wässern","schritte":["Pflanzstreifen mit organischem Material als Verdunstungsschutz abdecken.","Nicht hacken; die flachen Wurzeln werden sonst verletzt.","Maßvoll düngen, mit wenig Stickstoff und ohne Chlorid.","In Trockenperioden in den Wurzelbereich gießen, Blätter trocken halten."],"warum":"Himbeeren wurzeln flach und reagieren empfindlich auf Trockenheit. Gleichmäßige Versorgung beugt Rutenschäden vor.","q":["rubus-sn-himbeerpflege","rubus-sn-rutenkrankheiten","rubus-uba-beeren"]},{"id":"kirschessigfliege","typ":"kontrolle","n":"Kirschessigfliege überwachen","f":["07-15","10-15"],"ph":1,"kurz":"Köderbecher aufhängen, alle 2–3 Tage vollständig abernten","schritte":["Ab der Fruchtfärbung Becherfallen mit Apfelessig und etwas Rotwein schattig aufhängen.","Fallen ein- bis zweimal pro Woche auf Fliegen mit dunklem Fleck an den Flügelspitzen prüfen.","Alle 2 bis 3 Tage vollständig abernten, auch überreife und beschädigte Früchte.","Befallene Früchte nicht kompostieren, verschlossen in der Sonne abtöten, dann in den Restmüll."],"warum":"Herbsthimbeeren reifen, wenn die Kirschessigfliege am stärksten auftritt. Fallen zeigen den Befallsbeginn, häufiges Pflücken begrenzt den Schaden.","q":["rubus-lwg-kef","rubus-dlr-kef","rubus-lwg-sorten-2017","rubus-uba-beeren"]},{"id":"wurzelfaeule","typ":"kontrolle","n":"Auf Wurzelfäule achten","f":["05-01","08-31"],"ph":1,"kurz":"Welkende Ruten prüfen, Staunässe vermeiden","schritte":["Auf welkende, kümmernde Ruten und braune Blattränder achten, besonders in Senken.","Bei dunkelbraunem Gewebe an der Rutenbasis und faulen Wurzeln die Pflanze sofort entfernen.","An befallenen Stellen keine Himbeeren nachpflanzen.","Neuanlagen auf einen Damm setzen und wenig anfällige Sorten wie 'Autumn Bliss' wählen."],"warum":"Wurzelfäule tritt vor allem auf verdichteten, nassen Böden auf und ist im Garten nicht direkt bekämpfbar.","q":["rubus-sn-rutenkrankheiten","rubus-lksh-himbeere","rubus-sn-himbeeranbau"]},{"id":"ernte","typ":"ernte","n":"Herbsthimbeeren ernten","f":["07-28","10-20"],"ph":1,"kurz":"Bis in den Oktober alle 2–3 Tage durchpflücken","schritte":["Reife Früchte alle 2 bis 3 Tage vollständig pflücken.","Überreife und beschädigte Früchte nicht an der Pflanze lassen.","Erntegut bis zur Verwendung im Kühlschrank lagern."],"warum":"Die Ernte zieht sich über mehrere Wochen bis in den Herbst. Kurze Pflückabstände halten den Befall durch die Kirschessigfliege niedrig.","q":["rubus-lwg-sorten-2017","rubus-lwg-sorten-2025","rubus-lwg-kef"]}]},
+{"id":"brombeere","n":"Brombeere","bot":"Rubus fruticosus agg.","typ":"strauch","kurz":"Wärmeliebend am Drahtgerüst; fruchtet an den Ruten des Vorjahres.","aufgaben":[{"id":"geiztriebe","typ":"schnitt","n":"Geiztriebe einkürzen","f":["07-01","08-31"],"ph":1,"kurz":"Seitentriebe der Jungruten auf 2–4 Augen kürzen","schritte":["Seitentriebe an den diesjährigen Jungruten auf 2 bis 4 Augen einkürzen.","Im Sommer ein- bis zweimal wiederholen.","Jungruten, die über das Gerüst hinauswachsen, auf Gerüsthöhe kürzen."],"warum":"Aus den verbliebenen Augen wachsen im nächsten Jahr die Fruchttriebe. Die Hecke bleibt übersichtlich und luftig, die Früchte werden besser.","q":["rubus-lwg-brombeerschnitt","rubus-sn-brombeere"]},{"id":"ruten-nach-ernte","typ":"schnitt","n":"Abgetragene Ruten entfernen, Jungruten auslichten","f":["09-15","11-30"],"ph":1,"kurz":"Alte Ruten bodennah weg, 4–5 kräftige Jungruten behalten","schritte":["Abgetragene Ruten nach der Ernte bodennah abschneiden.","Von den Jungruten die 4 bis 5 kräftigsten behalten, die übrigen am Boden entfernen.","Bei schwachem Wuchs oder dünnrankigen Sorten nur 3 Tragruten lassen."],"warum":"Die Ruten tragen nur einmal. Wenige kräftige Jungruten liefern im Folgejahr bessere Früchte.","q":["rubus-lwg-brombeerschnitt","rubus-sn-brombeere","rubus-uba-beeren"]},{"id":"aufbinden","typ":"pflege","n":"Jungruten fächerförmig aufbinden","f":["06-01","09-30"],"ph":1,"kurz":"Neue Ruten V-förmig am Drahtrahmen befestigen","schritte":["Drahtrahmen von etwa 2 m Höhe mit 3 bis 4 Querdrähten bereitstellen.","Neue Jungruten im Lauf des Sommers V-förmig an die Drähte binden.","Bei einer einzelnen Pflanze genügt ein Fächer aus vier Stäben."],"warum":"Brombeeren brauchen eine Stütze. Fächerförmig gezogene Ruten bleiben übersichtlich und lassen sich leicht pflegen und beernten.","q":["rubus-lwg-brombeerschnitt","rubus-sn-brombeere"]},{"id":"duengen","typ":"pflege","n":"Im zeitigen Frühjahr düngen","f":["03-01","04-15"],"ph":1,"kurz":"Stickstoff maßvoll zum Austrieb geben","schritte":["Im zeitigen Frühjahr düngen, bei mittlerer Bodenversorgung etwa 4 g Stickstoff je m².","Die Menge an den Nährstoffgehalt des Bodens anpassen.","Nicht zu viel Stickstoff geben."],"warum":"Die Pflanze braucht Nährstoffe für Jungruten und Früchte. Zu viel Stickstoff begünstigt dagegen Rutenkrankheiten.","q":["rubus-sn-brombeere","rubus-sn-rutenkrankheiten"]},{"id":"mulchen-giessen","typ":"pflege","n":"Mulchen und bei Trockenheit gießen","f":["05-15","08-31"],"ph":1,"kurz":"Boden mit Mulch feucht halten, im Sommer wässern","schritte":["Pflanzstreifen mit organischem Material abdecken, besonders auf Sandböden.","Bei länger anhaltender Trockenheit im Sommer gründlich wässern.","Staunässe vermeiden."],"warum":"Gleichmäßige Feuchte vergrößert die Früchte. Feuchter Boden bremst außerdem die Brombeermilbe, die trockene Wärme mag.","q":["rubus-sn-brombeere","rubus-uba-beeren"]},{"id":"winterschutz","typ":"winterschutz","n":"Ruten vor starkem Frost schützen","f":["12-01","02-28"],"ph":0,"kurz":"In kalten Wintern Ruten mit Schilfmatten oder Reisig abdecken","schritte":["Bei angekündigtem starkem Frost Ruten mit Schilfmatten oder Tannenreisig abdecken.","Vor allem junge Ruten schützen; sie erfrieren unter etwa −15 °C."],"warum":"Erfrorene Ruten treiben zwar wieder aus, die Ernte des nächsten Jahres ist dann aber verloren.","q":["rubus-lwg-brombeerschnitt","rubus-sn-brombeere"]},{"id":"brombeermilbe","typ":"kontrolle","n":"Auf Brombeermilbe achten","f":["07-15","09-30"],"ph":1,"kurz":"Früchte mit harten roten Stellen entfernen, nichts hängen lassen","schritte":["Früchte auf harte, rot bleibende, nicht ausreifende Stellen prüfen.","Befallene Früchte abschneiden und über den Hausmüll entsorgen.","Nach der Ernte keine Früchte am Strauch hängen lassen.","Bei starkem Befall im Spätherbst alle Ruten bodennah schneiden, ab Ende Mai Jungruten auslichten."],"warum":"Gallmilben nehmen mit den Jahren zu und verderben die Früchte. Das Entfernen befallener Ruten unterbricht ihren Kreislauf.","q":["rubus-lwg-brombeerschnitt","rubus-uba-beeren"]},{"id":"kirschessigfliege","typ":"kontrolle","n":"Kirschessigfliege überwachen","f":["07-15","09-30"],"ph":1,"kurz":"Köderbecher aufhängen, alle 2–3 Tage vollständig abernten","schritte":["Ab der Fruchtfärbung Becherfallen mit Apfelessig und etwas Rotwein schattig aufhängen.","Fallen ein- bis zweimal pro Woche auf Fliegen mit dunklem Fleck an den Flügelspitzen prüfen.","Alle 2 bis 3 Tage vollständig abernten, keine beschädigten Früchte liegen lassen.","Befallene Früchte nicht kompostieren, verschlossen in der Sonne abtöten, dann in den Restmüll."],"warum":"Brombeeren reifen in der Hauptflugzeit der Kirschessigfliege. Fallen zeigen den Befallsbeginn, häufiges Pflücken begrenzt den Schaden.","q":["rubus-lwg-kef","rubus-dlr-kef","rubus-lwg-sorten-2025"]},{"id":"ernte","typ":"ernte","n":"Brombeeren ernten","f":["07-15","09-30"],"ph":1,"kurz":"Nur voll ausgereifte Früchte pflücken, alle 2–3 Tage","schritte":["Nur voll ausgereifte Früchte pflücken; unreife schmecken sauer.","Alle 2 bis 3 Tage durchpflücken und vollständig abernten.","Erntegut bis zur Verwendung im Kühlschrank lagern."],"warum":"Brombeeren schmecken erst voll ausgereift. Kurze Pflückabstände verringern madige Früchte.","q":["rubus-lwg-sorten-2017","rubus-lwg-sorten-2025","rubus-lwg-kef"],"sorten":{"Loch Tay":["07-01","07-31"],"Loch Ness":["07-15","09-10"],"Navaho":["08-01","09-15"],"Asterina":["08-15","09-30"]}}]},
+{"id":"heidelbeere","n":"Kulturheidelbeere","bot":"Vaccinium corymbosum","typ":"strauch","kurz":"Kalkfliehender Strauch für sauren, humosen, gleichmäßig feuchten Boden.","aufgaben":[{"id":"winterschnitt","typ":"schnitt","n":"Jährlicher Erhaltungsschnitt","f":["12-01","03-15"],"ph":0,"kurz":"Abgetragenes Holz und dünne, kranke Triebe im Winter entfernen","schritte":["Abgetragenes Fruchtholz sowie kranke und dünne Triebe herausschneiden.","Überzählige und nach innen wachsende Triebe entfernen.","Junge, kräftige Triebe ungeschnitten lassen."],"warum":"Der Schnitt regt neue Triebe aus der Strauchbasis an und verhindert, dass der Strauch vergreist. Das verbessert die Fruchtqualität.","q":["rubus-sn-heidelbeere","rubus-lwg-heidelbeere"]},{"id":"verjuengung","typ":"schnitt","n":"Alte Triebe bodennah auslichten","f":["01-15","03-15"],"ph":0,"ab":4,"kurz":"Alle 4–5 Jahre alte, blühfaule Triebe am Boden herausnehmen","schritte":["Alte Triebe mit wenigen Blütenknospen kurz über dem Boden abschneiden.","Sechs bis acht Triebe belassen, die höchstens drei Jahre alt sind.","Alle vier bis fünf Jahre wiederholen."],"warum":"Alte Triebe tragen kaum noch. Ihr Entfernen macht Platz für junge, ertragreiche Triebe aus dem Boden.","q":["rubus-lwg-heidelbeere","rubus-sn-heidelbeere"]},{"id":"blueten-pflanzjahr","typ":"schnitt","n":"Im Pflanzjahr Blüten entfernen","f":["04-15","05-20"],"ph":1,"bis":1,"kurz":"Blüten frisch gepflanzter Sträucher abzupfen","schritte":["Im Pflanzjahr die Blüten abzupfen oder abschneiden.","Triebe dabei nicht einkürzen."],"warum":"Ohne Fruchtansatz steckt der junge Strauch seine Kraft in Wurzeln und Triebe.","q":["rubus-sn-heidelbeere"]},{"id":"boden-mulch","typ":"pflege","n":"Sauren Boden erhalten und mulchen","f":["03-15","04-30"],"ph":0,"kurz":"pH 4–5 prüfen, Nadelholzmulch ergänzen, kein Kompost oder Mist","schritte":["Boden-pH prüfen; anzustreben sind Werte zwischen 4,0 und 5,0.","Etwa 5 cm gehäckseltes Nadelholz oder verrottete Nadelstreu als Mulch auftragen.","Substrat- und Mulchschicht mindestens alle zwei Jahre ergänzen.","Keinen Kompost und keinen Mist geben, beide enthalten meist zu viel Kalk."],"warum":"Heidelbeeren brauchen sauren Boden und leben mit Bodenpilzen zusammen. Nadelholzmulch hält den Boden sauer und schützt vor Austrocknung.","q":["rubus-lwg-heidelbeere","rubus-sn-heidelbeere"]},{"id":"duengen","typ":"pflege","n":"Kalkfrei düngen","f":["04-01","05-31"],"ph":1,"kurz":"Heidelbeer- oder Rhododendrondünger in zwei kleinen Gaben","schritte":["Kalkfreien Heidelbeer- oder Rhododendrondünger nach Packungsangabe streuen.","Menge auf zwei Gaben verteilen, etwa im April und Ende Mai.","Sparsam bleiben; hohe Salzgehalte im Boden schaden den Wurzeln."],"warum":"Heidelbeeren brauchen wenig, aber kalkfreien Dünger. Zu hohe Gaben vertragen sie schlecht.","q":["rubus-lwg-heidelbeere","rubus-sn-heidelbeere","rubus-lwg-sorten-2017"]},{"id":"giessen","typ":"pflege","n":"Mit Regenwasser gießen","f":["05-15","08-31"],"ph":1,"kurz":"Bei Trockenheit häufig mit Regenwasser gießen, keine Staunässe","schritte":["Bei Trockenheit häufig in kleineren Mengen gießen, ohne dass der Boden vernässt.","Gesammeltes Regenwasser verwenden statt kalkhaltigem Leitungswasser.","Vor und während der Ernte besonders auf ausreichende Feuchte achten."],"warum":"Heidelbeeren wurzeln flach und vertrocknen leicht. Kalkhaltiges Wasser führt zu gelben Blättern und sinkenden Erträgen.","q":["rubus-lwg-heidelbeere","rubus-sn-heidelbeere","rubus-lwg-sorten-2025"]},{"id":"netz","typ":"kontrolle","n":"Netz gegen Vögel und Kirschessigfliege","f":["05-25","06-15"],"ph":1,"kurz":"Sträucher 3–4 Wochen vor der Reife ganz einnetzen","schritte":["Etwa 3 bis 4 Wochen vor der Reife die Sträucher vollständig einnetzen.","Feinmaschiges Insektenschutznetz mit 0,8 mm Maschenweite verwenden; es hält auch Vögel ab.","Netz dicht schließen und nur zum Pflücken kurz öffnen."],"warum":"Ohne Netz fressen Vögel die Beeren, und die Kirschessigfliege legt ihre Eier in die reifenden Früchte.","q":["rubus-lwg-heidelbeere","rubus-lwg-kef","rubus-sn-heidelbeere"]},{"id":"triebsterben","typ":"kontrolle","n":"Auf Fraß und absterbende Triebe achten","f":["04-01","06-30"],"ph":1,"kurz":"Frostspannerfraß und welke Triebe prüfen, Befall herausschneiden","schritte":["Im Frühjahr Knospen und junge Blätter auf Fraß durch Frostspannerraupen prüfen.","Absterbende Triebe sofort bis ins gesunde Holz zurückschneiden.","Befallene Teile aus dem Garten entfernen.","Bei gelben Blättern Gießwasser und Boden-pH prüfen."],"warum":"Rasches Ausschneiden verhindert, dass sich Schäden im Strauch ausbreiten. Gelbe Blätter deuten oft auf zu viel Kalk hin.","q":["rubus-lwg-heidelbeere"]},{"id":"ernte","typ":"ernte","n":"Heidelbeeren ernten","f":["06-25","09-15"],"ph":1,"kurz":"Über mehrere Wochen immer nur die reifsten Beeren pflücken","schritte":["Immer nur die reifsten Beeren pflücken; sie reifen nach und nach über rund vier Wochen.","Mehrere Pflückdurchgänge je Strauch einplanen.","Frische Beeren im Kühlschrank lagern, dort halten sie gut eine Woche."],"warum":"Die Beeren eines Strauchs reifen nicht gleichzeitig. Mit frühen, mittleren und späten Sorten verlängert sich die Saison.","q":["rubus-lwg-heidelbeere","rubus-sn-heidelbeere"],"sorten":{"Duke":["06-25","07-25"],"Patriot":["07-01","08-05"],"Goldtraube":["07-15","08-15"],"Bluecrop":["07-20","08-31"],"Darrow":["08-01","08-31"],"Elizabeth":["08-01","08-31"]}}]},
+{"id":"johannisbeere-rot","n":"Rote Johannisbeere","bot":"Ribes rubrum","typ":"strauch","kurz":"Robuster Beerenstrauch für humose, feuchte Böden; trägt am 2–3-jährigen Holz.","aufgaben":[{"id":"pflanzschnitt","typ":"schnitt","n":"Pflanzung und Pflanzschnitt","f":["10-15","04-15"],"ph":0,"bis":1,"kurz":"Nach dem Pflanzen 3–5 starke Triebe behalten und einkürzen","schritte":["Wurzelnackte Sträucher im Herbst oder zeitigen Frühjahr setzen, als Strauch etwa 1,5 m Abstand","3–5 kräftige Triebe behalten, die übrigen bodeneben abschneiden","Behaltene Triebe über einer nach außen zeigenden Knospe deutlich einkürzen","Containerpflanzen nicht zurückschneiden"],"warum":"Der Pflanzschnitt fördert kräftige neue Bodentriebe, aus denen das Strauchgerüst aufgebaut wird.","q":["ribes-sachsen-johannisbeere","ribes-lwg-johannisbeerschnitt"]},{"id":"duengen","typ":"pflege","n":"Düngen","f":["03-25","04-15"],"ph":0,"kurz":"Kompost und etwas Hornmehl geben, Stickstoff nicht übertreiben","schritte":["Etwa 2 l reifen Kompost je Strauch auf der Baumscheibe verteilen","Zusätzlich rund 100 g Hornmehl je Strauch ausstreuen und nur flach einarbeiten","Nicht überdüngen, sonst wachsen weiche, krankheitsanfällige Triebe"],"warum":"Kompost liefert Phosphor und Kali, Hornmehl ergänzt maßvoll Stickstoff; zu viel davon schwächt Blüten- und Fruchtbildung.","q":["ribes-lwg-duengung"]},{"id":"mulchen-giessen","typ":"pflege","n":"Mulchen und Gießen","f":["04-15","09-15"],"ph":0,"kurz":"Boden feucht halten und mit organischem Mulch abdecken","schritte":["Dicke Schicht gut verrotteten Kompost oder Mist unter dem Strauch ausbringen","Bei Trockenheit wässern, damit kein Wassermangel entsteht","Bei jungen Pflanzen den Mulch ab September wegräumen, damit Wühlmäuse keinen Unterschlupf finden"],"warum":"Johannisbeeren mögen feuchten, humosen Boden und wurzeln flach; Mulch schützt vor Austrocknung, gut versorgte Sträucher sind weniger anfällig für Rotpustel.","q":["ribes-stuttgart-strauchbeeren","ribes-sachsen-johannisbeere","ribes-lfl-krankheiten","ribes-lwg-duengung"]},{"id":"blasenlaus","typ":"kontrolle","n":"Johannisbeerblasenlaus kontrollieren","f":["04-15","06-15"],"ph":1,"kurz":"Blätter auf rote Blasen prüfen, meist genügt Beobachten","schritte":["Blätter im Frühjahr auf dunkelrote, blasige Aufwölbungen prüfen","Blattunterseiten auf Kolonien junger Läuse ansehen","Leichten Befall dulden – ab Juni wandern die Läuse auf Wildkräuter ab","Bei sehr starkem Befall Pflanzenschutzberatung fragen"],"warum":"Die Blasenlaus ist an roten Johannisbeeren häufig, schadet aber meist wenig; eine Bekämpfung lohnt nur bei sehr starkem Befall.","q":["ribes-lfl-krankheiten"]},{"id":"vogelschutz","typ":"kontrolle","n":"Beeren vor Vögeln schützen","f":["06-10","08-10"],"ph":1,"kurz":"Reifende Trauben mit Netzen überspannen","schritte":["Sträucher zur Fruchtreife vollständig mit Schutznetzen überspannen","Nicht auf Vogelscheuchen oder Flatterbänder verlassen, sie wirken nur begrenzt"],"warum":"Amseln und Stare fressen reife Johannisbeeren gern; Netze sind die wirksamste Abwehr.","q":["ribes-lfl-krankheiten","ribes-lwg-beerenfaltblatt"]},{"id":"ernte","typ":"ernte","n":"Rote Johannisbeeren ernten","f":["06-25","08-15"],"ph":1,"kurz":"Je nach Sorte von Ende Juni bis Mitte August pflücken","schritte":["Ernte nach Sorte planen: 'Jonkheer van Tets' ab Ende Juni, 'Rovada' Ende Juli bis Mitte August","Ganze Trauben an den Stielen pflücken; langstielige Sorten wie 'Rovada' gehen besonders leicht"],"warum":"Mit früher und später Sorte lässt sich die Erntezeit über rund sieben Wochen strecken.","q":["ribes-lwg-beerensorten"],"sorten":{"Jonkheer van Tets":["06-25","07-10"],"Rolan":["07-10","07-25"],"Rovada":["07-25","08-15"]}},{"id":"schnitt-nach-ernte","typ":"schnitt","n":"Erneuerungsschnitt nach der Ernte","f":["07-15","09-15"],"ph":1,"ab":4,"kurz":"Alte Gerüstäste bodennah entfernen, 10–12 Äste erhalten","schritte":["Strauch aus 10 bis 12 Gerüstästen verschiedenen Alters aufbauen","Jährlich 3–4 Äste älter als 4–5 Jahre (dunkel, stark verzweigt) knapp über dem Boden abschneiden","3–4 kräftige Neutriebe als Ersatz stehen lassen, weitere Bodentriebe entfernen","Nach innen wachsende und zu dicht stehende Seitentriebe herausschneiden","Bei 'Jonkheer van Tets' Triebverlängerungen um ein Drittel und Seitentriebe auf 3–4 Augen kürzen","Wer es nach der Ernte nicht schafft: im Winter nach demselben Muster schneiden"],"warum":"Rote Johannisbeeren tragen vor allem an zwei- und dreijährigem Holz; laufende Erneuerung hält den Strauch locker, gesund und ertragreich.","q":["ribes-lwg-johannisbeerschnitt","ribes-sachsen-johannisbeere"]},{"id":"falllaub","typ":"kontrolle","n":"Falllaub entfernen","f":["10-15","11-30"],"ph":1,"kurz":"Abgefallene Blätter gegen die Blattfallkrankheit aufsammeln","schritte":["Abgefallenes Laub unter den Sträuchern zusammenrechen und entfernen","Dichte Sträucher beim nächsten Schnitt gut auslichten"],"warum":"Der Erreger der Blattfallkrankheit überwintert im Falllaub und infiziert ab Mai die neuen Blätter.","q":["ribes-lfl-krankheiten"]}]},
+{"id":"johannisbeere-schwarz","n":"Schwarze Johannisbeere","bot":"Ribes nigrum","typ":"strauch","kurz":"Aromatischer Beerenstrauch; trägt vor allem am ein- und zweijährigen Holz.","aufgaben":[{"id":"rundknospen","typ":"kontrolle","n":"Rundknospen ausbrechen","f":["01-15","03-31"],"ph":0,"kurz":"Kugelig geschwollene Knospen ausbrechen und vernichten","schritte":["Triebe nach dick angeschwollenen, runden Knospen absuchen","Verdächtige Knospen ausbrechen oder befallene Triebe abschneiden","Knospen und Schnittgut vernichten, nicht im Garten lassen","Bei starkem Befall radikal zurückschneiden, überalterte Sträucher roden","Bei Neupflanzung gesundes Pflanzgut und wenig anfällige Sorten wie 'Titania' oder 'Ometa' wählen"],"warum":"In den Rundknospen überwintern Tausende Gallmilben, die ab März auswandern und neue Knospen befallen; vorher entfernt, sinkt der Befall deutlich.","q":["ribes-lksh-gallmilbe","ribes-lfl-krankheiten"]},{"id":"duengen","typ":"pflege","n":"Düngen","f":["03-25","04-15"],"ph":0,"kurz":"Kompost und etwas Hornmehl geben, Stickstoff nicht übertreiben","schritte":["Etwa 2 l reifen Kompost je Strauch auf der Baumscheibe verteilen","Zusätzlich rund 100 g Hornmehl je Strauch ausstreuen und nur flach einarbeiten","Nicht überdüngen, sonst wachsen weiche, krankheitsanfällige Triebe"],"warum":"Kompost liefert Phosphor und Kali, Hornmehl ergänzt maßvoll Stickstoff; zu viel davon schwächt Blüten- und Fruchtbildung.","q":["ribes-lwg-duengung"]},{"id":"mulchen-giessen","typ":"pflege","n":"Mulchen und Gießen","f":["04-15","09-15"],"ph":0,"kurz":"Boden feucht halten und mit organischem Mulch abdecken","schritte":["Dicke Schicht gut verrotteten Kompost oder Mist unter dem Strauch ausbringen","Bei Trockenheit wässern, damit kein Wassermangel entsteht","Bei jungen Pflanzen den Mulch ab September wegräumen, damit Wühlmäuse keinen Unterschlupf finden"],"warum":"Johannisbeeren mögen feuchten, humosen Boden und wurzeln flach; Mulch schützt vor Austrocknung, gut versorgte Sträucher sind weniger anfällig für Rotpustel.","q":["ribes-stuttgart-strauchbeeren","ribes-sachsen-johannisbeere","ribes-lfl-krankheiten","ribes-lwg-duengung"]},{"id":"mehltau","typ":"kontrolle","n":"Auf Mehltau achten","f":["05-01","07-31"],"ph":1,"kurz":"Gestauchte, vergilbte Triebspitzen auf Mehltau prüfen","schritte":["Triebspitzen auf weißen Belag, gestauchten Wuchs und vergilbte Blätter prüfen","Befallene Triebspitzen spätestens im Herbst zurückschneiden und vernichten","Bei Neupflanzung widerstandsfähige Sorten wie 'Titania', 'Ometa' oder 'Bona' wählen"],"warum":"Der Amerikanische Stachelbeermehltau befällt auch schwarze Johannisbeeren und kann Triebspitzen absterben lassen.","q":["ribes-lfl-krankheiten","ribes-lksh-mehltau"]},{"id":"saeulenrost","typ":"kontrolle","n":"Säulenrost kontrollieren","f":["06-15","09-30"],"ph":1,"kurz":"Blattunterseiten auf gelbbraune Rostpusteln prüfen","schritte":["Ab Frühsommer die Blattunterseiten auf gelbbraune Pusteln absuchen","Befallene Blätter bis zum Herbst abpflücken und entsorgen","Räumlichen Abstand zu fünfnadeligen Kiefern wie Weymouthskiefer oder Zirbe halten","Bei Neupflanzung robuste Sorten wie 'Titania' wählen"],"warum":"Der Rostpilz wechselt zwischen Johannisbeere und fünfnadeligen Kiefern; starker Befall entlaubt die Sträucher früh.","q":["ribes-lfl-krankheiten","ribes-sachsen-johannisbeere"]},{"id":"ernte","typ":"ernte","n":"Schwarze Johannisbeeren ernten","f":["06-25","07-31"],"ph":1,"kurz":"Je nach Sorte von Ende Juni bis Ende Juli pflücken","schritte":["Ernte nach Sorte planen: großfrüchtige wie 'Big Ben' ab Ende Juni, 'Titania' um Mitte Juli","Säuerliche Sorten wie 'Titania' für Saft und Gelee, milde wie 'Big Ben' zum Frischessen nutzen"],"warum":"Die Sorten unterscheiden sich in Reifezeit und Geschmack; so lässt sich die Ernte gezielt nutzen.","q":["ribes-lwg-beerensorten","ribes-lwg-beerenfaltblatt"],"sorten":{"Big Ben":["06-25","07-10"],"Bona":["06-25","07-10"],"Titania":["07-10","07-25"],"Ometa":["07-10","07-25"]}},{"id":"schnitt-nach-ernte","typ":"schnitt","n":"Erneuerungsschnitt nach der Ernte","f":["07-15","09-15"],"ph":1,"ab":4,"kurz":"Äste älter als 3 Jahre bodennah entfernen, Neutriebe fördern","schritte":["Jährlich alle Gerüstäste älter als 3 Jahre knapp über dem Boden abschneiden","3–4 kräftige Neutriebe als Ersatz stehen lassen, übrige Bodentriebe entfernen","Nach innen wachsende und zu dicht stehende Triebe herausnehmen","Insgesamt maßvoll schneiden, zu starker Rückschnitt fördert das Verrieseln","Wer es nach der Ernte nicht schafft: im Winter nach demselben Muster schneiden"],"warum":"Schwarze Johannisbeeren tragen vor allem an ein- und zweijährigem Holz; der frühe Austausch alter Äste sichert viel junges Fruchtholz.","q":["ribes-lwg-johannisbeerschnitt","ribes-lfl-krankheiten","ribes-sachsen-johannisbeere"]}]},
+{"id":"stachelbeere","n":"Stachelbeere","bot":"Ribes uva-crispa","typ":"strauch","kurz":"Dorniger Beerenstrauch für luftige Plätze; trägt schon am einjährigen Holz.","aufgaben":[{"id":"pflanzschnitt","typ":"schnitt","n":"Pflanzschnitt","f":["03-01","04-15"],"ph":0,"bis":1,"kurz":"Beim Pflanzen 4–5 starke Triebe behalten und einkürzen","schritte":["Bei wurzelnackten Sträuchern die 4–5 kräftigsten Triebe auswählen, die übrigen bodennah entfernen","Behaltene Triebe über einer nach außen zeigenden Knospe einkürzen","Stämmchen an einen Pfahl binden und die Kronentriebe um die Hälfte kürzen"],"warum":"Der Rückschnitt regt kräftige Bodentriebe an, aus denen das Gerüst des Strauchs entsteht.","q":["ribes-lwg-stachelbeerschnitt"]},{"id":"duengen","typ":"pflege","n":"Düngen mit Kompost","f":["03-25","04-15"],"ph":0,"kurz":"Kompost verteilen, Stickstoff sparsam dosieren","schritte":["Rund 2 l reifen Kompost je Strauch auf der Baumscheibe verteilen","Nur flach einarbeiten, nicht tief hacken – die Wurzeln liegen dicht unter der Oberfläche","Stickstoff sparsam geben, eine kalibetonte Versorgung bevorzugen"],"warum":"Viel Stickstoff macht Triebe weich und fördert den Mehltau; Kompost deckt den Bedarf an Phosphor und Kali.","q":["ribes-lwg-duengung","ribes-lksh-mehltau","ribes-stuttgart-strauchbeeren"]},{"id":"mulchen-giessen","typ":"pflege","n":"Mulchen und Gießen","f":["04-15","09-15"],"ph":0,"kurz":"Boden unter dem Strauch mit Mulch bedecken und feucht halten","schritte":["Dicke Schicht gut verrotteten Kompost oder Mist unter dem Strauch ausbringen","Bei Trockenheit wässern, damit kein Wassermangel entsteht","Bei jungen Pflanzen den Mulch ab September wegräumen, damit Wühlmäuse keinen Unterschlupf finden"],"warum":"Mulch hält die Feuchte im flachen Wurzelraum und unterdrückt Unkraut; Sträucher ohne Wasserstress sind weniger anfällig für die Rotpustelkrankheit.","q":["ribes-stuttgart-strauchbeeren","ribes-lfl-krankheiten","ribes-lwg-duengung"]},{"id":"blattwespe","typ":"kontrolle","n":"Stachelbeerblattwespe kontrollieren","f":["04-25","08-31"],"ph":1,"kurz":"Blätter auf Lochfraß und grünliche Larven prüfen, Larven absammeln","schritte":["Ab Ende April regelmäßig die Blätter im Strauchinneren und ihre Unterseiten absuchen","Eireihen an den Blattrippen und Larvengruppen samt Blatt abzupfen oder abschneiden","Bis Ende August weiter kontrollieren, da mehrere Generationen folgen","Bei starkem Befall Pflanzenschutzberatung fragen"],"warum":"Die Larven können Sträucher bis auf die Blattrippen kahl fressen; vorbeugen lässt sich nicht, früh abgesammelt bleibt der Schaden klein.","q":["ribes-lfl-krankheiten","ribes-lksh-blattwespe"]},{"id":"mehltau-sommer","typ":"kontrolle","n":"Mehltau-Triebspitzen entfernen","f":["05-01","07-31"],"ph":1,"kurz":"Weiß überzogene Triebspitzen gleich zurückschneiden","schritte":["Junge Triebspitzen, Blätter und Beeren auf weißen, abwischbaren Belag prüfen","Befallene Spitzen sofort zurückschneiden und das Schnittgut vernichten","Bei Neupflanzung robuste Sorten wie 'Invicta', 'Rokula', 'Remarka' oder 'Hinnonmäki' wählen"],"warum":"Der Amerikanische Stachelbeermehltau verfilzt Triebe und Beeren und macht die Früchte ungenießbar; früh entfernt breitet er sich weniger aus.","q":["ribes-lwg-stachelbeerschnitt","ribes-lwg-beerensorten","ribes-lksh-mehltau","ribes-lfl-krankheiten"]},{"id":"ernte","typ":"ernte","n":"Stachelbeeren ernten","f":["07-01","08-05"],"ph":1,"kurz":"Je nach Sorte von Anfang bis Ende Juli pflücken","schritte":["Frühe Sorten wie 'Rokula' ab Anfang Juli, späte wie 'Redeva' ab Ende Juli pflücken","Mehltaubefallene Beeren aussortieren, sie reifen nicht aus","Bei Vogelfraß die Sträucher zur Reife mit Netzen überspannen"],"warum":"Die Reifezeit hängt stark von der Sorte ab, und reife Beeren locken Vögel an.","q":["ribes-lwg-beerensorten","ribes-lfl-krankheiten"],"sorten":{"Rokula":["07-01","07-15"],"Invicta":["07-01","07-20"],"Remarka":["07-01","07-20"],"Redeva":["07-20","08-05"]}},{"id":"schnitt-nach-ernte","typ":"schnitt","n":"Auslichtungsschnitt nach der Ernte","f":["07-20","09-15"],"ph":1,"ab":4,"kurz":"Alte Gerüstäste bodennah entfernen, 3 kräftige Neutriebe stehen lassen","schritte":["6 bis 8 Gerüstäste als Grundgerüst erhalten","Jährlich 3 Äste älter als 4 Jahre (dunkles, stark verzweigtes Holz) knapp über dem Boden abschneiden","Dafür 3–4 kräftige Bodentriebe stehen lassen, alle übrigen an der Basis entfernen","Nach innen wachsende und zu dicht stehende Seitentriebe herausschneiden","Stark überhängende Zweige auf eine nach oben zeigende Knospe oder Verzweigung zurücknehmen"],"warum":"Ein lockerer, laufend verjüngter Strauch trocknet schneller ab, beugt Mehltau vor und bringt gleichmäßig gute Beeren.","q":["ribes-lwg-stachelbeerschnitt"]},{"id":"mehltau-herbst","typ":"kontrolle","n":"Befallene Triebspitzen im Herbst schneiden","f":["10-01","12-15"],"ph":0,"kurz":"Graubraun verfilzte Mehltauspitzen abschneiden und vernichten","schritte":["Triebspitzen mit grau-braunem, filzigem Belag zurückschneiden","Überzählige und tief am Boden liegende Äste mit entfernen","Schnittgut vernichten, nicht im Garten liegen lassen"],"warum":"Der Pilz überwintert in und an den befallenen Triebspitzen; was im Herbst fällt, kann im Frühjahr keine neuen Triebe anstecken.","q":["ribes-lwg-stachelbeerschnitt","ribes-lksh-mehltau","ribes-lfl-krankheiten"]}]},
+{"id":"kiwi","n":"Kiwi","bot":"Actinidia deliciosa","typ":"ranke","kurz":"Starkwüchsige, frostempfindliche Schlingpflanze; braucht Wärme und Befruchter.","aufgaben":[{"id":"pflanzung","typ":"pflege","n":"Pflanzung mit Befruchter","f":["05-01","05-31"],"ph":0,"bis":1,"kurz":"Im späten Frühjahr warm und geschützt pflanzen, männliche Pflanze dazu","schritte":["Sonnigen, windgeschützten Platz wählen, etwa an einer Südwestwand","Leicht sauren, humosen, durchlässigen Boden vorbereiten, Kalk meiden","Zu den weiblichen Pflanzen eine männliche Befruchtersorte wie 'Matua' setzen","Wurzelballen der Containerpflanze auseinanderziehen oder einschneiden, um Drehwuchs zu lösen","Stabiles Spalier bauen und den Wurzelbereich mit Rindenmulch abdecken"],"warum":"Kiwis sind zweihäusig und frostempfindlich: Ohne männliche Pflanze gibt es keine Früchte, und spät gepflanzt entgehen junge Pflanzen den Frösten.","q":["ribes-lwg-kiwi","ribes-sachsen-kiwi"]},{"id":"spaetfrost","typ":"kontrolle","n":"Austrieb auf Spätfrost beobachten","f":["04-10","05-20"],"ph":1,"kurz":"Junge Triebe tragen die Blüten – nach Frostnächten auf Schäden prüfen","schritte":["Ab dem Austrieb Nachtfrostwarnungen verfolgen","Nach Frostnächten junge Triebe und Blütenansätze auf Schäden prüfen","Bei wiederholten Frostschäden einen wärmeren Standort mit geringer Spätfrostgefahr wählen"],"warum":"Die Blüten sitzen am Grund der neuen Triebe; erfrieren diese, gibt es im selben Jahr keinen Fruchtansatz.","q":["ribes-lwg-kiwi","ribes-sachsen-kiwi","ribes-hauenstein-kiwi"]},{"id":"kompost-mulch","typ":"pflege","n":"Kompost und Mulch","f":["03-15","04-30"],"ph":0,"kurz":"Jährlich etwas Kompost geben, sonst zurückhaltend düngen","schritte":["Etwa 2 l Kompost je Quadratmeter im Wurzelbereich verteilen","Auf weitere Düngung verzichten, besonders bei Pflanzen ohne Früchte","Mulchschicht aus Rindenmulch oder Holzhäcksel erneuern"],"warum":"Kiwis kommen mit wenig Nährstoffen aus; Mulch hält im flachen Wurzelraum die Feuchte.","q":["ribes-sachsen-kiwi","ribes-hauenstein-kiwi"]},{"id":"giessen","typ":"pflege","n":"Gießen bei Trockenheit","f":["06-01","09-30"],"ph":0,"kurz":"Flachwurzler: bei anhaltender Trockenheit gründlich wässern","schritte":["Bei länger anhaltender Trockenheit gründlich gießen, vor allem tragende Pflanzen","Wurzelbereich mit Mulch bedeckt und den Fuß der Pflanze feucht halten"],"warum":"Kiwis wurzeln flach und brauchen viel Wasser, besonders im Vollertrag.","q":["ribes-sachsen-kiwi","ribes-hauenstein-kiwi"]},{"id":"sommerschnitt","typ":"schnitt","n":"Sommerschnitt der Fruchttriebe","f":["08-01","08-31"],"ph":1,"ab":3,"kurz":"Fruchttriebe wenige Blätter hinter der letzten Frucht einkürzen","schritte":["Anfang August fruchttragende Triebe 4–5 Blätter hinter der letzten Frucht einkürzen","Je Trieb 6–7 Früchte belassen","Zwei bis drei Wochen später nachschneiden, dann bis auf 2 Blätter hinter der letzten Frucht","Triebe ohne Fruchtansatz einmal um etwa zwei Drittel kürzen"],"warum":"Der Sommerschnitt lenkt die Kraft in die Früchte und hält die stark wuchernde Pflanze übersichtlich.","q":["ribes-lwg-kiwi","ribes-sachsen-kiwi"]},{"id":"ernte","typ":"ernte","n":"Kiwis ernten und nachreifen","f":["11-01","11-20"],"ph":1,"kurz":"Hart ernten, bevor richtiger Frost kommt, dann nachreifen lassen","schritte":["Früchte möglichst lange hängen lassen, aber vor dem ersten richtigen Frost pflücken","Die noch harten Früchte kühl lagern, etwa im Keller","Zum schnellen Nachreifen einige Kiwis zu Äpfeln legen, sonst getrennt von Äpfeln lagern","Essen, sobald die Früchte weich sind"],"warum":"Die Früchte brauchen rund fünf Monate und sind bei der Ernte noch hart; genussreif werden sie erst im Lager.","q":["ribes-lwg-kiwi","ribes-hauenstein-kiwi"]},{"id":"winterschutz","typ":"winterschutz","n":"Stammfuß schützen","f":["11-15","03-15"],"ph":0,"kurz":"Stammfuß im Winter mit Reisig, Vlies oder Jute schützen","schritte":["Vor stärkeren Frösten den Stammfuß mit Tannenreisig, Winterschutzvlies oder Jute einpacken","Junge Pflanzen und Pflanzen außerhalb milder Weinbaulagen besonders sorgfältig schützen"],"warum":"Unter etwa -12 °C bilden sich keine Blütenknospen, noch tiefere Fröste können die Pflanze schwer schädigen.","q":["ribes-lwg-kiwi","ribes-sachsen-kiwi","ribes-hauenstein-kiwi"]},{"id":"winterschnitt","typ":"schnitt","n":"Winterschnitt vor dem Saftfluss","f":["02-15","03-05"],"ph":0,"ab":3,"kurz":"Mitte Februar bis Anfang März schneiden, später bluten die Wunden","schritte":["Schnitt bis spätestens Anfang März abschließen, danach bluten die Schnittstellen stark","Zu dicht stehende Triebe und über 3 Jahre altes Fruchtholz am Haupttrieb entfernen","Neues Fruchtholz aus den Haupttrieben nachziehen","Vorjahrestriebe um zwei Drittel einkürzen","Männliche Pflanzen nur leicht auslichten","Schildläuse dabei mit dem Rücken der Schere abkratzen"],"warum":"Kiwis tragen an einjährigem Holz, das auf zweijährigem steht; ohne Schnitt verfilzt die Pflanze und die Früchte bleiben klein.","q":["ribes-lwg-kiwi","ribes-sachsen-kiwi"]}]},
+{"id":"kiwibeere","n":"Kiwibeere","bot":"Actinidia arguta","typ":"ranke","kurz":"Winterharte Mini-Kiwi mit glatter, essbarer Schale; meist zweihäusig.","aufgaben":[{"id":"kompost-mulch","typ":"pflege","n":"Kompost und Mulch","f":["03-15","04-30"],"ph":0,"kurz":"Etwas Kompost geben und den Wurzelbereich mulchen","schritte":["Etwa 2 l Kompost je Quadratmeter im Wurzelbereich verteilen","Wurzelbereich mit Rindenmulch oder Holzhäcksel abdecken","Nicht kalken – die Pflanze verträgt kalkhaltigen Boden schlecht"],"warum":"Kiwibeeren lieben humosen, leicht sauren, lockeren Boden; mehr Dünger brauchen sie kaum.","q":["ribes-sachsen-kiwi","ribes-lwg-kiwibeere"]},{"id":"spaetfrost","typ":"kontrolle","n":"Austrieb auf Spätfrost beobachten","f":["04-01","05-15"],"ph":1,"kurz":"Austrieb beginnt im April – nach Frostnächten junge Triebe prüfen","schritte":["Ab dem Austrieb Nachtfrostwarnungen verfolgen","Nach Frostnächten junge Triebe auf Schäden prüfen","Bei Neupflanzung einen warmen, windgeschützten Platz wählen"],"warum":"Die Pflanze ist im Winter sehr frosthart, der frühe Austrieb kann aber durch Spätfröste geschädigt werden.","q":["ribes-lwg-kiwibeere","ribes-sachsen-kiwi","ribes-hauenstein-kiwi"]},{"id":"giessen","typ":"pflege","n":"Gießen und Fuß beschatten","f":["05-15","09-15"],"ph":0,"kurz":"Bei Trockenheit durchdringend gießen, Pflanzenfuß beschatten","schritte":["Bei längerer Trockenheit durchdringend gießen","Pflanzenfuß bei starker Sonneneinstrahlung beschatten"],"warum":"Kiwibeeren wurzeln flach und mögen einen feuchten, schattigen Fuß bei sonniger Krone.","q":["ribes-lwg-kiwibeere","ribes-hauenstein-kiwi"]},{"id":"peitschentriebe","typ":"schnitt","n":"Peitschentriebe kürzen","f":["06-01","09-15"],"ph":1,"kurz":"Lange Peitschentriebe mehrmals im Sommer auf kurze Stummel kürzen","schritte":["Ab Juni lange, rankende Peitschentriebe auf kurze Stummel zurückschneiden","Mehrmals im Sommer wiederholen"],"warum":"Die starkwüchsige Liane bildet viele lange Triebe, die das Gerüst überwuchern und Licht von den Früchten nehmen.","q":["ribes-lwg-kiwibeere","ribes-lwg-beerensorten"]},{"id":"sommerschnitt","typ":"schnitt","n":"Sommerschnitt der Fruchttriebe","f":["08-01","08-31"],"ph":1,"ab":3,"kurz":"Fruchttriebe auf 8–10 Blätter über den Früchten einkürzen","schritte":["Fruchttriebe im August auf 8–10 Blätter oberhalb der Früchte einkürzen","Fruchtzapfen nach 3–4 Jahren am Hauptast wegschneiden","Als Ersatz junge Triebe am Hauptast nachziehen"],"warum":"Der Schnitt hält das Fruchtholz jung und lenkt die Kraft in die reifenden Früchte.","q":["ribes-lwg-kiwibeere","ribes-hauenstein-kiwi"]},{"id":"ernte","typ":"ernte","n":"Kiwibeeren ernten","f":["10-01","10-31"],"ph":1,"kurz":"Ab Anfang Oktober nach und nach ernten, zum Lagern noch fest","schritte":["Über mehrere Wochen nach und nach ernten, die Früchte reifen nacheinander","Zum Lagern knapp reif und noch fest ernten, gekühlt halten sie etwa 4 Wochen","Früchte mit der Schere einzeln oder als ganzes Ästchen abschneiden, nicht abzupfen","Zum Frischessen voll ausreifen lassen, die glatte Schale wird mitgegessen"],"warum":"Knapp reif geerntete Beeren reifen nach und lassen sich lagern; abgezupfte Früchte bekommen Wunden und faulen leicht.","q":["ribes-lwg-kiwibeere","ribes-lwg-beerensorten"],"sorten":{"Ambrosia":["10-01","10-15"],"Weiki":["10-10","10-31"],"Issai":["10-01","10-31"]}},{"id":"winterschnitt","typ":"schnitt","n":"Winterschnitt","f":["02-01","03-15"],"ph":0,"ab":3,"kurz":"Fruchttriebe auf 3–4 Augen zurückschneiden, bis Mitte März fertig","schritte":["Im Februar bis Mitte März die Fruchttriebe des Vorjahres auf 3–4 Augen zurückschneiden","Männliche Pflanzen auslichten und in der Länge begrenzen","Seitenäste waagrecht am Gerüst anbinden und auf Gerüstlänge kürzen"],"warum":"Die Blüten entstehen an jungen Trieben; der kurze Zapfenschnitt wie bei der Weinrebe hält die Pflanze fruchtbar und überschaubar.","q":["ribes-lwg-kiwibeere"]},{"id":"schildlaeuse","typ":"kontrolle","n":"Schildläuse abkratzen","f":["02-01","03-15"],"ph":0,"kurz":"Beim Winterschnitt das Holz auf Schildläuse prüfen und abkratzen","schritte":["Triebe und Äste beim Winterschnitt auf Schildläuse absuchen","Befall mit dem Rücken der Schere abschaben"],"warum":"Krankheiten spielen bei Kiwis kaum eine Rolle, Schildläuse treten aber auf und lassen sich mechanisch gut entfernen.","q":["ribes-sachsen-kiwi"]}]}
+];
+const QUELLEN={
+"kern-lfl-kernobst":{"titel":"Integrierter Pflanzenschutz Kernobstbau – Krankheiten und Schädlinge","hrsg":"Bayerische Landesanstalt für Landwirtschaft, Institut für Pflanzenschutz","url":"https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/kernobstbau-lfl-merkblatt.pdf"},
+"kern-lfl-walnuss-hasel":{"titel":"Integrierter Pflanzenschutz Walnuss und Haselnuss – Krankheiten und Schädlinge","hrsg":"Bayerische Landesanstalt für Landwirtschaft","url":"https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/integrierter-pflanzenschutz_walnuss-und-haselnuss_lfl-merkblatt.pdf"},
+"kern-lfulg-ausduennung":{"titel":"Bessere Äpfel durch Handausdünnung (Gartentipp Juni 2023)","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Sächsische Gartenakademie","url":"https://www.gartenakademie.sachsen.de/download/Bessere_Aepfel_durch_Handausduennung.pdf"},
+"kern-lfulg-erntetermin":{"titel":"Ernteterminbestimmung und Lagerung von Äpfeln (Gartentipp August 2017)","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Sächsische Gartenakademie","url":"https://www.gartenakademie.sachsen.de/download/Ernteterminbestimmung_und_Lagerung_bei_Aepfeln.pdf"},
+"kern-lfulg-feuerbrand":{"titel":"Bakterieller Feuerbrand – Verhalten bei Verdacht auf Befall","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie","url":"https://landwirtschaft.sachsen.de/download/220630_Merkblatt_Feuerbrand.pdf"},
+"kern-lfulg-haselnuss":{"titel":"Haselnüsse – knackig, schön (Gartentipp Februar 2023)","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Sächsische Gartenakademie","url":"https://www.gartenakademie.sachsen.de/download/Gartentipp_Februar_2023.pdf"},
+"kern-lfulg-pflanzschnitt":{"titel":"Der Pflanzschnitt von Obstgehölzen – Besonderheiten bei Spindelerziehung und Pfirsich (Gartentipp)","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Sächsische Gartenakademie","url":"https://www.gartenakademie.sachsen.de/download/Pflanzschnitt_bei_Obstgehoelzen.pdf"},
+"kern-lfulg-schnitt-apfel":{"titel":"Schnitt von Apfelbäumen (Lehrgang im Obstgehölzschnitt)","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Gartenakademie","url":"https://publikationen.sachsen.de/bdb/artikel/41193/documents/62866"},
+"kern-lfulg-sommerschnitt":{"titel":"Sommerschnitt bei Kernobst (Gartentipp August 2014)","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Sächsische Gartenakademie","url":"https://www.gartenakademie.sachsen.de/download/Sommerschnitt_bei_Kernobst.pdf"},
+"kern-lfulg-stammpflege":{"titel":"Stammpflege bei Obstgehölzen im Frühjahr (Pflanzenschutzhinweis)","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Sächsische Gartenakademie","url":"https://www.gartenakademie.sachsen.de/download/1_Stammpflege_bei_Obstgehoelzen.pdf"},
+"kern-lksh-haselnussbohrer":{"titel":"Haselnussbohrer (Curculio nucum)","hrsg":"Landwirtschaftskammer Schleswig-Holstein","url":"https://www.lksh.de/fileadmin/PDFs/Gartenbau/Haselnussbohrer.pdf"},
+"kern-lksh-walnuss":{"titel":"Krankheiten und Schädlinge an Walnuss","hrsg":"Landwirtschaftskammer Schleswig-Holstein","url":"https://www.lksh.de/fileadmin/PDFs/Gartenbau/Walnuss.pdf"},
+"kern-lwg-apfelsorten":{"titel":"Empfehlenswerte Apfelsorten für den Haus- und Kleingarten (3162 a)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3162_a_apfelsorten_bf.pdf"},
+"kern-lwg-apfelwickler":{"titel":"Apfelwickler: wurmige Früchte (Merkblatt 3352)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3352-apfelwickler.pdf"},
+"kern-lwg-bewaesserung":{"titel":"Bewässerung im Haus- und Kleingarten (Berichte der Bayerischen Gartenakademie 4)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/bewaesserung_bericht_4.pdf"},
+"kern-lwg-birnengitterrost":{"titel":"Krankheit an der Birne: Birnengitterrost (Merkblatt 3351)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_birnengitterrost.pdf"},
+"kern-lwg-birnensorten":{"titel":"Birnensorten für den Garten (Merkblatt 3152)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_birne_3152.pdf"},
+"kern-lwg-duengung":{"titel":"Hinweise zur Düngung von Obstgehölzen im Garten (Merkblatt 3201)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3201-duengung_obstgehoelze.pdf"},
+"kern-lwg-haselnuss-vortrag":{"titel":"Eine harte Nuss – Haselnüsse professionell anbauen (Vortragsfolien, Februar 2025)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Kompetenzzentrum Ökogartenbau","url":"https://ogv.at/fileadmin/vereinsdaten/baumwarter/Vortrag_Haselnuesse_Pires_Heise.pdf"},
+"kern-lwg-walnuss":{"titel":"Echte Walnuss (Juglans regia) (Merkblatt 3191)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3191-echte_walnuss.pdf"},
+"kern-lwg-winterschnitt-apfel":{"titel":"Winterschnitt bei Apfelbäumen (Merkblatt 3164)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/winterschnitt_apfel_infoschrift_3164.pdf"},
+"kern-rlp-apfelsorten":{"titel":"Apfelsorten für den Hausgarten: Robust, geschmackvoll und vielfältig (Gartenratgeber 10/2012)","hrsg":"Gartenakademie Rheinland-Pfalz (DLR), Beitrag des Bayerischen Obstzentrums","url":"https://www.gartenakademie.rlp.de/Internet/global/Themen.nsf/(Web_P_GA_XP_Kat_UKat)/78C93C3B55319071C1257A92004592EF/$FILE/Neumüller-Apfelsorten_fuer_den_Hausgarten_11_2012.pdf"},
+"kern-stuttgart-frostspanner":{"titel":"Der Frostspanner","hrsg":"Landeshauptstadt Stuttgart, Beratungsstelle für Obstbau","url":"https://www.stuttgart.de/medien/ibs/frostspanner22.pdf"},
+"kern-unikassel-haselnuss":{"titel":"Haselnuss-Einsteiger – Online-Veranstaltung des Projekts NuPiWi (27.11.2025)","hrsg":"Universität Kassel, Fachgebiet Agroforst / NuPiWi","url":"https://www.uni-kassel.de/forschung/files/agroforst/pdf/Veranstaltungen/2025-11-27-Haselnuss-Anbau_f%C3%BCr_Neueinsteiger.pdf"},
+"ribes-hauenstein-kiwi":{"titel":"Wie pflanze ich … Kiwis (Pflanzanleitung)","hrsg":"Hauenstein AG, Baumschule (Aktion von JardinSuisse, pflanzanleitungen.ch)","url":"https://www.hauenstein-rafz.ch/hauenstein-wAssets/docs/pflanzenanleitungen/kiwi.pdf"},
+"ribes-lfl-krankheiten":{"titel":"Integrierter Pflanzenschutz: Johannisbeeren/Stachelbeeren – Krankheiten und Schädlinge","hrsg":"Bayerische Landesanstalt für Landwirtschaft (LfL), Institut für Pflanzenschutz","url":"https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/johannis-stachelbeeren-krankheiten-schaedlinge_lfl-merkblatt.pdf"},
+"ribes-lksh-blattwespe":{"titel":"Stachelbeerblattwespen (Nematus ribesii)","hrsg":"Landwirtschaftskammer Schleswig-Holstein, Pflanzenschutzdienst","url":"https://www.lksh.de/fileadmin/PDFs/Gartenbau/Stachelbeerblattwespen.pdf"},
+"ribes-lksh-gallmilbe":{"titel":"Johannisbeergallmilbe (Cecidophyopsis ribis)","hrsg":"Landwirtschaftskammer Schleswig-Holstein, Pflanzenschutzdienst","url":"https://www.lksh.de/fileadmin/PDFs/Gartenbau/Johannisbeergallmilbe.pdf"},
+"ribes-lksh-mehltau":{"titel":"Amerikanischer Stachelbeermehltau","hrsg":"Landwirtschaftskammer Schleswig-Holstein, Pflanzenschutzdienst","url":"https://www.lksh.de/fileadmin/PDFs/Gartenbau/Amerikanischer_Stachelbeermehltau.pdf"},
+"ribes-lwg-beerenfaltblatt":{"titel":"Beerenobst – die besten Sorten für Ihren Garten (Faltblatt, Stand Juni 2025)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau","url":"https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3161_a_beerenobst_bf.pdf"},
+"ribes-lwg-beerensorten":{"titel":"Empfehlenswerte Beerenobst-Sorten für den Haus- und Kleingarten (Merkblatt 3161/b)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3161b_beerenobst.pdf"},
+"ribes-lwg-duengung":{"titel":"Hinweise zur Düngung von Obstgehölzen im Garten (Merkblatt 3201)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3201-duengung_obstgehoelze.pdf"},
+"ribes-lwg-johannisbeerschnitt":{"titel":"Schnitt des Beerenobstes – Johannisbeere (Merkblatt 3165)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_johannisbeere_infoschrift_3165.pdf"},
+"ribes-lwg-kiwi":{"titel":"Großfruchtige Kiwi (Actinidia deliciosa) (Merkblatt 3169)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3169-großfruechtige_kiwi.pdf"},
+"ribes-lwg-kiwibeere":{"titel":"Kiwibeere, die kleinfruchtige Kiwi (Actinidia arguta) (Merkblatt 3170)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3170-kiwibeere_kleinfruchtige_kiwi.pdf"},
+"ribes-lwg-stachelbeerschnitt":{"titel":"Schnitt des Beerenobstes – Stachelbeere (Merkblatt 3167)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3167-schnitt_stachelbeere.pdf"},
+"ribes-sachsen-johannisbeere":{"titel":"Pflanzung von Johannisbeeren im Garten (Gartentipp Februar 2020)","hrsg":"Sächsische Gartenakademie, Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG)","url":"https://www.gartenakademie.sachsen.de/download/Pflanzung_von_Johannisbeeren.pdf"},
+"ribes-sachsen-kiwi":{"titel":"Anbau von Kiwis im Garten","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG)","url":"https://publikationen.sachsen.de/bdb/artikel/25125/documents/34770"},
+"ribes-stuttgart-strauchbeeren":{"titel":"Moderne Kulturtechnik bei Strauchbeeren (Stand 11/26)","hrsg":"Landeshauptstadt Stuttgart, Liegenschaftsamt, Beratungsstelle für Obstbau","url":"https://www.stuttgart.de/medien/ibs/moderne_kulturtechnik_von_strauchbeeren26.pdf"},
+"rubus-dlr-kef":{"titel":"Die Kirschessigfliege – Informationen und Empfehlungen, abgeändert für den Hausgarten","hrsg":"Dienstleistungszentrum Ländlicher Raum Rheinpfalz, Institut für Phytomedizin (über Gartenakademie Rheinland-Pfalz)","url":"https://www.gartenakademie.rlp.de/Internet/global/Themen.nsf/(Web_P_GA_XP_Kat_UKat)/BCEEE2950CA9345EC125800500358BFF/$FILE/Kirschessigfliege.compressed.pdf"},
+"rubus-lksh-himbeere":{"titel":"Erkrankungen der Himbeeren","hrsg":"Landwirtschaftskammer Schleswig-Holstein, Pflanzenschutz","url":"https://www.lksh.de/fileadmin/PDFs/Gartenbau/Himbeere_Erkrankungen.pdf"},
+"rubus-lwg-brombeerschnitt":{"titel":"Schnitt des Beerenobstes – Brombeere (Merkblatt 3171)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/brombeere_schnitt_3171.pdf"},
+"rubus-lwg-heidelbeere":{"titel":"Kulturheidelbeeren im eigenen Garten (Merkblatt 3163)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3163-kulturheidelbeeren.pdf"},
+"rubus-lwg-himbeerschnitt":{"titel":"Schnitt des Beerenobstes – Himbeere (Merkblatt 3168)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_beerenobst_himbeere_infoschrift.pdf"},
+"rubus-lwg-kef":{"titel":"Kirschessigfliege – Umgang im Haus- und Kleingarten (Stand Juni 2025)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3363_a_kirschessigfliege_bf.pdf"},
+"rubus-lwg-sorten-2017":{"titel":"Empfehlenswerte Beerenobst-Sorten für den Haus- und Kleingarten (Merkblatt 3161/b)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3161b_beerenobst.pdf"},
+"rubus-lwg-sorten-2025":{"titel":"Beerenobst – die besten Sorten für Ihren Garten (Stand Juni 2025)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3161_a_beerenobst_bf.pdf"},
+"rubus-sn-brombeere":{"titel":"Brombeeren im Garten","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie","url":"https://publikationen.sachsen.de/bdb/artikel/13623/documents/32842"},
+"rubus-sn-heidelbeere":{"titel":"Kulturheidelbeeren im Garten","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie","url":"https://publikationen.sachsen.de/bdb/artikel/13801/documents/40481"},
+"rubus-sn-himbeeranbau":{"titel":"Gartentipp: Himbeeranbau im Garten","hrsg":"Sächsische Gartenakademie (LfULG)","url":"https://www.gartenakademie.sachsen.de/download/Himbeeranbau.pdf"},
+"rubus-sn-himbeerpflege":{"titel":"Gartentipp: Pflege von Himbeeren im Garten","hrsg":"Sächsische Gartenakademie (LfULG)","url":"https://www.gartenakademie.sachsen.de/download/Pflege_von_Himbeeren.pdf"},
+"rubus-sn-rutenkrankheiten":{"titel":"Rutenkrankheiten an Himbeeren und Brombeeren","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie, Gartenakademie","url":"https://publikationen.sachsen.de/bdb/artikel/13922/documents/16314"},
+"rubus-sn-rutensterben":{"titel":"Pflanzenschutzhinweis: Absterben bei Himbeerruten","hrsg":"Sächsische Gartenakademie (LfULG)","url":"https://www.gartenakademie.sachsen.de/download/7_Absterben_bei_Himbeerruten.pdf"},
+"rubus-uba-beeren":{"titel":"Pflanzenschutz im Obstgarten: Beeren","hrsg":"Umweltbundesamt","url":"https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/pflanzenschutz-im-obstgarten-beeren"},
+"stein-lfulg-pfirsich":{"titel":"Anbau von Pfirsichen und Aprikosen im Kleingarten","hrsg":"Sächsische Landesanstalt für Landwirtschaft, Gartenakademie","url":"https://publikationen.sachsen.de/bdb/artikel/13407/documents/15182"},
+"stein-lfulg-sauerkirschen":{"titel":"Sauerkirschen im Garten","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie","url":"https://publikationen.sachsen.de/bdb/artikel/13958/documents/36748"},
+"stein-lfulg-suesskirschen":{"titel":"Süßkirschen im Garten","hrsg":"Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie","url":"https://publikationen.sachsen.de/bdb/artikel/13550/documents/75438"},
+"stein-lksh-gespinstmotten":{"titel":"Gespinstmotten","hrsg":"Landwirtschaftskammer Schleswig-Holstein, Pflanzenschutz","url":"https://www.lksh.de/fileadmin/PDFs/Gartenbau/Gespinstmotten.pdf"},
+"stein-lsbb-wildobst":{"titel":"Empfehlungen für die Verwendung von Wildobst für Kompensationspflanzungen (Steckbrief Kirschpflaume)","hrsg":"Landesbetrieb Straßenwesen Brandenburg","url":"https://www.ls.brandenburg.de/sixcms/media.php/9/Wildobstkatalog%20Endfassung%2005_2011.pdf"},
+"stein-lwg-duengung":{"titel":"Hinweise zur Düngung von Obstgehölzen im Garten (Merkblatt 3201)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3201-duengung_obstgehoelze.pdf"},
+"stein-lwg-kef":{"titel":"Kirschessigfliege – Umgang im Haus- und Kleingarten","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3363_a_kirschessigfliege_bf.pdf"},
+"stein-lwg-kff":{"titel":"Kirschfruchtfliege – der Wurm in der Kirsche (Merkblatt 3353)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/kirschfruchtfliege_infoschrift.pdf"},
+"stein-lwg-kraeusel":{"titel":"Kräuselkrankheit am Pfirsich","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/pfirsich_kraeuselkrankheit.pdf"},
+"stein-lwg-monilia":{"titel":"Monilia – Pilzkrankheit an Kern- und Steinobst (Merkblatt 3360)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_monilia.pdf"},
+"stein-lwg-pfirsich-schnitt":{"titel":"Schnitt von Pfirsich (Merkblatt 3173)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3173-schnitt_pfirsich.pdf"},
+"stein-lwg-sauerkirsche-schnitt":{"titel":"Schnitt der Sauerkirsche (Merkblatt 3172)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_der_sauerkirsche_infoschrift_3172.pdf"},
+"stein-lwg-sauerkirsche-sorten":{"titel":"Sortenschilder Sauerkirsche (Reife in Kirschwochen)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau","url":"https://lwg.bayern.de/mam/cms06/landespflege/dateien/250901_a6_sauerkirsche_sortenschildchen_bf.pdf"},
+"stein-lwg-sorten-2025":{"titel":"Steinobst – die besten Sorten für Ihren Garten","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3160_a_steinobst_bf.pdf"},
+"stein-lwg-sorten-3160":{"titel":"Empfehlenswerte Steinobst-Sorten (Merkblatt 3160)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/steinobstsorten_infoschrift_3160.pdf"},
+"stein-lwg-suesskirsche-spindel":{"titel":"Süßkirschen auf schwachwachsenden Unterlagen (Merkblatt 3159)","hrsg":"Bayerische Landesanstalt für Weinbau und Gartenbau, Bayerische Gartenakademie","url":"https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/spindelerziehung_süßkirsche_infoschrift_3159.pdf"},
+"stein-rlp-pfirsich":{"titel":"Schnitt der Obstgehölze: Pfirsiche als Hohlkrone","hrsg":"Gartenakademie Rheinland-Pfalz (DLR)","url":"https://www.gartenakademie.rlp.de/Internet/global/Themen.nsf/(Web_P_GA_XP_Kat_UKat)/3F10AF5D573AF46AC1257706004D76EC/$FILE/Schnitt%20Pfirsich%20ok.pdf"},
+"stein-sga-monilia":{"titel":"Bekämpfung von Monilia-Spitzendürre (Pflanzenschutzhinweis)","hrsg":"Sächsische Gartenakademie (LfULG)","url":"https://www.gartenakademie.sachsen.de/download/3_Gegenmassnahmen_bei_Monilia_Spitzenduerre.pdf"},
+"stein-sga-steinobstzeit":{"titel":"Sommerzeit ist Steinobstzeit (Gartentipp 2018)","hrsg":"Sächsische Gartenakademie (LfULG)","url":"https://www.gartenakademie.sachsen.de/download/Sommerzeit_ist_Steinobstzeit.pdf"},
+"stein-uhoh-kirschpflaume":{"titel":"Hohenheimer Gärten: Die Kirschpflaume (Was blüht uns im Februar 2019)","hrsg":"Universität Hohenheim, Hohenheimer Gärten","url":"https://gaerten.uni-hohenheim.de/fileadmin/einrichtungen/gartenbau/pdf_dateien/Was_blueht_uns/19-02_Was_blu__ht_uns_im_Februar_2019.pdf"}
+};
+/* @@INHALTE-ENDE@@ */
+
+/* Fotos aus Saisonobst (Wikimedia Commons). FOTO ordnet jeder Art eine Bilddatei img/<name>.jpg zu. */
+const FOTO={apfel:"apfel",birne:"birne",suesskirsche:"suesskirsche",sauerkirsche:"sauerkirsche",pfirsich:"pfirsich",walnuss:"walnuss",haselnuss:"hasel",
+  "himbeere-sommer":"himbeere","himbeere-herbst":"himbeere",brombeere:"brombeere",heidelbeere:"heidel","johannisbeere-rot":"rjoh","johannisbeere-schwarz":"sjoh",
+  stachelbeere:"stachel",kiwi:"kiwi",kiwibeere:"kiwibeere"};
+const BILDER={
+"apfel":{"a":"Abhijit Tembhekar from Mumbai, India","l":"CC BY 2.0","u":"https://creativecommons.org/licenses/by/2.0","f":"Red Apple.jpg"},
+"birne":{"a":"Rhododendrites","l":"CC BY-SA 4.0","u":"https://creativecommons.org/licenses/by-sa/4.0","f":"D'anjou pear.jpg"},
+"brombeere":{"a":"Ivar Leidus","l":"CC BY-SA 4.0","u":"https://creativecommons.org/licenses/by-sa/4.0","f":"Blackberries (Rubus fruticosus).jpg"},
+"hasel":{"a":"Ivar Leidus","l":"CC BY-SA 4.0","u":"https://creativecommons.org/licenses/by-sa/4.0","f":"Hazelnuts (Corylus avellana) - whole with kernels.jpg"},
+"heidel":{"a":"Petar Milošević","l":"CC BY-SA 4.0","u":"https://creativecommons.org/licenses/by-sa/4.0","f":"Dish of blueberries.jpg"},
+"himbeere":{"a":"Vassil","l":"Public domain","u":"","f":"Framboise Margy 3.jpg"},
+"kiwi":{"a":"André Karwath aka Aka","l":"CC BY-SA 2.5","u":"https://creativecommons.org/licenses/by-sa/2.5","f":"Kiwi aka.jpg"},
+"kiwibeere":{"a":"Rillke","l":"CC BY 3.0","u":"https://creativecommons.org/licenses/by/3.0","f":"Actinidia arguta fruit - hardy kiwi - Kiwibeere 05.jpg"},
+"pfirsich":{"a":"Cary Bass","l":"CC BY-SA 3.0","u":"https://creativecommons.org/licenses/by-sa/3.0","f":"Bowl of peaches with colour enhanced.jpg"},
+"rjoh":{"a":"Rasbak","l":"CC BY-SA 3.0","u":"http://creativecommons.org/licenses/by-sa/3.0/","f":"Rode bessen (Ribes rubrum).jpg"},
+"sauerkirsche":{"a":"Emilian Robert Vicol from Com. Balanesti, Romania","l":"CC BY 2.0","u":"https://creativecommons.org/licenses/by/2.0","f":"Morello Cherry (4792554810).jpg"},
+"sjoh":{"a":"Saxo","l":"Public domain","u":"","f":"Schwarzejohannisbeere.jpg"},
+"stachel":{"a":"neurovelho","l":"CC BY-SA 3.0","u":"https://creativecommons.org/licenses/by-sa/3.0","f":"Gooseberries.jpg"},
+"suesskirsche":{"a":"Benjamint444, edited by Fir0002","l":"CC BY-SA 3.0","u":"http://creativecommons.org/licenses/by-sa/3.0/","f":"Cherry Stella444.jpg"},
+"walnuss":{"a":"Ivar Leidus","l":"CC BY-SA 4.0","u":"https://creativecommons.org/licenses/by-sa/4.0","f":"Walnuts - whole and open with halved kernel.jpg"}
+};
+
+const TYPEN={schnitt:"Schnitt",pflege:"Pflege",kontrolle:"Kontrolle",ernte:"Ernte",winterschutz:"Winterschutz"};
+const ARTEN=Object.fromEntries(KATALOG.map(a=>[a.id,a]));
+
+/* ---------- Ortsverzeichnis: [Name, Land, Breite, Länge, Höhe m, Lage (w = warm), Suchbegriffe] ---------- */
+const G=[
+["Berlin","DE",52.52,13.40,34],["Hamburg","DE",53.55,9.99,10],["München","DE",48.14,11.58,519,"","munich muenchen"],["Köln","DE",50.94,6.96,53,"w","cologne koeln"],
+["Frankfurt am Main","DE",50.11,8.68,112,"w","frankfurt"],["Stuttgart","DE",48.78,9.18,245,"w"],["Düsseldorf","DE",51.23,6.78,38],["Leipzig","DE",51.34,12.37,113],
+["Dortmund","DE",51.51,7.47,86],["Essen","DE",51.46,7.01,116],["Bremen","DE",53.08,8.80,12],["Dresden","DE",51.05,13.74,113,"w"],["Hannover","DE",52.37,9.73,55],
+["Nürnberg","DE",49.45,11.08,309,"","nuremberg"],["Duisburg","DE",51.43,6.76,31],["Bochum","DE",51.48,7.22,100],["Wuppertal","DE",51.26,7.15,160],["Bielefeld","DE",52.02,8.53,118],
+["Bonn","DE",50.74,7.10,60,"w"],["Münster","DE",51.96,7.63,60],["Mannheim","DE",49.49,8.47,97,"w"],["Karlsruhe","DE",49.01,8.40,115,"w"],["Augsburg","DE",48.37,10.90,494],
+["Wiesbaden","DE",50.08,8.24,115,"w"],["Mönchengladbach","DE",51.19,6.44,70],["Aachen","DE",50.78,6.08,175],["Braunschweig","DE",52.27,10.52,75],["Kiel","DE",54.32,10.14,5],
+["Chemnitz","DE",50.83,12.92,300],["Halle (Saale)","DE",51.48,11.97,90],["Magdeburg","DE",52.13,11.63,55],["Freiburg im Breisgau","DE",47.99,7.84,278,"w"],["Krefeld","DE",51.33,6.56,35],
+["Mainz","DE",50.00,8.27,89,"w"],["Lübeck","DE",53.87,10.69,13],["Erfurt","DE",50.98,11.03,195],["Oberhausen","DE",51.47,6.85,45],["Rostock","DE",54.09,12.10,13],
+["Kassel","DE",51.31,9.48,165],["Hagen","DE",51.36,7.47,105],["Potsdam","DE",52.39,13.06,35],["Saarbrücken","DE",49.23,7.00,230],["Hamm","DE",51.68,7.82,63],
+["Ludwigshafen am Rhein","DE",49.48,8.44,96,"w"],["Oldenburg","DE",53.14,8.21,7],["Osnabrück","DE",52.28,8.05,63],["Heidelberg","DE",49.40,8.69,114,"w"],["Darmstadt","DE",49.87,8.65,144,"w"],
+["Solingen","DE",51.17,7.08,220],["Regensburg","DE",49.01,12.10,343],["Paderborn","DE",51.72,8.75,110],["Ingolstadt","DE",48.77,11.43,374],["Würzburg","DE",49.79,9.95,177,"w"],
+["Ulm","DE",48.40,9.99,479],["Wolfsburg","DE",52.42,10.79,60],["Heilbronn","DE",49.14,9.22,157,"w"],["Göttingen","DE",51.54,9.93,150],["Pforzheim","DE",48.89,8.70,261],
+["Offenbach am Main","DE",50.10,8.77,100,"w"],["Trier","DE",49.75,6.64,130,"w"],["Reutlingen","DE",48.49,9.21,382],["Bremerhaven","DE",53.55,8.58,3],["Koblenz","DE",50.36,7.59,65,"w"],
+["Jena","DE",50.93,11.59,155],["Gera","DE",50.88,12.08,205],["Siegen","DE",50.87,8.02,290],["Hildesheim","DE",52.15,9.95,89],["Cottbus","DE",51.76,14.33,75],
+["Schwerin","DE",53.63,11.41,40],["Zwickau","DE",50.72,12.50,270],["Plauen","DE",50.50,12.14,400],["Görlitz","DE",51.15,14.99,200],["Bautzen","DE",51.18,14.42,200],
+["Frankfurt (Oder)","DE",52.34,14.55,30],["Oranienburg","DE",52.75,13.24,35],["Eberswalde","DE",52.83,13.82,30],["Neubrandenburg","DE",53.56,13.26,20],["Greifswald","DE",54.10,13.38,5],
+["Stralsund","DE",54.31,13.09,5],["Flensburg","DE",54.79,9.44,20],["Husum","DE",54.48,9.05,5],["Itzehoe","DE",53.92,9.52,10],["Lüneburg","DE",53.25,10.41,17],
+["Celle","DE",52.62,10.08,40],["Stade","DE",53.60,9.48,7,"","altes land jork"],["Cuxhaven","DE",53.87,8.69,5],["Wilhelmshaven","DE",53.53,8.11,2],["Emden","DE",53.37,7.21,1],
+["Hameln","DE",52.10,9.36,68],["Detmold","DE",51.94,8.88,135],["Herford","DE",52.11,8.67,70],["Fulda","DE",50.55,9.68,261],["Gießen","DE",50.58,8.68,160],["Marburg","DE",50.81,8.77,190],
+["Bad Kreuznach","DE",49.84,7.87,105,"w"],["Kaiserslautern","DE",49.44,7.77,235],["Neustadt an der Weinstraße","DE",49.35,8.14,136,"w"],["Landau in der Pfalz","DE",49.20,8.12,144,"w"],
+["Konstanz","DE",47.66,9.18,405],["Friedrichshafen","DE",47.65,9.48,400],["Ravensburg","DE",47.78,9.61,450],["Lindau","DE",47.55,9.69,400],["Villingen-Schwenningen","DE",48.06,8.46,700],
+["Offenburg","DE",48.47,7.94,160,"w"],["Oberkirch","DE",48.53,8.08,194,"w"],["Bühl (Baden)","DE",48.70,8.13,135,"w"],["Tübingen","DE",48.52,9.06,341],["Aalen","DE",48.84,10.09,430],
+["Göppingen","DE",48.70,9.65,323],["Ludwigsburg","DE",48.89,9.19,292,"w"],["Böblingen","DE",48.68,9.01,440],["Kempten","DE",47.73,10.31,674],["Garmisch-Partenkirchen","DE",47.49,11.10,708],
+["Rosenheim","DE",47.86,12.12,446],["Landshut","DE",48.54,12.15,393],["Passau","DE",48.57,13.43,300],["Bayreuth","DE",49.95,11.58,340],["Hof","DE",50.31,11.92,495],
+["Bamberg","DE",49.89,10.89,262],["Coburg","DE",50.26,10.96,297],["Erlangen","DE",49.60,11.00,279],["Ansbach","DE",49.30,10.57,405],["Amberg","DE",49.44,11.86,374],
+["Weiden in der Oberpfalz","DE",49.68,12.16,397],["Suhl","DE",50.61,10.69,430],["Meiningen","DE",50.57,10.42,290],["Weimar","DE",50.98,11.32,208],["Freising","DE",48.40,11.75,448],
+["Starnberg","DE",48.00,11.34,590],["Hanau","DE",50.13,8.92,105,"w"],["Aschaffenburg","DE",49.97,9.15,138,"w"],["Bad Homburg","DE",50.23,8.62,197],["Neuss","DE",51.20,6.69,40],
+["Ingelheim am Rhein","DE",49.97,8.06,120,"w","rheinhessen"],["Werder (Havel)","DE",52.38,12.93,35],["Meckenheim","DE",50.63,7.03,170],["Naumburg (Saale)","DE",51.15,11.81,110,"w","saale-unstrut"],
+["Meißen","DE",51.16,13.47,110,"w"],["Sylt (Westerland)","DE",54.91,8.31,5],["Pretzfeld","DE",49.75,11.18,280,"","fränkische schweiz"],["Kerpen","DE",50.87,6.70,90],
+["Wien","AT",48.21,16.37,180,"w","vienna"],["Graz","AT",47.07,15.44,353],["Linz","AT",48.31,14.29,266],["Salzburg","AT",47.81,13.04,424],["Innsbruck","AT",47.27,11.39,574],
+["Klagenfurt","AT",46.62,14.31,446],["Villach","AT",46.61,13.85,500],["St. Pölten","AT",48.20,15.62,267,"","sankt poelten"],["Krems an der Donau","AT",48.41,15.61,203,"w","wachau"],
+["Wiener Neustadt","AT",47.81,16.25,265],["Eisenstadt","AT",47.85,16.52,182,"w","burgenland"],["Bregenz","AT",47.50,9.75,427],["Feldkirch","AT",47.24,9.60,458],["Lienz","AT",46.83,12.77,673],
+["Wels","AT",48.16,14.02,317],["Gleisdorf","AT",47.10,15.71,365,"","apfelland"],
+["Zürich","CH",47.37,8.54,408,"","zurich"],["Genf","CH",46.20,6.14,375,"w","geneve geneva"],["Basel","CH",47.56,7.59,260,"w"],["Bern","CH",46.95,7.45,540],["Lausanne","CH",46.52,6.63,495],
+["Luzern","CH",47.05,8.31,436,"","lucerne"],["St. Gallen","CH",47.42,9.37,670,"","sankt gallen"],["Lugano","CH",46.00,8.95,273,"w","tessin ticino"],["Bellinzona","CH",46.19,9.02,240,"w"],
+["Locarno","CH",46.17,8.80,200,"w"],["Chur","CH",46.85,9.53,593],["Sion","CH",46.23,7.36,512,"w","sitten wallis"],["Winterthur","CH",47.50,8.72,439],["Biel/Bienne","CH",47.14,7.25,434],
+["Neuchâtel","CH",46.99,6.93,430,"","neuenburg"],["Aarau","CH",47.39,8.04,383],["Frauenfeld","CH",47.56,8.90,405,"","thurgau"],["St. Moritz","CH",46.50,9.84,1822],["Davos","CH",46.80,9.84,1560],["Zermatt","CH",46.02,7.75,1608],
+["Bozen","IT",46.50,11.35,262,"w","bolzano südtirol"],["Meran","IT",46.67,11.16,325,"w","merano"],["Trient","IT",46.07,11.12,194,"","trento"],["Riva del Garda","IT",45.89,10.84,70,"w","gardasee"],
+["Mailand","IT",45.46,9.19,120,"","milano milan"],["Turin","IT",45.07,7.69,239,"","torino"],["Venedig","IT",45.44,12.33,2,"","venezia venice"],["Bologna","IT",44.49,11.34,54],
+["Florenz","IT",43.77,11.25,50,"","firenze"],["Rom","IT",41.90,12.50,21,"","roma rome"],["Neapel","IT",40.85,14.27,17,"","napoli naples"],["Palermo","IT",38.12,13.36,14],["Catania","IT",37.50,15.09,7],
+["Paris","FR",48.86,2.35,35],["Straßburg","FR",48.57,7.75,142,"w","strasbourg"],["Lyon","FR",45.76,4.84,173],["Marseille","FR",43.30,5.37,12],["Nizza","FR",43.70,7.27,10,"","nice"],
+["Bordeaux","FR",44.84,-0.58,15],["Toulouse","FR",43.60,1.44,146],["Montpellier","FR",43.61,3.88,30],["Lille","FR",50.63,3.06,20],["Nantes","FR",47.22,-1.55,20],
+["Brest","FR",48.39,-4.49,30],["Rouen","FR",49.44,1.10,20],["Caen","FR",49.18,-0.37,20,"","normandie"],["Metz","FR",49.12,6.18,180],["Nancy","FR",48.69,6.18,210],
+["Madrid","ES",40.42,-3.70,650],["Barcelona","ES",41.39,2.17,12],["Valencia","ES",39.47,-0.38,15],["Sevilla","ES",37.39,-5.98,10,"","seville"],["Málaga","ES",36.72,-4.42,10],
+["Huelva","ES",37.26,-6.95,20],["Murcia","ES",37.99,-1.13,43],["Lleida","ES",41.62,0.62,155],["Bilbao","ES",43.26,-2.93,20],["Palma","ES",39.57,2.65,10,"","mallorca"],
+["Santa Cruz de Tenerife","ES",28.47,-16.25,20,"","teneriffa kanaren"],["Las Palmas","ES",28.12,-15.43,10,"","gran canaria kanaren"],
+["Lissabon","PT",38.72,-9.14,50,"","lisboa lisbon"],["Porto","PT",41.15,-8.61,80],["Faro","PT",37.02,-7.93,10,"","algarve"],["Funchal","PT",32.65,-16.91,50,"","madeira"],
+["Amsterdam","NL",52.37,4.90,0],["Rotterdam","NL",51.92,4.48,0],["Utrecht","NL",52.09,5.12,5],["Brüssel","BE",50.85,4.35,60,"","bruxelles brussels"],["Antwerpen","BE",51.22,4.40,10],
+["Luxemburg","LU",49.61,6.13,300,"","luxembourg"],["London","GB",51.51,-0.13,20],["Canterbury","GB",51.28,1.08,20,"","kent"],["Manchester","GB",53.48,-2.24,40],["Edinburgh","GB",55.95,-3.19,50],
+["Dublin","IE",53.35,-6.26,20],["Kopenhagen","DK",55.68,12.57,10,"","copenhagen kobenhavn"],["Aarhus","DK",56.16,10.20,20],["Oslo","NO",59.91,10.75,20],["Bergen","NO",60.39,5.32,10],
+["Trondheim","NO",63.43,10.40,20],["Tromsø","NO",69.65,18.96,10],["Stockholm","SE",59.33,18.07,20],["Göteborg","SE",57.71,11.97,10,"","gothenburg"],["Malmö","SE",55.60,13.00,10],
+["Umeå","SE",63.83,20.26,10],["Helsinki","FI",60.17,24.94,20],["Oulu","FI",65.01,25.47,10],["Rovaniemi","FI",66.50,25.73,100],["Reykjavík","IS",64.15,-21.94,20],
+["Tallinn","EE",59.44,24.75,20],["Riga","LV",56.95,24.11,10],["Vilnius","LT",54.69,25.28,112],["Warschau","PL",52.23,21.01,100,"","warszawa warsaw"],["Krakau","PL",50.06,19.94,220,"","krakow"],
+["Danzig","PL",54.35,18.65,10,"","gdansk"],["Breslau","PL",51.11,17.04,120,"","wroclaw"],["Posen","PL",52.41,16.93,60,"","poznan"],["Stettin","PL",53.43,14.55,25,"","szczecin"],["Grójec","PL",51.87,20.87,160],
+["Prag","CZ",50.08,14.42,235,"","praha prague"],["Brünn","CZ",49.20,16.61,237,"","brno"],["Bratislava","SK",48.15,17.11,140,"w","pressburg"],["Budapest","HU",47.50,19.04,110,"w"],
+["Ljubljana","SI",46.06,14.51,295,"","laibach"],["Zagreb","HR",45.81,15.98,158],["Split","HR",43.51,16.44,10],["Belgrad","RS",44.79,20.45,117,"","beograd"],["Sarajevo","BA",43.86,18.41,520],
+["Sofia","BG",42.70,23.32,550],["Bukarest","RO",44.43,26.10,70,"","bucuresti"],["Athen","GR",37.98,23.73,70,"","athens athina"],["Thessaloniki","GR",40.64,22.94,10],
+["Istanbul","TR",41.01,28.98,40],["Izmir","TR",38.42,27.13,10],["Antalya","TR",36.90,30.70,30],["Kiew","UA",50.45,30.52,180,"","kyiv kiev"],["Moskau","RU",55.76,37.62,150,"","moskva moscow"],
+["Valletta","MT",35.90,14.51,50,"","malta"],["Nikosia","CY",35.17,33.36,150,"","nicosia zypern"],["Tunis","TN",36.81,10.18,10],["Marrakesch","MA",31.63,-7.99,470,"","marrakech"],
+["Kairo","EG",30.04,31.24,23,"","cairo"],["Tel Aviv","IL",32.08,34.78,10],
+["New York","US",40.71,-74.01,10],["Chicago","US",41.88,-87.63,180],["Los Angeles","US",34.05,-118.24,90],["San Francisco","US",37.77,-122.42,16],["Seattle","US",47.61,-122.33,50],
+["Miami","US",25.76,-80.19,2],["Toronto","CA",43.65,-79.38,76],["Montreal","CA",45.50,-73.57,30],["Vancouver","CA",49.28,-123.12,10],["Mexiko-Stadt","MX",19.43,-99.13,2240,"","mexico city ciudad de mexico"],
+["Havanna","CU",23.11,-82.37,59,"","havana"],["Bogotá","CO",4.71,-74.07,2640],["Quito","EC",-0.18,-78.47,2850],["Lima","PE",-12.05,-77.04,150],["Rio de Janeiro","BR",-22.91,-43.17,10],
+["São Paulo","BR",-23.55,-46.63,760],["Buenos Aires","AR",-34.60,-58.38,25],["Santiago de Chile","CL",-33.45,-70.67,570],["Kapstadt","ZA",-33.92,18.42,10,"","cape town"],
+["Johannesburg","ZA",-26.20,28.05,1750],["Nairobi","KE",-1.29,36.82,1795],["Lagos","NG",6.52,3.38,40],["Dubai","AE",25.20,55.27,10],["Mumbai","IN",19.08,72.88,14],["Delhi","IN",28.61,77.21,216],
+["Bangkok","TH",13.76,100.50,2],["Singapur","SG",1.35,103.82,15,"","singapore"],["Denpasar","ID",-8.65,115.22,10,"","bali"],["Peking","CN",39.90,116.40,44,"","beijing"],
+["Shanghai","CN",31.23,121.47,4],["Tokio","JP",35.68,139.69,40,"","tokyo"],["Seoul","KR",37.57,126.98,38],["Sydney","AU",-33.87,151.21,20],["Melbourne","AU",-37.81,144.96,30],
+["Brisbane","AU",-27.47,153.03,20],["Perth","AU",-31.95,115.86,20],["Hobart","AU",-42.88,147.33,30,"","tasmanien"],["Auckland","NZ",-36.85,174.76,20],["Christchurch","NZ",-43.53,172.64,10]
+];
+const COUNTRY={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",IT:"Italien",FR:"Frankreich",ES:"Spanien",PT:"Portugal",NL:"Niederlande",BE:"Belgien",LU:"Luxemburg",GB:"Vereinigtes Königreich",IE:"Irland",DK:"Dänemark",NO:"Norwegen",SE:"Schweden",FI:"Finnland",IS:"Island",EE:"Estland",LV:"Lettland",LT:"Litauen",PL:"Polen",CZ:"Tschechien",SK:"Slowakei",HU:"Ungarn",SI:"Slowenien",HR:"Kroatien",RS:"Serbien",BA:"Bosnien und Herzegowina",BG:"Bulgarien",RO:"Rumänien",GR:"Griechenland",TR:"Türkei",UA:"Ukraine",RU:"Russland",MT:"Malta",CY:"Zypern",TN:"Tunesien",MA:"Marokko",EG:"Ägypten",IL:"Israel",US:"USA",CA:"Kanada",MX:"Mexiko",CU:"Kuba",CO:"Kolumbien",EC:"Ecuador",PE:"Peru",BR:"Brasilien",AR:"Argentinien",CL:"Chile",ZA:"Südafrika",KE:"Kenia",NG:"Nigeria",AE:"Vereinigte Arabische Emirate",IN:"Indien",TH:"Thailand",SG:"Singapur",ID:"Indonesien",CN:"China",JP:"Japan",KR:"Südkorea",AU:"Australien",NZ:"Neuseeland"};
+const PLACES=G.map(([n,cc,lat,lon,elev,lage,al])=>({n,cc,lat,lon,elev,lage:lage||"n",key:norm(n+" "+(al||"")),al:norm(al||"").split(" ")}));
+const byName=Object.fromEntries(PLACES.map(p=>[p.n,p]));
+
+/* PLZ-Leitregionen */
+const PLZ_DE={"01":"Dresden","02":"Görlitz","03":"Cottbus","04":"Leipzig","06":"Halle (Saale)","07":"Jena","08":"Zwickau","09":"Chemnitz","10":"Berlin","12":"Berlin","13":"Berlin","14":"Potsdam","15":"Frankfurt (Oder)","16":"Oranienburg","17":"Neubrandenburg","18":"Rostock","19":"Schwerin",
+"20":"Hamburg","21":"Hamburg","22":"Hamburg","23":"Lübeck","24":"Kiel","25":"Itzehoe","26":"Oldenburg","27":"Bremerhaven","28":"Bremen","29":"Celle","30":"Hannover","31":"Hildesheim","32":"Herford","33":"Bielefeld","34":"Kassel","35":"Gießen","36":"Fulda","37":"Göttingen","38":"Braunschweig","39":"Magdeburg",
+"40":"Düsseldorf","41":"Mönchengladbach","42":"Wuppertal","44":"Dortmund","45":"Essen","46":"Oberhausen","47":"Duisburg","48":"Münster","49":"Osnabrück","50":"Köln","51":"Köln","52":"Aachen","53":"Bonn","54":"Trier","55":"Mainz","56":"Koblenz","57":"Siegen","58":"Hagen","59":"Hamm",
+"60":"Frankfurt am Main","61":"Bad Homburg","63":"Offenbach am Main","64":"Darmstadt","65":"Wiesbaden","66":"Saarbrücken","67":"Ludwigshafen am Rhein","68":"Mannheim","69":"Heidelberg","70":"Stuttgart","71":"Ludwigsburg","72":"Tübingen","73":"Göppingen","74":"Heilbronn","75":"Pforzheim","76":"Karlsruhe","77":"Offenburg","78":"Villingen-Schwenningen","79":"Freiburg im Breisgau",
+"80":"München","81":"München","82":"Starnberg","83":"Rosenheim","84":"Landshut","85":"Ingolstadt","86":"Augsburg","87":"Kempten","88":"Ravensburg","89":"Ulm","90":"Nürnberg","91":"Erlangen","92":"Amberg","93":"Regensburg","94":"Passau","95":"Bayreuth","96":"Bamberg","97":"Würzburg","98":"Suhl","99":"Erfurt"};
+const PLZ_DE3={"213":"Lüneburg","216":"Stade","217":"Stade","263":"Wilhelmshaven","267":"Emden","274":"Cuxhaven","634":"Hanau","637":"Aschaffenburg","638":"Aschaffenburg","674":"Neustadt an der Weinstraße","676":"Kaiserslautern","768":"Landau in der Pfalz","782":"Konstanz","783":"Konstanz","784":"Konstanz","880":"Friedrichshafen","881":"Lindau","552":"Ingelheim am Rhein","555":"Bad Kreuznach","777":"Oberkirch","778":"Bühl (Baden)","016":"Meißen","066":"Naumburg (Saale)","145":"Werder (Havel)","533":"Meckenheim"};
+const PLZ_AT={"1":"Wien","2":"Wiener Neustadt","3":"St. Pölten","35":"Krems an der Donau","4":"Linz","46":"Wels","5":"Salzburg","6":"Innsbruck","67":"Bregenz","68":"Feldkirch","69":"Bregenz","7":"Eisenstadt","8":"Graz","82":"Gleisdorf","9":"Klagenfurt","95":"Villach","99":"Lienz"};
+const PLZ_CH={"1":"Lausanne","12":"Genf","19":"Sion","2":"Neuchâtel","25":"Biel/Bienne","3":"Bern","39":"Sion","4":"Basel","5":"Aarau","6":"Luzern","65":"Bellinzona","66":"Locarno","69":"Lugano","7":"Chur","72":"Davos","75":"St. Moritz","8":"Zürich","84":"Winterthur","85":"Frauenfeld","9":"St. Gallen"};
+
+/* ---------- Hilfsfunktionen ---------- */
+function norm(s){return String(s).toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();}
+function dist(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const deg=(v,pos,neg)=>Math.abs(v).toFixed(2).replace(".",",")+"° "+(v>=0?pos:neg);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+// Saisonobst und Obstgarten liegen auf derselben Domain und teilen sich den lokalen Speicher: deshalb das Präfix.
+const KEY={loc:"obstgarten.loc",garten:"obstgarten.garten",erledigt:"obstgarten.erledigt"};
+
+/* ---------- Klimamodell (aus Saisonobst) ---------- */
+function effLat(loc){return Math.abs(loc.lat)+(loc.elev-100)/122+(loc.lage==="w"?-1.5:loc.lage==="k"?1:0);}
+// Tage, um die naturabhängige Termine gegenüber dem Bezugsort später (+) oder früher (−) liegen
+function verschiebung(loc){return Math.max(-40,Math.min(40,(loc.eff-REF)*3));}
+
+/* ---------- Aufgabenlogik (ohne Seite, wird von tools/check.mjs geprüft) ---------- */
+const TAG=86400000;
+const tagImJahr=dt=>Math.min(364,CUM[dt.getMonth()]+dt.getDate()-1); // 29. Februar zählt wie der 28.
+const plusTage=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n);
+const isoTag=dt=>dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+const tageZwischen=(a,b)=>Math.round((b-a)/TAG);
+
+function standjahr(e,jahr){return e.jahr?jahr-e.jahr+1:null;}
+// Ohne Pflanzjahr gilt die Pflanze als eingewachsen: Aufgaben nur für junge Pflanzen (bis) entfallen.
+function passtAlter(a,sj){if(sj==null)return a.bis==null;return (a.bis==null||sj<=a.bis)&&(a.ab==null||sj>=a.ab);}
+function sortenFenster(a,sorte){
+  if(!a.sorten||!sorte)return null;const n=norm(sorte);if(!n)return null;
+  const E=Object.entries(a.sorten).map(([k,f])=>[norm(k),f]);
+  // Erst genauer Name, dann ganze Wörter: „Boskoop“ findet „Roter Boskoop“, „Williams Christ Birne“ findet „Williams Christ“
+  for(const [kn,f] of E)if(kn===n)return f;
+  for(const [kn,f] of E)if((" "+kn+" ").includes(" "+n+" ")||(" "+n+" ").includes(" "+kn+" "))return f;
+  return null;
+}
+// Zeitfenster am eigenen Ort als Tage im Jahr (0–364), Ende darf vor dem Anfang liegen (über den Jahreswechsel)
+function fenster(a,loc,sorte){
+  const f=sortenFenster(a,sorte)||a.f;
+  const sh=(a.ph?verschiebung(loc):0)+(loc.lat<0?182:0);
+  return {s:mod(d0(f[0])+sh),e:mod(d0(f[1])+sh)};
+}
+// Das laufende oder nächste Vorkommen eines Fensters ab heute: Anfangs- und Enddatum
+function vorkommen(w,heute){
+  const t=tagImJahr(heute),len=mod(w.e-w.s);
+  const s=inRange(t,w.s,w.e)?plusTage(heute,-mod(t-w.s)):plusTage(heute,mod(w.s-t));
+  return {s,e:plusTage(s,len)};
+}
+// Das zuletzt beendete Vorkommen (für „Verpasst“)
+function letztes(w,heute){const v=vorkommen(w,heute);return {s:new Date(v.s.getFullYear()-1,v.s.getMonth(),v.s.getDate()),e:new Date(v.e.getFullYear()-1,v.e.getMonth(),v.e.getDate())};}
+const erledigtKey=(uid,aid,jahr)=>uid+"|"+aid+"|"+jahr;
+
+const VERPASST_TAGE=21, BALD_TAGE=14;
+/* Alle Aufgaben für den Garten am Tag „heute“, gleiche Aufgaben mehrerer Pflanzen einer Art zusammengefasst.
+   status: jetzt | bald | verpasst | spaeter; erledigt: für alle Pflanzen der Gruppe in dieser Saison abgehakt. */
+function aufgabenListe(garten,loc,heute,erledigt){
+  const h=new Date(heute.getFullYear(),heute.getMonth(),heute.getDate());
+  const gruppen=new Map();
+  for(const e of garten){
+    const art=ARTEN[e.art];if(!art)continue;
+    for(const a of art.aufgaben){
+      if(!passtAlter(a,standjahr(e,h.getFullYear())))continue;
+      const w=fenster(a,loc,a.typ==="ernte"?e.sorte:null);
+      const key=art.id+"|"+a.id+"|"+w.s+"|"+w.e;
+      if(!gruppen.has(key))gruppen.set(key,{key,art,a,w,eintraege:[]});
+      gruppen.get(key).eintraege.push(e);
+    }
+  }
+  const out=[];
+  for(const g of gruppen.values()){
+    const v=vorkommen(g.w,h),jetzt=v.s<=h;
+    const fertig=vk=>g.eintraege.every(e=>erledigt&&erledigt[erledigtKey(e.uid,g.a.id,vk.s.getFullYear())]);
+    let status="spaeter",occ=v;
+    if(jetzt)status="jetzt";
+    else{const l=letztes(g.w,h);const her=tageZwischen(l.e,h);
+      if(her>0&&her<=VERPASST_TAGE&&!fertig(l)){status="verpasst";occ=l;}
+      else if(tageZwischen(h,v.s)<=BALD_TAGE)status="bald";}
+    out.push({...g,status,s:occ.s,e:occ.e,saison:occ.s.getFullYear(),erledigt:fertig(occ),
+      tageBis:tageZwischen(h,occ.s),tageRest:tageZwischen(h,occ.e)});
+  }
+  const rang={verpasst:0,jetzt:1,bald:2,spaeter:3};
+  return out.sort((x,y)=>rang[x.status]-rang[y.status]||x.erledigt-y.erledigt||x.e-y.e||x.s-y.s||x.art.n.localeCompare(y.art.n,"de"));
+}
+// Zahl am App-Symbol: offene Aufgaben, die jetzt fällig oder verpasst sind
+const offenZahl=L=>L.filter(x=>(x.status==="jetzt"||x.status==="verpasst")&&!x.erledigt).length;
+
+function eintragName(e){const art=ARTEN[e.art];return (art?art.n:e.art)+(e.sorte?" "+e.sorte:"");}
+function gruppenName(g){
+  const s=[...new Set(g.eintraege.map(e=>e.sorte).filter(Boolean))];
+  return g.art.n+(s.length?" ("+s.join(", ")+")":"")+(g.eintraege.length>1&&!s.length?" ("+g.eintraege.length+" Pflanzen)":"");
+}
+
+/* ---------- Kalenderdatei (RFC 5545) ---------- */
+function icsText(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");}
+// Zeilen höchstens 75 Bytes (UTF-8), Fortsetzung mit Leerzeichen; Umlaute werden nicht zerteilt
+function icsFalten(z){
+  const enc=new TextEncoder();if(enc.encode(z).length<=75)return z;
+  const teile=[];let cur="",n=0,max=75;
+  for(const ch of z){const b=enc.encode(ch).length;if(n+b>max){teile.push(cur);cur=" ";n=1;max=75;}cur+=ch;n+=b;}
+  teile.push(cur);return teile.join("\r\n");
+}
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
+const icsDatum=dt=>isoTag(dt).replace(/-/g,"");
+function quellenText(a){return a.q.map(id=>QUELLEN[id]).filter(Boolean).map(q=>q.hrsg+": "+q.titel+" "+q.url).join("\n");}
+/* Alle Aufgaben der nächsten 365 Tage. Ein Fenster, das schon offen ist, beginnt heute.
+   Die UID hängt an Art, Aufgabe, Saison und den Pflanzen, damit ein neuer Import alte Termine ersetzt statt sie zu verdoppeln. */
+function icsDatei(garten,loc,heute,erledigt){
+  const h=new Date(heute.getFullYear(),heute.getMonth(),heute.getDate()),bis=plusTage(h,365);
+  const stamp=heute.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const L=aufgabenListe(garten,loc,h,erledigt);
+  const z=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Obstgarten-Kalender//DE","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Obstgarten"];
+  let n=0;
+  for(const g of L){
+    let v=vorkommen(g.w,h);
+    for(let k=0;k<2;k++){
+      if(k===1)v={s:new Date(v.s.getFullYear()+1,v.s.getMonth(),v.s.getDate()),e:new Date(v.e.getFullYear()+1,v.e.getMonth(),v.e.getDate())};
+      if(v.s>=bis)break;
+      const fertig=g.eintraege.every(e=>erledigt&&erledigt[erledigtKey(e.uid,g.a.id,v.s.getFullYear())]);
+      if(fertig)continue;
+      const start=v.s<h?h:v.s;
+      const pflanzen=g.eintraege.map(e=>e.uid).sort().join(",");
+      const beschr=g.a.kurz+"\n\nZeitfenster bei dir: "+fmt(tagImJahr(v.s))+" bis "+fmt(tagImJahr(v.e))+"\n\n"+g.a.schritte.map(s=>"– "+s).join("\n")+"\n\nWarum: "+g.a.warum+"\n\nQuelle:\n"+quellenText(g.a);
+      z.push("BEGIN:VEVENT","UID:"+g.art.id+"-"+g.a.id+"-"+v.s.getFullYear()+"-"+hash(pflanzen)+"@obstgarten","DTSTAMP:"+stamp,
+        "DTSTART;VALUE=DATE:"+icsDatum(start),"DTEND;VALUE=DATE:"+icsDatum(plusTage(start,1)),
+        "SUMMARY:"+icsText(gruppenName(g)+": "+g.a.n),"DESCRIPTION:"+icsText(beschr),"CATEGORIES:"+icsText(TYPEN[g.a.typ]),"TRANSP:TRANSPARENT",
+        "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsText(g.art.n+": "+g.a.n),"TRIGGER:PT8H","END:VALARM","END:VEVENT");
+      n++;
+    }
+  }
+  z.push("END:VCALENDAR");
+  return {text:z.map(icsFalten).join("\r\n")+"\r\n",termine:n};
+}
+
+/* ---------- Sicherung ---------- */
+function sicherung(garten,erledigt,loc,jetzt){return {app:"obstgarten",version:1,erstellt:jetzt.toISOString(),ort:loc&&!loc.example?loc:null,garten,erledigt};}
+// Prüft eine eingelesene Sicherung und liefert bereinigte Daten oder wirft einen Fehler mit lesbarer Meldung
+function sicherungLesen(text){
+  let d;try{d=JSON.parse(text);}catch(e){throw new Error("Die Datei ist keine Sicherung des Obstgarten-Kalenders.");}
+  if(!d||d.app!=="obstgarten"||!Array.isArray(d.garten))throw new Error("Die Datei ist keine Sicherung des Obstgarten-Kalenders.");
+  const garten=d.garten.filter(e=>e&&typeof e.uid==="string"&&ARTEN[e.art]).map(e=>({uid:e.uid,art:e.art,
+    sorte:typeof e.sorte==="string"?e.sorte.slice(0,60):"",anz:Number.isInteger(e.anz)&&e.anz>0?e.anz:1,
+    jahr:Number.isInteger(e.jahr)?e.jahr:null,notiz:typeof e.notiz==="string"?e.notiz.slice(0,300):""}));
+  const erledigt={};if(d.erledigt&&typeof d.erledigt==="object")for(const [k,v] of Object.entries(d.erledigt))if(typeof v==="string"||typeof v==="number")erledigt[k]=v;
+  const ort=d.ort&&typeof d.ort.lat==="number"&&typeof d.ort.lon==="number"?d.ort:null;
+  return {garten,erledigt,ort,verworfen:d.garten.length-garten.length};
+}
+
+/* ---------- Zustand ---------- */
+const now=new Date();
+// ?heute=2027-04-20 zeigt einen anderen Tag, zum Ausprobieren
+const HEUTE=(()=>{const m=/[?&]heute=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);return m?new Date(+m[1],m[2]-1,+m[3]):now;})();
+const state={loc:null,garten:[],erledigt:{},alleBald:false};
+const DEFAULT={...byName["Frankfurt am Main"]};
+
+function makeLoc(p,extra){
+  const loc={name:p.n,cc:p.cc,lat:p.lat,lon:p.lon,elev:Math.round(p.elev??100),lage:p.lage||"n",...extra};
+  loc.eff=effLat(loc);return loc;
+}
+function nearestPlace(lat,lon){let best=null,bd=1e9;for(const p of PLACES){const d=dist(lat,lon,p.lat,p.lon);if(d<bd){bd=d;best=p;}}return {p:best,d:bd};}
+const $=id=>document.getElementById(id);
+const neueUid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function speichern(){store.set(KEY.garten,state.garten);store.set(KEY.erledigt,state.erledigt);}
+
+/* ---------- Ortssuche (aus Saisonobst) ---------- */
+const q=$("q"),sug=$("suggest"),hint=$("hint");
+let items=[],active=-1;
+function parseCoords(s){
+  let m=s.match(/^\s*(-?\d{1,2}(?:[.,]\d+)?)\s*(?:;|,\s+|\s+)\s*(-?\d{1,3}(?:[.,]\d+)?)\s*$/)||s.match(/^\s*(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)\s*$/);
+  if(!m)return null;const lat=parseFloat(m[1].replace(",",".")),lon=parseFloat(m[2].replace(",","."));
+  if(Math.abs(lat)>90||Math.abs(lon)>180)return null;return {lat,lon};
+}
+function coordItem(lat,lon,label){
+  const {p,d}=nearestPlace(lat,lon);const near=d<30;
+  return {label:label||(deg(lat,"N","S")+", "+deg(lon,"O","W")),sub:near?"bei "+p.n:"Koordinaten",
+    loc:()=>makeLoc({n:label||(near?"Nähe "+p.n:"Eigener Standort"),cc:near?p.cc:"",lat,lon,elev:near?p.elev:100,lage:near?p.lage:"n"},{elevGuess:true,approxFrom:near?p.n:null})};
+}
+function plzItem(name,code,cc){const p=byName[name];if(!p)return null;return {label:"PLZ "+code,sub:"Region "+p.n+" · "+COUNTRY[cc],loc:()=>makeLoc(p,{name:p.n,plz:code})};}
+function lookup(qs){
+  const s=qs.trim();if(!s)return [];
+  const c=parseCoords(s);if(c)return [coordItem(c.lat,c.lon)];
+  if(/^\d{5}$/.test(s)){const n=PLZ_DE3[s.slice(0,3)]||PLZ_DE[s.slice(0,2)];const it=n&&plzItem(n,s,"DE");return it?[it]:[];}
+  if(/^\d{4}$/.test(s)){const out=[];
+    const a=PLZ_AT[s.slice(0,2)]||PLZ_AT[s[0]];if(a)out.push(plzItem(a,s,"AT"));
+    const ch=PLZ_CH[s.slice(0,2)]||PLZ_CH[s[0]];if(ch)out.push(plzItem(ch,s,"CH"));return out.filter(Boolean);}
+  const n=norm(s);if(n.length<2)return [];
+  const scored=[];
+  for(const p of PLACES){const nn=norm(p.n);let sc=-1;
+    if(nn===n)sc=100;else if(p.al.includes(n))sc=95;else if(nn.startsWith(n))sc=80;else if(p.key.split(" ").some(w=>w.startsWith(n)))sc=60;else if(p.key.includes(n))sc=30;
+    if(sc>=0)scored.push({sc:sc+(p.cc==="DE"||p.cc==="AT"||p.cc==="CH"?5:0),p});}
+  scored.sort((a,b)=>b.sc-a.sc||a.p.n.localeCompare(b.p.n,"de"));
+  return scored.slice(0,8).map(({p})=>({label:p.n,sub:COUNTRY[p.cc]||p.cc,loc:()=>makeLoc(p)}));
+}
+function showSuggest(list){
+  items=list;active=list.length?0:-1;
+  if(!list.length){sug.hidden=true;q.setAttribute("aria-expanded","false");return;}
+  sug.innerHTML=list.map((it,i)=>`<li role="option" id="opt${i}" aria-selected="${i===active}" data-i="${i}"><span>${esc(it.label)}</span><small>${esc(it.sub)}</small></li>`).join("");
+  sug.hidden=false;q.setAttribute("aria-expanded","true");q.setAttribute("aria-activedescendant","opt0");
+}
+function setActive(i){active=(i+items.length)%items.length;[...sug.children].forEach((li,j)=>li.setAttribute("aria-selected",j===active));q.setAttribute("aria-activedescendant","opt"+active);sug.children[active]?.scrollIntoView({block:"nearest"});}
+function choose(it){if(!it)return;setLocation(it.loc());q.value="";showSuggest([]);hint.className="hint";hint.textContent="";}
+async function submit(){
+  const list=items.length?items:lookup(q.value);
+  if(list.length){choose(list[active>=0?active:0]);return;}
+  const s=q.value.trim();if(!s)return;
+  hint.className="hint";hint.textContent="Suche online …";
+  try{
+    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);
+    const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=6&language=de&format=json&name="+encodeURIComponent(s),{signal:ctl.signal});
+    clearTimeout(t);const j=await r.json();
+    const res=(j.results||[]).map(x=>({label:x.name,sub:[x.admin1,COUNTRY[x.country_code]||x.country].filter(Boolean).join(" · "),
+      loc:()=>{const {p,d}=nearestPlace(x.latitude,x.longitude);return makeLoc({n:x.name,cc:x.country_code,lat:x.latitude,lon:x.longitude,elev:x.elevation??100,lage:d<20?p.lage:"n"});}}));
+    if(res.length){showSuggest(res);hint.textContent="Treffer aus der Online-Suche. Bitte auswählen.";}
+    else{hint.className="hint err";hint.textContent="Kein Ort mit diesem Namen gefunden. Versuche die PLZ oder die nächste größere Stadt.";}
+  }catch(e){
+    hint.className="hint err";
+    hint.textContent="„"+s+"“ ist nicht im Ortsverzeichnis. Gib die PLZ, die nächste größere Stadt oder Koordinaten wie 48.1, 11.6 ein.";
+  }
+}
+q.addEventListener("input",()=>{showSuggest(lookup(q.value));hint.className="hint";hint.textContent=items.length||!q.value.trim()?"":"Kein Treffer im Ortsverzeichnis. Mit Enter online suchen.";});
+q.addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"&&items.length){e.preventDefault();setActive(active+1);}
+  else if(e.key==="ArrowUp"&&items.length){e.preventDefault();setActive(active-1);}
+  else if(e.key==="Enter"){e.preventDefault();submit();}
+  else if(e.key==="Escape"){showSuggest([]);}
+});
+q.addEventListener("blur",()=>setTimeout(()=>showSuggest([]),150));
+sug.addEventListener("mousedown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();choose(items[+li.dataset.i]);}});
+$("go").addEventListener("click",submit);
+let embedded=true;try{embedded=window.top!==window.self;}catch(e){}
+if(!embedded&&navigator.geolocation){
+  const g=$("geo");g.hidden=false;
+  g.addEventListener("click",()=>{hint.className="hint";hint.textContent="Standort wird ermittelt …";
+    navigator.geolocation.getCurrentPosition(pos=>{const it=coordItem(pos.coords.latitude,pos.coords.longitude);const loc=it.loc();if(loc.name==="Eigener Standort"||loc.name.startsWith("Nähe"))loc.name="Mein Garten"+(loc.approxFrom?" (bei "+loc.approxFrom+")":"");setLocation(loc);hint.textContent="";},
+      ()=>{hint.className="hint err";hint.textContent="Der Standort ist nicht verfügbar. Gib deinen Ort oder die PLZ ein.";},{timeout:8000,maximumAge:600000});});
+}
+function setLocation(loc){state.loc=loc;store.set(KEY.loc,{...loc,example:false});ortOffen(false);render();}
+function ortOffen(auf){$("ortsuche").classList.toggle("open",auf);const b=$("ortbtn");b.setAttribute("aria-expanded",auf);b.textContent=auf?"Schließen":"Ort ändern";}
+$("ortbtn").addEventListener("click",()=>{const auf=!$("ortsuche").classList.contains("open");ortOffen(auf);if(auf){q.value="";q.focus();}});
+
+/* ---------- Darstellung ---------- */
+const HAKEN='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function bild(artId,cls,gross){
+  const f=FOTO[artId],art=ARTEN[artId];
+  if(f&&BILDER[f])return `<img class="${cls}" src="img/${f}.jpg" alt="" width="${gross}" height="${gross}" loading="lazy" onerror="this.style.visibility='hidden'">`;
+  return `<span class="${cls} mono" aria-hidden="true">${esc((art?art.n:"?")[0])}</span>`;
+}
+const datumKurz=dt=>dt.getDate()+". "+MONTHS[dt.getMonth()];
+function zeitText(g){
+  const vorbei=g.status==="verpasst",bald=g.status==="bald",spaeter=g.status==="spaeter";
+  if(vorbei)return "war bis "+fmt(tagImJahr(g.e));
+  if(bald||spaeter)return g.tageBis===1?"ab morgen":"ab "+fmt(tagImJahr(g.s));
+  return g.tageRest<=0?"nur noch heute":g.tageRest<=7?"noch "+g.tageRest+" Tage":"bis "+fmt(tagImJahr(g.e));
+}
+function taskRow(g){
+  const pressed=g.erledigt;
+  return `<li class="task t-${g.a.typ}${pressed?" done":""}">
+    <span class="bar" aria-hidden="true"></span>${bild(g.art.id,"task-img",44)}
+    <button type="button" class="task-open" data-task="${esc(g.key)}"><span class="task-name">${esc(g.a.n)}</span>
+      <span class="task-meta"><span class="typ">${TYPEN[g.a.typ]}</span> · ${esc(gruppenName(g))} · ${esc(zeitText(g))}</span></button>
+    ${g.status==="bald"?"":`<button type="button" class="check" data-done="${esc(g.key)}" aria-pressed="${pressed}" aria-label="${esc(g.a.n+", "+gruppenName(g))}: erledigt">${HAKEN}</button>`}
+  </li>`;
+}
+function group(id,title,list,leer,max){
+  const zeig=max&&list.length>max?list.slice(0,max):list;
+  return `<section class="group" id="${id}"><div class="group-head"><h3 tabindex="-1">${title}</h3><span class="count num">${list.length}</span></div>
+    ${list.length?`<ul class="tasks">${zeig.map(taskRow).join("")}</ul>${zeig.length<list.length?`<button type="button" class="more" data-mehr="1">Alle ${list.length} anzeigen</button>`:""}`:`<p class="empty">${leer}</p>`}</section>`;
+}
+let LISTE=[];
+function render(){
+  const h=HEUTE;
+  document.body.classList.toggle("has-loc",!state.loc.example);
+  $("title").textContent=state.garten.length?"Im Garten zu tun · "+datumKurz(h):"Willkommen im Obstgarten";
+  $("beispiel").innerHTML=state.loc.example?`<p class="example">Die Termine gelten gerade für ${esc(state.loc.name)}. Trag oben deinen Ort ein, dann passen Blüte und Ernte zu deinem Garten.</p>`:"";
+  renderGarten();renderProfile();
+  if(!state.garten.length){$("counts").innerHTML="";$("main").innerHTML=startHtml();$("plan").hidden=true;badge(0);return;}
+  LISTE=aufgabenListe(state.garten,state.loc,h,state.erledigt);
+  const jetzt=LISTE.filter(g=>g.status==="jetzt"),bald=LISTE.filter(g=>g.status==="bald"),verp=LISTE.filter(g=>g.status==="verpasst"&&!g.erledigt);
+  const offen=jetzt.filter(g=>!g.erledigt).length;
+  const naechste=LISTE.filter(g=>g.status==="spaeter").sort((a,b)=>a.s-b.s)[0];
+  $("counts").innerHTML=[[offen,"jetzt fällig","g-jetzt"],[bald.length,"in "+BALD_TAGE+" Tagen","g-bald"],[verp.length,"verpasst?","g-verpasst"]]
+    .filter(([n],i)=>n||i===0).map(([n,t,id])=>`<button type="button" data-go="${id}"><b>${n}</b> ${t}</button>`).join("");
+  $("main").innerHTML=
+    (verp.length?group("g-verpasst","Verpasst?",verp,"",0):"")+
+    group("g-jetzt","Jetzt fällig",jetzt,"Gerade ist nichts fällig."+(naechste?" Als Nächstes: "+esc(naechste.a.n)+" ("+esc(naechste.art.n)+") "+esc(zeitText(naechste))+".":""),0)+
+    group("g-bald","In den nächsten "+BALD_TAGE+" Tagen",bald,"In den nächsten zwei Wochen beginnt keine neue Aufgabe.",state.alleBald?0:6);
+  renderPlan();
+  badge(offenZahl(LISTE));
+}
+function badge(n){try{if(n&&navigator.setAppBadge)navigator.setAppBadge(n).catch(()=>{});else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});}catch(e){}}
+
+function startHtml(){
+  return `<div class="start"><h3>Was wächst in deinem Garten?</h3>
+    <p>Tipp alles an, was du hast. Sorte, Pflanzjahr und Anzahl kannst du danach unter „Mein Garten“ ergänzen.</p>
+    <div class="pick" role="group" aria-label="Pflanzen auswählen">${KATALOG.map(a=>`<button type="button" data-pick="${a.id}" aria-pressed="false">${bild(a.id,"",36)}<span>${esc(a.n)}</span></button>`).join("")}</div>
+    <p style="margin:16px 0 0"><button type="button" class="btn" id="pick-ok" disabled>In meinen Garten übernehmen</button></p></div>`;
+}
+function renderGarten(){
+  const G=state.garten.slice().sort((a,b)=>KATALOG.indexOf(ARTEN[a.art])-KATALOG.indexOf(ARTEN[b.art]));
+  const jahr=HEUTE.getFullYear();
+  $("garten").innerHTML=`<div class="panel-head"><h3>Mein Garten</h3><button type="button" class="btn ghost small" data-neu="1">+ Pflanze</button></div>
+    ${G.length?`<ul class="plants">${G.map(e=>{const sj=standjahr(e,jahr);
+      const sub=[e.anz>1?e.anz+" Stück":"",sj?(sj<=1?"neu gepflanzt":sj+". Standjahr"):"",e.notiz].filter(Boolean).join(" · ");
+      return `<li><button type="button" data-edit="${esc(e.uid)}">${bild(e.art,"",32)}<span><span class="pn">${esc(eintragName(e))}</span>${sub?`<span class="ps">${esc(sub)}</span>`:""}</span></button></li>`;}).join("")}</ul>`
+    :`<p class="muted" style="margin:0">Noch keine Pflanzen eingetragen.</p>`}`;
+}
+function renderProfile(){
+  const loc=state.loc,sh=verschiebung(loc);
+  const wochen=Math.round(Math.abs(sh)/7);
+  const txt=Math.abs(sh)<4?"etwa wie im deutschen Mittel":Math.abs(sh)<7?`einige Tage ${sh<0?"früher":"später"} als im deutschen Mittel`:`etwa ${wochen||1} ${wochen>1?"Wochen":"Woche"} ${sh<0?"früher":"später"} als im deutschen Mittel`;
+  const bluete=fmt(d0("04-28")+sh+(loc.lat<0?182:0));
+  const ortHinweis=loc.plz?"Die PLZ "+loc.plz+" gehört zur Region "+loc.name+". Koordinaten"+(loc.elevGuess===false?"":", Höhe")+" und Lage stammen von dort."+(loc.elevGuess===false?"":" Trag deine Höhe ein, dann wird es genauer.")
+    :loc.elevGuess?"Die Höhe ist "+(loc.approxFrom?"vom nächsten Ort ("+loc.approxFrom+") übernommen":"geschätzt")+". Trag deine Höhe ein, dann wird es genauer.":"";
+  $("profile").innerHTML=`
+    <div class="eyebrow">Standort</div>
+    <div class="loc-name">${esc(loc.name)}</div>
+    <div class="loc-sub num">${loc.plz?"PLZ "+esc(loc.plz)+" · ":""}${COUNTRY[loc.cc]||loc.cc||""}${loc.cc?" · ":""}${deg(loc.lat,"N","S")}, ${deg(loc.lon,"O","W")}</div>
+    <div class="fields">
+      <label for="elev">Höhe ü. NN (m)<input id="elev" type="number" inputmode="numeric" step="10" min="-50" max="3000" value="${loc.elev}"></label>
+      <label for="lage">Lage<select id="lage">
+        <option value="n"${loc.lage==="n"?" selected":""}>normal</option>
+        <option value="w"${loc.lage==="w"?" selected":""}>warm (Flusstal, Weinbau)</option>
+        <option value="k"${loc.lage==="k"?" selected":""}>kühl (Küste, Kuppe, Senke)</option></select></label>
+    </div>
+    <dl class="facts">
+      <dt>Blüte, Ernte</dt><dd>${txt}</dd>
+      <dt>Apfelblüte</dt><dd>ca. ${bluete}</dd>
+    </dl>
+    ${ortHinweis?`<p class="note">${esc(ortHinweis)}</p>`:""}
+    ${loc.lat<0?`<p class="note">Südhalbkugel: Alle Termine sind um ein halbes Jahr versetzt.</p>`:""}`;
+  $("elev").addEventListener("change",ev=>{const v=parseFloat(ev.target.value);if(!isFinite(v))return;loc.elev=Math.round(v);loc.elevGuess=false;loc.eff=effLat(loc);setLocation(loc);});
+  $("lage").addEventListener("change",ev=>{loc.lage=ev.target.value;loc.eff=effLat(loc);setLocation(loc);});
+}
+// Jahresplan: je Art eine Zeile, je Monat ein kleiner Balken für jede Art von Arbeit, die in den Monat fällt
+function monateVon(w){const r=new Set();for(let i=0;i<=mod(w.e-w.s);i++)r.add(monthOf(w.s+i));return r;}
+function renderPlan(){
+  const arten=KATALOG.filter(a=>state.garten.some(e=>e.art===a.id));
+  const jahr=HEUTE.getFullYear(),m0=HEUTE.getMonth();
+  const reihe=Object.keys(TYPEN);
+  $("legend").innerHTML=reihe.map(t=>`<li class="t-${t}"><i></i>${TYPEN[t]}</li>`).join("");
+  const zeilen=arten.map(art=>{
+    const E=state.garten.filter(e=>e.art===art.id);
+    const proMonat=MONTHS.map(()=>new Set());
+    for(const a of art.aufgaben){
+      const passt=E.filter(e=>passtAlter(a,standjahr(e,jahr)));if(!passt.length)continue;
+      const fen=a.typ==="ernte"?passt.map(e=>fenster(a,state.loc,e.sorte)):[fenster(a,state.loc,null)];
+      for(const w of fen)for(const m of monateVon(w))proMonat[m].add(a.typ);
+    }
+    return `<tr><th class="rowh" scope="row"><button type="button" data-art="${art.id}">${esc(art.n)}</button></th>${proMonat.map((s,m)=>{
+      const t=reihe.filter(x=>s.has(x));
+      return `<td class="cell${m===m0?" sel":""}"${t.length?` title="${MONTHS[m]}: ${t.map(x=>TYPEN[x]).join(", ")}"`:""}><span class="vh">${MONTHS[m]}: ${t.length?t.map(x=>TYPEN[x]).join(", "):"nichts"}</span><span class="dots" aria-hidden="true">${t.map(x=>`<i class="t-${x}"></i>`).join("")}</span></td>`;}).join("")}</tr>`;
+  });
+  $("plantab").innerHTML=`<thead><tr><th class="rowh" scope="col"><span class="vh">Art</span></th>${MSHORT.map((s,m)=>`<th scope="col"${m===m0?' class="sel"':""}>${s}</th>`).join("")}</tr></thead><tbody>${zeilen.join("")}</tbody>`;
+  $("plan").hidden=!arten.length;
+}
+
+/* ---------- Detailansichten ---------- */
+const dlg=$("dlg");
+function zeigeDialog(html){
+  $("dlg-body").innerHTML=html;
+  if(!dlg.open){if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");}
+  dlg.querySelector(".close")?.focus();
+}
+const kopf=(titel,artId)=>`<div class="dlg-head"><h2 id="dlg-title">${esc(titel)}</h2>${artId?bild(artId,"dlg-img",64):""}<button class="close" type="button" aria-label="Schließen">×</button></div>`;
+function fotoCredit(artId){
+  const b=BILDER[FOTO[artId]];if(!b)return "";
+  return `<p class="foto-credit">Foto: ${esc(b.a)}, ${esc(b.l)}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(b.f.replace(/ /g,"_"))}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></p>`;
+}
+function quellenHtml(a){
+  return `<ul class="src">${a.q.map(id=>QUELLEN[id]).filter(Boolean).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.titel)}</a><span>${esc(s.hrsg)}</span></li>`).join("")}</ul>`;
+}
+function openTask(key){
+  const g=LISTE.find(x=>x.key===key);if(!g)return;
+  const vollFenster=fmt(g.w.s)+" bis "+fmt(g.w.e);
+  zeigeDialog(`${kopf(g.a.n,g.art.id)}
+    <div><span class="pill t-${g.a.typ}">${TYPEN[g.a.typ]}</span> <span class="muted">${esc(gruppenName(g))}</span></div>
+    <p>${esc(g.a.kurz)}</p>
+    <dl class="facts"><dt>Bei dir</dt><dd>${esc(vollFenster)}</dd>${g.status!=="spaeter"?`<dt>Stand</dt><dd>${esc(zeitText(g))}</dd>`:""}
+      ${g.a.bis?`<dt>Gilt</dt><dd>bis zum ${g.a.bis}. Standjahr</dd>`:g.a.ab?`<dt>Gilt</dt><dd>ab dem ${g.a.ab}. Standjahr</dd>`:""}</dl>
+    <div><h4>So geht's</h4><ol>${g.a.schritte.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
+    <div><h4>Warum</h4><p>${esc(g.a.warum)}</p></div>
+    <div><h4>Quelle</h4>${quellenHtml(g.a)}</div>
+    ${g.status!=="bald"&&g.status!=="spaeter"?`<p><button type="button" class="btn${g.erledigt?" ghost":""}" data-done="${esc(g.key)}">${g.erledigt?"Doch nicht erledigt":"Erledigt"}</button></p>`:""}`);
+}
+function openArt(id){
+  const art=ARTEN[id];if(!art)return;
+  const E=state.garten.filter(e=>e.art===id),jahr=HEUTE.getFullYear();
+  const A=art.aufgaben.map(a=>{const w=fenster(a,state.loc,null);return {a,w};}).sort((x,y)=>mod(x.w.s-tagImJahr(HEUTE))-mod(y.w.s-tagImJahr(HEUTE)));
+  zeigeDialog(`${kopf(art.n,id)}
+    <div class="eyebrow">${esc(art.bot)}</div>
+    <p>${esc(art.kurz)}</p>
+    ${E.length?`<div><h4>In deinem Garten</h4><p>${E.map(e=>esc(eintragName(e))).join(", ")}</p></div>`:""}
+    <div><h4>Das Jahr über, ab heute</h4><ul class="atasks">${A.map(({a,w})=>{
+      const jung=E.length&&!E.some(e=>passtAlter(a,standjahr(e,jahr)));
+      return `<li><button type="button" class="t-${a.typ}" data-aufg="${id}|${a.id}"><i aria-hidden="true"></i><span>${esc(a.n)}${jung?' <small>(nicht für deine Pflanzen)</small>':""}</span><small>${fmt(w.s)} – ${fmt(w.e)}</small></button></li>`;}).join("")}</ul></div>
+    ${fotoCredit(id)}`);
+}
+// Aufgabe aus der Artansicht: zeigt sie mit dem Stand für den eigenen Garten, sonst ohne Bezug auf Pflanzen
+function openAufgabe(artId,aid){
+  const g=LISTE.find(x=>x.art.id===artId&&x.a.id===aid);if(g){openTask(g.key);return;}
+  const art=ARTEN[artId],a=art.aufgaben.find(x=>x.id===aid),w=fenster(a,state.loc,null);
+  LISTE.push({key:"x|"+artId+"|"+aid,art,a,w,eintraege:[],status:"spaeter",erledigt:false,s:HEUTE,e:HEUTE,tageBis:0,tageRest:0});
+  openTask("x|"+artId+"|"+aid);
+}
+
+/* Pflanze eintragen oder ändern */
+function openEintrag(uid){
+  const e=state.garten.find(x=>x.uid===uid)||{uid:null,art:KATALOG[0]?.id,sorte:"",anz:1,jahr:null,notiz:""};
+  const sorten=a=>{const er=ARTEN[a]?.aufgaben.find(x=>x.typ==="ernte");return er&&er.sorten?Object.keys(er.sorten):[];};
+  zeigeDialog(`${kopf(e.uid?eintragName(e):"Pflanze eintragen",e.uid?e.art:null)}
+    <form class="form" id="eform">
+      <label class="wide" for="f-art">Art<select id="f-art" required>${KATALOG.map(a=>`<option value="${a.id}"${a.id===e.art?" selected":""}>${esc(a.n)}</option>`).join("")}</select></label>
+      <label for="f-sorte">Sorte (optional)<input id="f-sorte" list="f-sorten" maxlength="60" value="${esc(e.sorte||"")}" placeholder="z. B. Boskoop"></label>
+      <datalist id="f-sorten">${sorten(e.art).map(s=>`<option value="${esc(s)}">`).join("")}</datalist>
+      <label for="f-jahr">Pflanzjahr (optional)<input id="f-jahr" type="number" inputmode="numeric" min="1900" max="${HEUTE.getFullYear()+1}" value="${e.jahr||""}" placeholder="z. B. ${HEUTE.getFullYear()-2}"></label>
+      <label for="f-anz">Anzahl<input id="f-anz" type="number" inputmode="numeric" min="1" max="999" value="${e.anz||1}"></label>
+      <label class="wide" for="f-notiz">Notiz (optional)<input id="f-notiz" maxlength="300" value="${esc(e.notiz||"")}" placeholder="z. B. Hausbaum, Spalier an der Garage"></label>
+      <p class="wide muted" style="font-size:.86rem">Mit Pflanzjahr unterscheidet die App Erziehungsschnitt (erste drei Jahre) und Erhaltungsschnitt. Mit Sorte passt das Erntefenster genauer, wenn die Sorte bekannt ist.</p>
+      <div class="wide form-btns"><button type="submit" class="btn">${e.uid?"Speichern":"Eintragen"}</button>${e.uid?`<button type="button" class="danger" data-loeschen="${esc(e.uid)}">Pflanze entfernen</button>`:""}</div>
+    </form>`);
+  $("f-art").addEventListener("change",ev=>{$("f-sorten").innerHTML=sorten(ev.target.value).map(s=>`<option value="${esc(s)}">`).join("");});
+  $("eform").addEventListener("submit",ev=>{ev.preventDefault();
+    const jahr=parseInt($("f-jahr").value,10),anz=parseInt($("f-anz").value,10);
+    const neu={uid:e.uid||neueUid(),art:$("f-art").value,sorte:$("f-sorte").value.trim(),anz:anz>0?anz:1,jahr:jahr>=1900&&jahr<=HEUTE.getFullYear()+1?jahr:null,notiz:$("f-notiz").value.trim()};
+    const i=state.garten.findIndex(x=>x.uid===neu.uid);if(i>=0)state.garten[i]=neu;else state.garten.push(neu);
+    speichern();dlg.close();render();});
+}
+
+/* ---------- Bedienung ---------- */
+function umschalten(key){
+  const g=LISTE.find(x=>x.key===key);if(!g)return;
+  const neu=!g.erledigt;
+  for(const e of g.eintraege){const k=erledigtKey(e.uid,g.a.id,g.saison);if(neu)state.erledigt[k]=isoTag(HEUTE);else delete state.erledigt[k];}
+  // Alte Haken (älter als zwei Jahre) aufräumen, damit der Speicher nicht wächst
+  const grenze=HEUTE.getFullYear()-2;for(const k of Object.keys(state.erledigt))if(+k.split("|")[2]<grenze)delete state.erledigt[k];
+  speichern();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-pick]");if(!t)return;
+  if(t.classList.contains("close")){dlg.close();return;}
+  if(t.dataset.done){const imDialog=dlg.contains(t);umschalten(t.dataset.done);render();
+    if(imDialog)dlg.close();else{const b=document.querySelector(`[data-done="${CSS.escape(t.dataset.done)}"]`);b?.focus();}return;}
+  if(t.dataset.task){openTask(t.dataset.task);return;}
+  if(t.dataset.art){openArt(t.dataset.art);return;}
+  if(t.dataset.aufg){const [a,b]=t.dataset.aufg.split("|");openAufgabe(a,b);return;}
+  if(t.dataset.edit){openEintrag(t.dataset.edit);return;}
+  if(t.dataset.neu){openEintrag(null);return;}
+  if(t.dataset.loeschen){if(confirm("Diese Pflanze aus deinem Garten entfernen?")){state.garten=state.garten.filter(x=>x.uid!==t.dataset.loeschen);speichern();dlg.close();render();}return;}
+  if(t.dataset.mehr){state.alleBald=true;render();return;}
+  if(t.dataset.go){const g=$(t.dataset.go);if(g){g.scrollIntoView({block:"start"});g.querySelector("h3")?.focus({preventScroll:true});}return;}
+  if(t.dataset.pick){const p=t.getAttribute("aria-pressed")!=="true";t.setAttribute("aria-pressed",p);
+    $("pick-ok").disabled=!document.querySelector('[data-pick][aria-pressed="true"]');return;}
+  if(t.id==="pick-ok"){for(const b of document.querySelectorAll('[data-pick][aria-pressed="true"]'))state.garten.push({uid:neueUid(),art:b.dataset.pick,sorte:"",anz:1,jahr:null,notiz:""});
+    speichern();render();return;}
+});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+
+function herunterladen(name,typ,text){
+  const url=URL.createObjectURL(new Blob([text],{type:typ}));
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+$("ics").addEventListener("click",()=>{
+  if(!state.garten.length){zeigeDialog(kopf("Erst Pflanzen eintragen")+`<p>Trag zuerst ein, was in deinem Garten wächst. Dann entstehen die Termine.</p>`);return;}
+  const {text,termine}=icsDatei(state.garten,state.loc,HEUTE,state.erledigt);
+  herunterladen("obstgarten-termine.ics","text/calendar;charset=utf-8",text);
+  zeigeDialog(kopf("Kalenderdatei erstellt")+`<p>${termine} Termine für die nächsten zwölf Monate. Öffne die Datei <b>obstgarten-termine.ics</b>, deine Kalender-App fragt dann, ob sie die Termine übernehmen soll.</p>
+    <ul class="src"><li><b>iPhone, iPad, Mac:</b><span>Datei antippen, „Alle hinzufügen“. Die Erinnerung um 8 Uhr ist dabei.</span></li>
+    <li><b>Android, Google Kalender:</b><span>Datei in der Kalender-App öffnen oder am Computer unter calendar.google.com → Einstellungen → Importieren. Google übernimmt die Erinnerung nicht immer. Stell dann für den Kalender eine Standard-Benachrichtigung für ganztägige Termine ein.</span></li>
+    <li><b>Outlook:</b><span>Datei doppelklicken oder unter Kalender → Kalender hinzufügen → Aus Datei.</span></li></ul>
+    <p class="muted">Erneut übernehmen ersetzt in den meisten Kalendern die alten Termine. Erledigtes fehlt in der neuen Datei.</p>`);
+});
+$("export").addEventListener("click",()=>{
+  herunterladen("obstgarten-sicherung-"+isoTag(now)+".json","application/json",JSON.stringify(sicherung(state.garten,state.erledigt,state.loc,now),null,1));
+  $("sicherung-status").textContent="Sicherung gespeichert.";
+});
+$("import").addEventListener("click",()=>$("importfile").click());
+$("importfile").addEventListener("change",async ev=>{
+  const f=ev.target.files[0];ev.target.value="";if(!f)return;
+  try{const d=sicherungLesen(await f.text());
+    if(state.garten.length&&!confirm("Die Sicherung ersetzt deinen jetzigen Garten ("+state.garten.length+" Pflanzen). Fortfahren?"))return;
+    state.garten=d.garten;state.erledigt=d.erledigt;speichern();
+    if(d.ort){d.ort.eff=effLat(d.ort);setLocation(d.ort);}else render();
+    $("sicherung-status").textContent=d.garten.length+" Pflanzen eingelesen."+(d.verworfen?" "+d.verworfen+" unbekannte Einträge übersprungen.":"");
+  }catch(err){$("sicherung-status").textContent=err.message;}
+});
+// Nach Mitternacht oder nach Tagen im Hintergrund: Liste neu berechnen
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!/[?&]heute=/.test(location.search)&&isoTag(new Date())!==isoTag(HEUTE))location.reload();});
+
+/* ---------- Start ---------- */
+(function init(){
+  // Ein in Saisonobst gespeicherter Ort gilt hier auch (gleiche Domain), solange kein eigener gewählt wurde
+  const saved=store.get(KEY.loc)||store.get("saisonobst.loc");
+  if(saved&&typeof saved.lat==="number"&&typeof saved.lon==="number"&&!saved.example){saved.eff=effLat(saved);state.loc=saved;}
+  else state.loc=makeLoc(DEFAULT,{example:true});
+  const g=store.get(KEY.garten);if(Array.isArray(g))state.garten=g.filter(e=>e&&ARTEN[e.art]);
+  const er=store.get(KEY.erledigt);if(er&&typeof er==="object")state.erledigt=er;
+  render();
+})();
+</script>
+
+<script>
+/* App-Fassung: Offline-Betrieb und Installation */
+(function(){
+  const st=document.getElementById("appstate"),btn=document.getElementById("install");
+  if("serviceWorker" in navigator&&location.protocol!=="file:"){
+    const had=!!navigator.serviceWorker.controller,upd=document.getElementById("update");
+    const reg=navigator.serviceWorker.register("sw.js");
+    reg.catch(()=>{});
+    // Eine aus dem Hintergrund zurückgeholte App lädt nicht neu und sucht deshalb nicht von selbst nach Updates
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.then(r=>r.update()).catch(()=>{});});
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)upd.hidden=false;});
+    upd.addEventListener("click",()=>location.reload());
+  }
+  const SZU="obstgarten-samsung-zu",sam=document.getElementById("samsung");
+  let szu=false;try{szu=localStorage.getItem(SZU)==="1";}catch(e){}
+  if(/SamsungBrowser/i.test(navigator.userAgent)&&!matchMedia("(display-mode: standalone)").matches&&!szu){
+    document.getElementById("inchrome").href="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";
+    sam.hidden=false;
+    document.getElementById("samsung-zu").addEventListener("click",()=>{sam.hidden=true;try{localStorage.setItem(SZU,"1");}catch(e){}});
+  }
+  let deferred=null;
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;btn.hidden=false;});
+  btn.addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;btn.hidden=true;});
+  window.addEventListener("appinstalled",()=>{btn.hidden=true;st.textContent="Installiert.";});
+})();
+</script>
+</body>
+</html>
