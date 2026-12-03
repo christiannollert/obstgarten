@@ -124,7 +124,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mono{display:grid;place-items:center;background:var(--empty);font-family:var(--f-display);font-weight:700;color:var(--muted)}
 
 /* Seitenspalte */
-aside{display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(env(safe-area-inset-top, 0px) + 16px);max-height:calc(100vh - env(safe-area-inset-top, 0px) - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+aside{display:flex;flex-direction:column;gap:20px}
 aside>*{flex:none}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
 .panel h3{font-size:1.15rem;margin-bottom:10px}
@@ -209,7 +209,6 @@ dialog::backdrop{background:rgba(10,15,12,.45)}
 @media (max-width: 900px){
   .masthead{grid-template-columns:1fr;padding-block:24px 16px}
   .layout{grid-template-columns:1fr}
-  aside{position:static;max-height:none;overflow:visible}
 }
 @media (max-width: 560px){
   .search-row{flex-wrap:wrap}
