@@ -148,6 +148,7 @@ aside>*{flex:none}
 .plants .ps{display:block;font-size:.84rem;color:var(--muted);font-weight:400}
 .tools{display:flex;flex-direction:column;gap:8px}
 .tools p{margin:0;font-size:.86rem;color:var(--muted)}
+#reset{align-self:flex-start;min-height:44px}
 
 /* Jahresplan */
 .plan{padding-top:16px}
@@ -298,6 +299,7 @@ dialog::backdrop{background:rgba(10,15,12,.45)}
         <div class="tools">
           <p>Dein Garten ist nur auf diesem Gerät gespeichert. Sichere ihn als Datei, um ihn auf ein anderes Gerät mitzunehmen.</p>
           <div class="toolbar"><button type="button" class="btn ghost small" id="export">Garten sichern</button><button type="button" class="btn ghost small" id="import">Sicherung einlesen</button></div>
+          <button type="button" class="danger" id="reset" hidden>Garten zurücksetzen</button>
           <input type="file" id="importfile" accept=".json,application/json" hidden>
           <p id="sicherung-status" role="status"></p>
         </div>
@@ -769,6 +771,8 @@ function sicherungLesen(text){
   const ort=d.ort&&typeof d.ort.lat==="number"&&typeof d.ort.lon==="number"?d.ort:null;
   return {garten,erledigt,ort,verworfen:d.garten.length-garten.length};
 }
+// Rückfrage vor „Garten zurücksetzen“ (Kriterium 6a)
+const resetFrage=n=>`Alle ${n} ${n===1?"Pflanze":"Pflanzen"} und alle Häkchen löschen und den Garten neu anlegen? Das lässt sich nicht rückgängig machen. Wer den Garten behalten will, tippt vorher auf „Garten sichern“. Der Ort bleibt.`;
 
 /* ---------- Zustand ---------- */
 const now=new Date();
@@ -896,7 +900,7 @@ function render(){
   document.body.classList.toggle("has-loc",!state.loc.example);
   $("title").textContent=state.garten.length?"Im Garten zu tun · "+datumKurz(h):"Willkommen im Obstgarten";
   $("beispiel").innerHTML=state.loc.example?`<p class="example">Die Termine gelten gerade für ${esc(state.loc.name)}. Trag oben deinen Ort ein, dann passen Blüte und Ernte zu deinem Garten.</p>`:"";
-  renderGarten();renderProfile();
+  renderGarten();renderProfile();$("reset").hidden=!state.garten.length;
   if(!state.garten.length){$("counts").innerHTML="";$("main").innerHTML=startHtml();$("plan").hidden=true;badge(0);return;}
   LISTE=aufgabenListe(state.garten,state.loc,h,state.erledigt);
   const jetzt=LISTE.filter(g=>g.status==="jetzt"),bald=LISTE.filter(g=>g.status==="bald"),verp=LISTE.filter(g=>g.status==="verpasst"&&!g.erledigt);
@@ -1114,6 +1118,12 @@ $("importfile").addEventListener("change",async ev=>{
     if(d.ort){d.ort.eff=effLat(d.ort);setLocation(d.ort);}else render();
     $("sicherung-status").textContent=d.garten.length+" Pflanzen eingelesen."+(d.verworfen?" "+d.verworfen+" unbekannte Einträge übersprungen.":"");
   }catch(err){$("sicherung-status").textContent=err.message;}
+});
+$("reset").addEventListener("click",()=>{
+  if(!confirm(resetFrage(state.garten.length)))return;
+  state.garten=[];state.erledigt={};speichern();render();
+  $("sicherung-status").textContent="Garten zurückgesetzt. Wähle oben aus, was in deinem Garten wächst.";
+  window.scrollTo({top:0,behavior:"smooth"});
 });
 // Nach Mitternacht oder nach Tagen im Hintergrund: Liste neu berechnen
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!/[?&]heute=/.test(location.search)&&isoTag(new Date())!==isoTag(HEUTE))location.reload();});
