@@ -2,7 +2,7 @@
 
 Jede Pflegeanleitung im Obstgarten-Kalender stützt sich auf die Quellen unten, meist Merkblätter öffentlicher Fachstellen. Die Texte in der App sind eigene Zusammenfassungen, keine Zitate. Wo eine Quelle keinen Termin nennt, ist das Zeitfenster daraus abgeleitet (siehe „Woher die Termine kommen“ in der App).
 
-85 Quellen von 12 Stellen, zuletzt abgerufen am 03.12.2026.
+90 Quellen von 12 Stellen, zuletzt abgerufen am 03.12.2026.
 Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht dasselbe unter [quellen.html](quellen.html).
 
 ## Amt für Ländliche Entwicklung Unterfranken, Bayerische Landesanstalt für Weinbau und Gartenbau
@@ -15,7 +15,7 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
 - [Erdbeeren – Krankheiten und Schädlinge (Merkblatt Integrierter Pflanzenschutz, 12. Auflage 2023)](https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/erdbeeren-krankheiten-schaedlinge_lfl-merkblatt.pdf), abgerufen am 03.12.2026  
   Genutzt für: Erdbeere (Beet im Frühjahr säubern, Stroh unterlegen, Abgeknickte Blütenknospen absammeln, Faule Früchte auspflücken, Beet nach der zweiten Ernte erneuern)
 - [Integrierter Pflanzenschutz Kernobstbau – Krankheiten und Schädlinge](https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/kernobstbau-lfl-merkblatt.pdf) (Institut für Pflanzenschutz), abgerufen am 02.12.2026  
-  Genutzt für: Apfel (Erhaltungsschnitt im Spätwinter, Apfelwickler eindämmen, Herbsthygiene unter dem Baum); Birne (Birnengitterrost kontrollieren, Auf Feuerbrand achten)
+  Genutzt für: Apfel (Erhaltungsschnitt im Spätwinter, Apfelwickler eindämmen, Herbsthygiene unter dem Baum); Birne (Birnengitterrost kontrollieren, Auf Feuerbrand achten); Quitte (Auf Feuerbrand achten)
 - [Integrierter Pflanzenschutz Walnuss und Haselnuss – Krankheiten und Schädlinge](https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/integrierter-pflanzenschutz_walnuss-und-haselnuss_lfl-merkblatt.pdf), abgerufen am 02.12.2026  
   Genutzt für: Walnuss (Korrekturschnitt im Hochsommer, Boden gegen Walnussfruchtfliege abdecken, Befallene Nüsse aufsammeln, Falllaub und kranke Früchte entfernen); Haselnuss (Strauch auslichten, Haselnussbohrer abklopfen, Befallene Nüsse auflesen, Herbsthygiene unter dem Strauch)
 - [Integrierter Pflanzenschutz: Johannisbeeren/Stachelbeeren – Krankheiten und Schädlinge](https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/johannis-stachelbeeren-krankheiten-schaedlinge_lfl-merkblatt.pdf) (Institut für Pflanzenschutz), abgerufen am 02.12.2026  
@@ -33,6 +33,8 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
   Genutzt für: Apfel (Gießen bei Trockenheit); Birne (Gießen bei Trockenheit)
 - [Birnensorten für den Garten (Merkblatt 3152)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_birne_3152.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
   Genutzt für: Birne (Birnengitterrost kontrollieren, Birnen ernten)
+- [Die Quitte (Merkblatt 3154, Stand Juli 2022)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3154_info_bf.pdf) (Bayerische Gartenakademie), abgerufen am 03.12.2026  
+  Genutzt für: Quitte (Junge Quitte locker aufbauen, Ältere Quitte auslichten, Kompost im zeitigen Frühjahr, Baumscheibe pflegen, bei Trockenheit gießen, Auf Feuerbrand achten, Quitten ernten)
 - [Echte Walnuss (Juglans regia) (Merkblatt 3191)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3191-echte_walnuss.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
   Genutzt für: Walnuss (Korrekturschnitt im Hochsommer, Befallene Nüsse aufsammeln, Gras unter dem Baum kurz mähen, Walnüsse ernten und trocknen)
 - [Eine harte Nuss – Haselnüsse professionell anbauen (Vortragsfolien, Februar 2025)](https://ogv.at/fileadmin/vereinsdaten/baumwarter/Vortrag_Haselnuesse_Pires_Heise.pdf) (Kompetenzzentrum Ökogartenbau), abgerufen am 02.12.2026  
@@ -52,7 +54,7 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
 - [Hinweise zur Düngung von Erdbeeren im Hausgarten (Merkblatt 3202)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/erdbeere_duengung_infoschrift_3202.pdf) (Bayerische Gartenakademie), abgerufen am 03.12.2026  
   Genutzt für: Erdbeere (Junge Pflanzen anwachsen lassen, Beet im Frühjahr säubern, Nach der Ernte Laub schneiden und düngen, Beet nach der zweiten Ernte erneuern)
 - [Hinweise zur Düngung von Obstgehölzen im Garten (Merkblatt 3201)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3201-duengung_obstgehoelze.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
-  Genutzt für: Apfel (Düngen und Baumscheibe mulchen, Herbsthygiene unter dem Baum); Birne (Düngen und Baumscheibe mulchen); Süßkirsche (Düngen im Frühjahr, Baumscheibe mulchen, bei Trockenheit gießen); Sauerkirsche (Düngen im Frühjahr, Baumscheibe pflegen, bei Trockenheit gießen); Zwetschge, Pflaume (Düngen im Frühjahr, Baumscheibe frei halten, bei Trockenheit gießen); Pfirsich (Düngen Anfang März); Haselnuss (Mit Kompost versorgen); Rote Johannisbeere (Düngen, Mulchen und Gießen); Schwarze Johannisbeere (Düngen, Mulchen und Gießen); Stachelbeere (Düngen mit Kompost, Mulchen und Gießen)
+  Genutzt für: Apfel (Düngen und Baumscheibe mulchen, Herbsthygiene unter dem Baum); Birne (Düngen und Baumscheibe mulchen); Quitte (Kompost im zeitigen Frühjahr, Junge Quitten vor Frost schützen); Süßkirsche (Düngen im Frühjahr, Baumscheibe mulchen, bei Trockenheit gießen); Sauerkirsche (Düngen im Frühjahr, Baumscheibe pflegen, bei Trockenheit gießen); Zwetschge, Pflaume (Düngen im Frühjahr, Baumscheibe frei halten, bei Trockenheit gießen); Pfirsich (Düngen Anfang März); Aprikose (Düngen Ende März, Baumscheibe mulchen, bei Trockenheit gießen); Haselnuss (Mit Kompost versorgen); Rote Johannisbeere (Düngen, Mulchen und Gießen); Schwarze Johannisbeere (Düngen, Mulchen und Gießen); Stachelbeere (Düngen mit Kompost, Mulchen und Gießen)
 - [Kirschessigfliege – Umgang im Haus- und Kleingarten (Stand Juni 2025)](https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3363_a_kirschessigfliege_bf.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
   Genutzt für: Süßkirsche (Kirschessigfliege vorbeugen, Süßkirschen ernten); Sauerkirsche (Kirschessigfliege vorbeugen, Sauerkirschen ernten); Pfirsich (Pfirsiche ernten); Sommerhimbeere (Sommerhimbeeren ernten); Herbsthimbeere (Kirschessigfliege überwachen, Herbsthimbeeren ernten); Brombeere (Kirschessigfliege überwachen, Brombeeren ernten); Kulturheidelbeere (Netz gegen Vögel und Kirschessigfliege)
 - [Kirschfruchtfliege – der Wurm in der Kirsche (Merkblatt 3353)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/kirschfruchtfliege_infoschrift.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
@@ -66,9 +68,11 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
 - [Kulturheidelbeeren im eigenen Garten (Merkblatt 3163)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3163-kulturheidelbeeren.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
   Genutzt für: Kulturheidelbeere (Jährlicher Erhaltungsschnitt, Alte Triebe bodennah auslichten, Sauren Boden erhalten und mulchen, Kalkfrei düngen, Mit Regenwasser gießen, Netz gegen Vögel und Kirschessigfliege, Auf Fraß und absterbende Triebe achten, Heidelbeeren ernten)
 - [Monilia – Pilzkrankheit an Kern- und Steinobst (Merkblatt 3360)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_monilia.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
-  Genutzt für: Sauerkirsche (Monilia-Spitzendürre ausschneiden, Fruchtmumien und dürre Zweige entfernen, Sauerkirschen ernten); Zwetschge, Pflaume (Fruchtmumien entfernen, Stamm absuchen); Kirschzwetschge (Kirschpflaume) (Fruchtmumien und Gespinstmotten-Gelege entfernen); Pfirsich (Früchte ausdünnen)
+  Genutzt für: Sauerkirsche (Monilia-Spitzendürre ausschneiden, Fruchtmumien und dürre Zweige entfernen, Sauerkirschen ernten); Zwetschge, Pflaume (Fruchtmumien entfernen, Stamm absuchen); Kirschzwetschge (Kirschpflaume) (Fruchtmumien und Gespinstmotten-Gelege entfernen); Pfirsich (Früchte ausdünnen); Aprikose (Monilia: welke Triebe sofort ausschneiden, Aprikosen ernten)
 - [PIWI-Tafeltrauben für Haus und Garten (Merkblatt 3158, 1. Auflage 2023)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3158_tafeltrauben_bf.pdf) (Bayerische Gartenakademie), abgerufen am 03.12.2026  
   Genutzt für: Weinrebe (Tafeltraube) (Rebschnitt im Winter, Junge Rebe zum Stamm erziehen, Überzählige Triebe ausbrechen, Triebe anbinden und einkürzen, Trauben ausdünnen, Traubenzone auslichten, Düngen und Boden mulchen, Auf Mehltau und Pockenmilbe achten, Trauben vor Vögeln und Wespen schützen, Trauben ernten)
+- [Quittensorten – Sortenschilder (2025)](https://lwg.bayern.de/mam/cms06/landespflege/dateien/250901_a6_quitte_sortenschildchen_bf.pdf), abgerufen am 03.12.2026  
+  Genutzt für: Quitte (Quitten ernten)
 - [Schnitt der Sauerkirsche (Merkblatt 3172)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_der_sauerkirsche_infoschrift_3172.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
   Genutzt für: Süßkirsche (Sommerschnitt nach der Ernte); Sauerkirsche (Schnitt hängender Sorten (Schattenmorelle-Typ), Auslichten aufrecht wachsender Sorten, Monilia-Spitzendürre ausschneiden)
 - [Schnitt des Beerenobstes – Brombeere (Merkblatt 3171)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/brombeere_schnitt_3171.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
@@ -84,13 +88,13 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
 - [Sortenschilder Sauerkirsche (Reife in Kirschwochen)](https://lwg.bayern.de/mam/cms06/landespflege/dateien/250901_a6_sauerkirsche_sortenschildchen_bf.pdf), abgerufen am 02.12.2026  
   Genutzt für: Sauerkirsche (Sauerkirschen ernten)
 - [Steinobst – die besten Sorten für Ihren Garten](https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3160_a_steinobst_bf.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
-  Genutzt für: Süßkirsche (Früchte vor Vögeln und Platzen schützen, Süßkirschen ernten); Sauerkirsche (Sauerkirschen ernten); Zwetschge, Pflaume (Jungbaum erziehen, Düngen im Frühjahr, Früchte ausdünnen, Pflaumenwickler eindämmen, Pflaumen ernten); Pfirsich (Kräuselkrankheit beim Knospenschwellen vorbeugen, Stamm weißeln)
+  Genutzt für: Süßkirsche (Früchte vor Vögeln und Platzen schützen, Süßkirschen ernten); Sauerkirsche (Sauerkirschen ernten); Zwetschge, Pflaume (Jungbaum erziehen, Düngen im Frühjahr, Früchte ausdünnen, Pflaumenwickler eindämmen, Pflaumen ernten); Pfirsich (Kräuselkrankheit beim Knospenschwellen vorbeugen, Stamm weißeln); Aprikose (Junge Aprikose formieren, Schnitt gleich nach der Ernte, Stamm weißeln, Aprikosen ernten)
 - [Süßkirschen auf schwachwachsenden Unterlagen (Merkblatt 3159)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/spindelerziehung_süßkirsche_infoschrift_3159.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
   Genutzt für: Süßkirsche (Jungbaum als Spindel formieren, Sommerschnitt nach der Ernte, Baumscheibe mulchen, bei Trockenheit gießen)
 - [Traubensorten für den Haus- und Kleingarten (Merkblatt 3181, Stand April 2020)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/tafeltrauben_sorten_infoschrift.pdf) (Bayerische Gartenakademie), abgerufen am 03.12.2026  
   Genutzt für: Weinrebe (Tafeltraube) (Auf Mehltau und Pockenmilbe achten, Trauben ernten)
 - [Winterschnitt bei Apfelbäumen (Merkblatt 3164)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/winterschnitt_apfel_infoschrift_3164.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
-  Genutzt für: Apfel (Erziehungsschnitt junger Bäume, Erhaltungsschnitt im Spätwinter); Birne (Erziehungsschnitt junger Bäume, Erhaltungsschnitt im Spätwinter)
+  Genutzt für: Apfel (Erziehungsschnitt junger Bäume, Erhaltungsschnitt im Spätwinter); Birne (Erziehungsschnitt junger Bäume, Erhaltungsschnitt im Spätwinter); Quitte (Junge Quitte locker aufbauen)
 
 ## Dienstleistungszentren Ländlicher Raum Rheinland-Pfalz (DLR)
 
@@ -100,6 +104,8 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
   Genutzt für: Herbsthimbeere (Kirschessigfliege überwachen); Brombeere (Kirschessigfliege überwachen)
 - [Schnitt der Obstgehölze: Pfirsiche als Hohlkrone](https://www.gartenakademie.rlp.de/Internet/global/Themen.nsf/%28Web_P_GA_XP_Kat_UKat%29/3F10AF5D573AF46AC1257706004D76EC/$FILE/Schnitt%20Pfirsich%20ok.pdf) (Gartenakademie Rheinland-Pfalz), abgerufen am 02.12.2026  
   Genutzt für: Pfirsich (Fruchtholzschnitt zur Blüte, Düngen Anfang März)
+- [Verwertungsobst Quitte](https://www.gartenakademie.rlp.de/Internet/global/Themen.nsf/%28Web_P_GA_XP_Boden_Pflanze%29/BAC89629CBA58FE5C12571DC003C90F2/$FILE/Quitte%20Verwertungsobst%20Schmidt.pdf) (Kompetenzzentrum Gartenbau), abgerufen am 03.12.2026  
+  Genutzt für: Quitte (Junge Quitte locker aufbauen, Ältere Quitte auslichten, Baumscheibe pflegen, bei Trockenheit gießen, Junge Quitten vor Frost schützen, Quitten ernten)
 
 ## Hauenstein AG, Baumschule (Aktion von JardinSuisse, pflanzanleitungen.ch)
 
@@ -113,6 +119,8 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
 
 ## Landeshauptstadt Stuttgart, Beratungsstelle für Obstbau
 
+- [Aprikosen – Tipps zu Anbau und Pflege (Stand 12/2022)](https://www.stuttgart.de/medien/ibs/aprikosen_anbau_und_pflege26.pdf), abgerufen am 03.12.2026  
+  Genutzt für: Aprikose (Junge Aprikose formieren, Juni-Riss: zu dichte Triebe ausbrechen, Schnitt gleich nach der Ernte, Monilia: welke Triebe sofort ausschneiden, Stamm weißeln, Aprikosen ernten)
 - [Der Frostspanner](https://www.stuttgart.de/medien/ibs/frostspanner22.pdf), abgerufen am 02.12.2026  
   Genutzt für: Birne (Leimring gegen Frostspanner)
 - [Moderne Kulturtechnik bei Strauchbeeren (Stand 11/26)](https://www.stuttgart.de/medien/ibs/moderne_kulturtechnik_von_strauchbeeren26.pdf), abgerufen am 02.12.2026  
@@ -144,11 +152,11 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
 - [Anbau von Kiwis im Garten](https://publikationen.sachsen.de/bdb/artikel/25125/documents/34770), abgerufen am 02.12.2026  
   Genutzt für: Kiwi (Pflanzung mit Befruchter, Austrieb auf Spätfrost beobachten, Kompost und Mulch, Gießen bei Trockenheit, Sommerschnitt der Fruchttriebe, Stammfuß schützen, Winterschnitt vor dem Saftfluss); Kiwibeere (Kompost und Mulch, Austrieb auf Spätfrost beobachten, Schildläuse abkratzen)
 - [Anbau von Pfirsichen und Aprikosen im Kleingarten](https://publikationen.sachsen.de/bdb/artikel/13407/documents/15182) (Gartenakademie), abgerufen am 02.12.2026  
-  Genutzt für: Kirschzwetschge (Kirschpflaume) (Krone bei Bedarf auslichten); Pfirsich (Fruchtholzschnitt zur Blüte, Früchte ausdünnen, Baumscheibe mulchen, bei Trockenheit gießen, Sommerschnitt und Verjüngung nach der Ernte, Pfirsiche ernten)
+  Genutzt für: Kirschzwetschge (Kirschpflaume) (Krone bei Bedarf auslichten); Pfirsich (Fruchtholzschnitt zur Blüte, Früchte ausdünnen, Baumscheibe mulchen, bei Trockenheit gießen, Sommerschnitt und Verjüngung nach der Ernte, Pfirsiche ernten); Aprikose (Junge Aprikose formieren, Juni-Riss: zu dichte Triebe ausbrechen, Schnitt gleich nach der Ernte, Düngen Ende März, Baumscheibe mulchen, bei Trockenheit gießen, Aprikosen ernten)
 - [Bakterieller Feuerbrand – Verhalten bei Verdacht auf Befall](https://landwirtschaft.sachsen.de/download/220630_Merkblatt_Feuerbrand.pdf), abgerufen am 02.12.2026  
-  Genutzt für: Birne (Auf Feuerbrand achten)
+  Genutzt für: Birne (Auf Feuerbrand achten); Quitte (Auf Feuerbrand achten)
 - [Bekämpfung von Monilia-Spitzendürre (Pflanzenschutzhinweis)](https://www.gartenakademie.sachsen.de/download/3_Gegenmassnahmen_bei_Monilia_Spitzenduerre.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
-  Genutzt für: Sauerkirsche (Monilia-Spitzendürre ausschneiden, Fruchtmumien und dürre Zweige entfernen); Kirschzwetschge (Kirschpflaume) (Krone bei Bedarf auslichten)
+  Genutzt für: Sauerkirsche (Monilia-Spitzendürre ausschneiden, Fruchtmumien und dürre Zweige entfernen); Kirschzwetschge (Kirschpflaume) (Krone bei Bedarf auslichten); Aprikose (Monilia: welke Triebe sofort ausschneiden)
 - [Bessere Äpfel durch Handausdünnung (Gartentipp Juni 2023)](https://www.gartenakademie.sachsen.de/download/Bessere_Aepfel_durch_Handausduennung.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
   Genutzt für: Apfel (Früchte ausdünnen)
 - [Brombeeren im Garten](https://publikationen.sachsen.de/bdb/artikel/13623/documents/32842), abgerufen am 02.12.2026  
@@ -179,6 +187,8 @@ Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht d
   Genutzt für: Rote Johannisbeere (Pflanzung und Pflanzschnitt, Mulchen und Gießen, Erneuerungsschnitt nach der Ernte); Schwarze Johannisbeere (Mulchen und Gießen, Säulenrost kontrollieren, Erneuerungsschnitt nach der Ernte)
 - [Pflaumen im Garten (4. Auflage 2025)](https://publikationen.sachsen.de/bdb/artikel/23396/documents/75487), abgerufen am 03.12.2026  
   Genutzt für: Zwetschge, Pflaume (Jungbaum erziehen, Auslichten nach der Ernte, Baumscheibe frei halten, bei Trockenheit gießen, Auf Scharka achten, Pflaumen ernten)
+- [Quitten (Redaktionsschluss 2006)](https://publikationen.sachsen.de/bdb/artikel/13903/documents/24403) (Gartenakademie), abgerufen am 03.12.2026  
+  Genutzt für: Quitte (Junge Quitte locker aufbauen, Ältere Quitte auslichten, Kompost im zeitigen Frühjahr, Baumscheibe pflegen, bei Trockenheit gießen, Junge Quitten vor Frost schützen, Auf Feuerbrand achten, Quitten ernten)
 - [Rutenkrankheiten an Himbeeren und Brombeeren](https://publikationen.sachsen.de/bdb/artikel/13922/documents/16314) (Gartenakademie), abgerufen am 02.12.2026  
   Genutzt für: Sommerhimbeere (Mulchen und maßvoll düngen, Bei Trockenheit gleichmäßig gießen, Junge Ruten auf Rutenkrankheit prüfen, Auf Wurzelfäule achten); Herbsthimbeere (Mulchen, düngen und gießen, Auf Wurzelfäule achten); Brombeere (Im zeitigen Frühjahr düngen)
 - [Sauerkirschen im Garten](https://publikationen.sachsen.de/bdb/artikel/13958/documents/36748), abgerufen am 02.12.2026  
