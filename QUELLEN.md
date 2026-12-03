@@ -1,0 +1,177 @@
+# Quellen
+
+Jede Pflegeanleitung im Obstgarten-Kalender stützt sich auf die Quellen unten, meist Merkblätter öffentlicher Fachstellen. Die Texte in der App sind eigene Zusammenfassungen, keine Zitate. Wo eine Quelle keinen Termin nennt, ist das Zeitfenster daraus abgeleitet (siehe „Woher die Termine kommen“ in der App).
+
+69 Quellen von 11 Stellen, zuletzt abgerufen am 02.12.2026.
+Diese Datei wird beim Bauen aus den Inhalten der App erzeugt. In der App steht dasselbe unter [quellen.html](quellen.html).
+
+## Bayerische Landesanstalt für Landwirtschaft (LfL)
+
+- [Integrierter Pflanzenschutz Kernobstbau – Krankheiten und Schädlinge](https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/kernobstbau-lfl-merkblatt.pdf) (Institut für Pflanzenschutz), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Erhaltungsschnitt im Spätwinter, Apfelwickler eindämmen, Herbsthygiene unter dem Baum); Birne (Birnengitterrost kontrollieren, Auf Feuerbrand achten)
+- [Integrierter Pflanzenschutz Walnuss und Haselnuss – Krankheiten und Schädlinge](https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/integrierter-pflanzenschutz_walnuss-und-haselnuss_lfl-merkblatt.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Walnuss (Korrekturschnitt im Hochsommer, Boden gegen Walnussfruchtfliege abdecken, Befallene Nüsse aufsammeln, Falllaub und kranke Früchte entfernen); Haselnuss (Strauch auslichten, Haselnussbohrer abklopfen, Befallene Nüsse auflesen, Herbsthygiene unter dem Strauch)
+- [Integrierter Pflanzenschutz: Johannisbeeren/Stachelbeeren – Krankheiten und Schädlinge](https://lfl.bayern.de/mam/cms07/publikationen/daten/merkblaetter/johannis-stachelbeeren-krankheiten-schaedlinge_lfl-merkblatt.pdf) (Institut für Pflanzenschutz), abgerufen am 02.12.2026  
+  Genutzt für: Rote Johannisbeere (Mulchen und Gießen, Johannisbeerblasenlaus kontrollieren, Beeren vor Vögeln schützen, Falllaub entfernen); Schwarze Johannisbeere (Rundknospen ausbrechen, Mulchen und Gießen, Auf Mehltau achten, Säulenrost kontrollieren, Erneuerungsschnitt nach der Ernte); Stachelbeere (Mulchen und Gießen, Stachelbeerblattwespe kontrollieren, Mehltau-Triebspitzen entfernen, Stachelbeeren ernten, Befallene Triebspitzen im Herbst schneiden)
+
+## Bayerische Landesanstalt für Weinbau und Gartenbau (LWG)
+
+- [Apfelwickler: wurmige Früchte (Merkblatt 3352)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3352-apfelwickler.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Apfelwickler eindämmen, Herbsthygiene unter dem Baum)
+- [Beerenobst – die besten Sorten für Ihren Garten (Faltblatt, Stand Juni 2025)](https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3161_a_beerenobst_bf.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Sommerhimbeeren ernten); Herbsthimbeere (Alle Ruten bodennah abschneiden, Jungruten auslichten, Herbsthimbeeren ernten); Brombeere (Kirschessigfliege überwachen, Brombeeren ernten); Kulturheidelbeere (Mit Regenwasser gießen); Rote Johannisbeere (Beeren vor Vögeln schützen); Schwarze Johannisbeere (Schwarze Johannisbeeren ernten)
+- [Bewässerung im Haus- und Kleingarten (Berichte der Bayerischen Gartenakademie 4)](https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/bewaesserung_bericht_4.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Gießen bei Trockenheit); Birne (Gießen bei Trockenheit)
+- [Birnensorten für den Garten (Merkblatt 3152)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_birne_3152.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Birne (Birnengitterrost kontrollieren, Birnen ernten)
+- [Echte Walnuss (Juglans regia) (Merkblatt 3191)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3191-echte_walnuss.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Walnuss (Korrekturschnitt im Hochsommer, Befallene Nüsse aufsammeln, Gras unter dem Baum kurz mähen, Walnüsse ernten und trocknen)
+- [Eine harte Nuss – Haselnüsse professionell anbauen (Vortragsfolien, Februar 2025)](https://ogv.at/fileadmin/vereinsdaten/baumwarter/Vortrag_Haselnuesse_Pires_Heise.pdf) (Kompetenzzentrum Ökogartenbau), abgerufen am 02.12.2026  
+  Genutzt für: Haselnuss (Strauch auslichten, Wurzelschosser entfernen, Mit Kompost versorgen, Junge Sträucher gießen, Haselnüsse ernten)
+- [Empfehlenswerte Apfelsorten für den Haus- und Kleingarten (3162 a)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3162_a_apfelsorten_bf.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Früchte ausdünnen, Äpfel ernten und einlagern)
+- [Empfehlenswerte Beerenobst-Sorten für den Haus- und Kleingarten (Merkblatt 3161/b)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3161b_beerenobst.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Sommerhimbeeren ernten); Herbsthimbeere (Alle Ruten bodennah abschneiden, Kirschessigfliege überwachen, Herbsthimbeeren ernten); Brombeere (Brombeeren ernten); Kulturheidelbeere (Kalkfrei düngen); Rote Johannisbeere (Rote Johannisbeeren ernten); Schwarze Johannisbeere (Schwarze Johannisbeeren ernten); Stachelbeere (Mehltau-Triebspitzen entfernen, Stachelbeeren ernten); Kiwibeere (Peitschentriebe kürzen, Kiwibeeren ernten)
+- [Empfehlenswerte Steinobst-Sorten (Merkblatt 3160)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/steinobstsorten_infoschrift_3160.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Süßkirsche (Kirschfruchtfliege abwehren, Süßkirschen ernten); Sauerkirsche (Sauerkirschen ernten); Pfirsich (Pfirsiche ernten)
+- [Großfruchtige Kiwi (Actinidia deliciosa) (Merkblatt 3169)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3169-großfruechtige_kiwi.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Kiwi (Pflanzung mit Befruchter, Austrieb auf Spätfrost beobachten, Sommerschnitt der Fruchttriebe, Kiwis ernten und nachreifen, Stammfuß schützen, Winterschnitt vor dem Saftfluss)
+- [Hinweise zur Düngung von Obstgehölzen im Garten (Merkblatt 3201)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3201-duengung_obstgehoelze.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Düngen und Baumscheibe mulchen, Herbsthygiene unter dem Baum); Birne (Düngen und Baumscheibe mulchen); Süßkirsche (Düngen im Frühjahr, Baumscheibe mulchen, bei Trockenheit gießen); Sauerkirsche (Düngen im Frühjahr, Baumscheibe pflegen, bei Trockenheit gießen); Pfirsich (Düngen Anfang März); Haselnuss (Mit Kompost versorgen); Rote Johannisbeere (Düngen, Mulchen und Gießen); Schwarze Johannisbeere (Düngen, Mulchen und Gießen); Stachelbeere (Düngen mit Kompost, Mulchen und Gießen)
+- [Kirschessigfliege – Umgang im Haus- und Kleingarten (Stand Juni 2025)](https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3363_a_kirschessigfliege_bf.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Süßkirsche (Kirschessigfliege vorbeugen, Süßkirschen ernten); Sauerkirsche (Kirschessigfliege vorbeugen, Sauerkirschen ernten); Pfirsich (Pfirsiche ernten); Sommerhimbeere (Sommerhimbeeren ernten); Herbsthimbeere (Kirschessigfliege überwachen, Herbsthimbeeren ernten); Brombeere (Kirschessigfliege überwachen, Brombeeren ernten); Kulturheidelbeere (Netz gegen Vögel und Kirschessigfliege)
+- [Kirschfruchtfliege – der Wurm in der Kirsche (Merkblatt 3353)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/kirschfruchtfliege_infoschrift.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Süßkirsche (Kirschfruchtfliege abwehren, Kirschessigfliege vorbeugen, Süßkirschen ernten)
+- [Kiwibeere, die kleinfruchtige Kiwi (Actinidia arguta) (Merkblatt 3170)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3170-kiwibeere_kleinfruchtige_kiwi.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Kiwibeere (Kompost und Mulch, Austrieb auf Spätfrost beobachten, Gießen und Fuß beschatten, Peitschentriebe kürzen, Sommerschnitt der Fruchttriebe, Kiwibeeren ernten, Winterschnitt)
+- [Krankheit an der Birne: Birnengitterrost (Merkblatt 3351)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_birnengitterrost.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Birne (Birnengitterrost kontrollieren)
+- [Kräuselkrankheit am Pfirsich](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/pfirsich_kraeuselkrankheit.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Pfirsich (Kräuselkrankheit beim Knospenschwellen vorbeugen, Befallene Blätter entfernen, Sommerschnitt und Verjüngung nach der Ernte)
+- [Kulturheidelbeeren im eigenen Garten (Merkblatt 3163)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3163-kulturheidelbeeren.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Kulturheidelbeere (Jährlicher Erhaltungsschnitt, Alte Triebe bodennah auslichten, Sauren Boden erhalten und mulchen, Kalkfrei düngen, Mit Regenwasser gießen, Netz gegen Vögel und Kirschessigfliege, Auf Fraß und absterbende Triebe achten, Heidelbeeren ernten)
+- [Monilia – Pilzkrankheit an Kern- und Steinobst (Merkblatt 3360)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/infoschrift_monilia.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Sauerkirsche (Monilia-Spitzendürre ausschneiden, Fruchtmumien und dürre Zweige entfernen, Sauerkirschen ernten); Kirschzwetschge (Kirschpflaume) (Fruchtmumien und Gespinstmotten-Gelege entfernen); Pfirsich (Früchte ausdünnen)
+- [Schnitt der Sauerkirsche (Merkblatt 3172)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_der_sauerkirsche_infoschrift_3172.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Süßkirsche (Sommerschnitt nach der Ernte); Sauerkirsche (Schnitt hängender Sorten (Schattenmorelle-Typ), Auslichten aufrecht wachsender Sorten, Monilia-Spitzendürre ausschneiden)
+- [Schnitt des Beerenobstes – Brombeere (Merkblatt 3171)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/brombeere_schnitt_3171.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Brombeere (Geiztriebe einkürzen, Abgetragene Ruten entfernen, Jungruten auslichten, Jungruten fächerförmig aufbinden, Ruten vor starkem Frost schützen, Auf Brombeermilbe achten)
+- [Schnitt des Beerenobstes – Himbeere (Merkblatt 3168)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_beerenobst_himbeere_infoschrift.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Abgetragene Ruten nach der Ernte entfernen, Zu lange Ruten einkürzen und nachlichten, Tragruten am Draht anbinden); Herbsthimbeere (Alle Ruten bodennah abschneiden, Jungruten auslichten, Stützgitter auflegen)
+- [Schnitt des Beerenobstes – Johannisbeere (Merkblatt 3165)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/schnitt_johannisbeere_infoschrift_3165.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Rote Johannisbeere (Pflanzung und Pflanzschnitt, Erneuerungsschnitt nach der Ernte); Schwarze Johannisbeere (Erneuerungsschnitt nach der Ernte)
+- [Schnitt des Beerenobstes – Stachelbeere (Merkblatt 3167)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3167-schnitt_stachelbeere.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Stachelbeere (Pflanzschnitt, Mehltau-Triebspitzen entfernen, Auslichtungsschnitt nach der Ernte, Befallene Triebspitzen im Herbst schneiden)
+- [Schnitt von Pfirsich (Merkblatt 3173)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/3173-schnitt_pfirsich.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Pfirsich (Fruchtholzschnitt zur Blüte, Früchte ausdünnen, Sommerschnitt und Verjüngung nach der Ernte, Pfirsiche ernten)
+- [Sortenschilder Sauerkirsche (Reife in Kirschwochen)](https://lwg.bayern.de/mam/cms06/landespflege/dateien/250901_a6_sauerkirsche_sortenschildchen_bf.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Sauerkirsche (Sauerkirschen ernten)
+- [Steinobst – die besten Sorten für Ihren Garten](https://lwg.bayern.de/mam/cms06/gartenakademie/dateien/3160_a_steinobst_bf.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Süßkirsche (Früchte vor Vögeln und Platzen schützen, Süßkirschen ernten); Sauerkirsche (Sauerkirschen ernten); Pfirsich (Kräuselkrankheit beim Knospenschwellen vorbeugen, Stamm weißeln)
+- [Süßkirschen auf schwachwachsenden Unterlagen (Merkblatt 3159)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/spindelerziehung_süßkirsche_infoschrift_3159.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Süßkirsche (Jungbaum als Spindel formieren, Sommerschnitt nach der Ernte, Baumscheibe mulchen, bei Trockenheit gießen)
+- [Winterschnitt bei Apfelbäumen (Merkblatt 3164)](https://www.lwg.bayern.de/mam/cms06/gartenakademie/dateien/winterschnitt_apfel_infoschrift_3164.pdf) (Bayerische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Erziehungsschnitt junger Bäume, Erhaltungsschnitt im Spätwinter); Birne (Erziehungsschnitt junger Bäume, Erhaltungsschnitt im Spätwinter)
+
+## Dienstleistungszentren Ländlicher Raum Rheinland-Pfalz (DLR)
+
+- [Apfelsorten für den Hausgarten: Robust, geschmackvoll und vielfältig (Gartenratgeber 10/2012)](https://www.gartenakademie.rlp.de/Internet/global/Themen.nsf/%28Web_P_GA_XP_Kat_UKat%29/78C93C3B55319071C1257A92004592EF/$FILE/Neumüller-Apfelsorten_fuer_den_Hausgarten_11_2012.pdf) (Gartenakademie Rheinland-Pfalz, Beitrag des Bayerischen Obstzentrums), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Äpfel ernten und einlagern)
+- [Die Kirschessigfliege – Informationen und Empfehlungen, abgeändert für den Hausgarten](https://www.gartenakademie.rlp.de/Internet/global/Themen.nsf/%28Web_P_GA_XP_Kat_UKat%29/BCEEE2950CA9345EC125800500358BFF/$FILE/Kirschessigfliege.compressed.pdf) (Institut für Phytomedizin, Gartenakademie Rheinland-Pfalz), abgerufen am 02.12.2026  
+  Genutzt für: Herbsthimbeere (Kirschessigfliege überwachen); Brombeere (Kirschessigfliege überwachen)
+- [Schnitt der Obstgehölze: Pfirsiche als Hohlkrone](https://www.gartenakademie.rlp.de/Internet/global/Themen.nsf/%28Web_P_GA_XP_Kat_UKat%29/3F10AF5D573AF46AC1257706004D76EC/$FILE/Schnitt%20Pfirsich%20ok.pdf) (Gartenakademie Rheinland-Pfalz), abgerufen am 02.12.2026  
+  Genutzt für: Pfirsich (Fruchtholzschnitt zur Blüte, Düngen Anfang März)
+
+## Hauenstein AG, Baumschule (Aktion von JardinSuisse, pflanzanleitungen.ch)
+
+- [Wie pflanze ich … Kiwis (Pflanzanleitung)](https://www.hauenstein-rafz.ch/hauenstein-wAssets/docs/pflanzenanleitungen/kiwi.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Kiwi (Austrieb auf Spätfrost beobachten, Kompost und Mulch, Gießen bei Trockenheit, Kiwis ernten und nachreifen, Stammfuß schützen); Kiwibeere (Austrieb auf Spätfrost beobachten, Gießen und Fuß beschatten, Sommerschnitt der Fruchttriebe)
+
+## Landesbetrieb Straßenwesen Brandenburg
+
+- [Empfehlungen für die Verwendung von Wildobst für Kompensationspflanzungen (Steckbrief Kirschpflaume)](https://www.ls.brandenburg.de/sixcms/media.php/9/Wildobstkatalog%20Endfassung%2005_2011.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Kirschzwetschge (Kirschpflaume) (Krone bei Bedarf auslichten, Gespinstmotten-Nester entfernen, Baumscheibe offen halten, jung gießen, Im Herbst pflanzen, Kirschpflaumen ernten)
+
+## Landeshauptstadt Stuttgart, Beratungsstelle für Obstbau
+
+- [Der Frostspanner](https://www.stuttgart.de/medien/ibs/frostspanner22.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Birne (Leimring gegen Frostspanner)
+- [Moderne Kulturtechnik bei Strauchbeeren (Stand 11/26)](https://www.stuttgart.de/medien/ibs/moderne_kulturtechnik_von_strauchbeeren26.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Rote Johannisbeere (Mulchen und Gießen); Schwarze Johannisbeere (Mulchen und Gießen); Stachelbeere (Düngen mit Kompost, Mulchen und Gießen)
+
+## Landwirtschaftskammer Schleswig-Holstein
+
+- [Amerikanischer Stachelbeermehltau](https://www.lksh.de/fileadmin/PDFs/Gartenbau/Amerikanischer_Stachelbeermehltau.pdf) (Pflanzenschutzdienst), abgerufen am 02.12.2026  
+  Genutzt für: Schwarze Johannisbeere (Auf Mehltau achten); Stachelbeere (Düngen mit Kompost, Mehltau-Triebspitzen entfernen, Befallene Triebspitzen im Herbst schneiden)
+- [Erkrankungen der Himbeeren](https://www.lksh.de/fileadmin/PDFs/Gartenbau/Himbeere_Erkrankungen.pdf) (Pflanzenschutz), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Abgetragene Ruten nach der Ernte entfernen, Mulchen und maßvoll düngen, Bei Trockenheit gleichmäßig gießen, Himbeerkäfer abklopfen, Junge Ruten auf Rutenkrankheit prüfen, Auf Wurzelfäule achten); Herbsthimbeere (Auf Wurzelfäule achten)
+- [Gespinstmotten](https://www.lksh.de/fileadmin/PDFs/Gartenbau/Gespinstmotten.pdf) (Pflanzenschutz), abgerufen am 02.12.2026  
+  Genutzt für: Kirschzwetschge (Kirschpflaume) (Fruchtmumien und Gespinstmotten-Gelege entfernen, Gespinstmotten-Nester entfernen)
+- [Haselnussbohrer (Curculio nucum)](https://www.lksh.de/fileadmin/PDFs/Gartenbau/Haselnussbohrer.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Haselnuss (Haselnussbohrer abklopfen, Befallene Nüsse auflesen, Herbsthygiene unter dem Strauch, Haselnüsse ernten)
+- [Johannisbeergallmilbe (Cecidophyopsis ribis)](https://www.lksh.de/fileadmin/PDFs/Gartenbau/Johannisbeergallmilbe.pdf) (Pflanzenschutzdienst), abgerufen am 02.12.2026  
+  Genutzt für: Schwarze Johannisbeere (Rundknospen ausbrechen)
+- [Krankheiten und Schädlinge an Walnuss](https://www.lksh.de/fileadmin/PDFs/Gartenbau/Walnuss.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Walnuss (Boden gegen Walnussfruchtfliege abdecken, Befallene Nüsse aufsammeln, Falllaub und kranke Früchte entfernen)
+- [Stachelbeerblattwespen (Nematus ribesii)](https://www.lksh.de/fileadmin/PDFs/Gartenbau/Stachelbeerblattwespen.pdf) (Pflanzenschutzdienst), abgerufen am 02.12.2026  
+  Genutzt für: Stachelbeere (Stachelbeerblattwespe kontrollieren)
+
+## Sächsisches Landesamt für Umwelt, Landwirtschaft und Geologie (LfULG)
+
+- [Anbau von Kiwis im Garten](https://publikationen.sachsen.de/bdb/artikel/25125/documents/34770), abgerufen am 02.12.2026  
+  Genutzt für: Kiwi (Pflanzung mit Befruchter, Austrieb auf Spätfrost beobachten, Kompost und Mulch, Gießen bei Trockenheit, Sommerschnitt der Fruchttriebe, Stammfuß schützen, Winterschnitt vor dem Saftfluss); Kiwibeere (Kompost und Mulch, Austrieb auf Spätfrost beobachten, Schildläuse abkratzen)
+- [Anbau von Pfirsichen und Aprikosen im Kleingarten](https://publikationen.sachsen.de/bdb/artikel/13407/documents/15182) (Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Kirschzwetschge (Kirschpflaume) (Krone bei Bedarf auslichten); Pfirsich (Fruchtholzschnitt zur Blüte, Früchte ausdünnen, Baumscheibe mulchen, bei Trockenheit gießen, Sommerschnitt und Verjüngung nach der Ernte, Pfirsiche ernten)
+- [Bakterieller Feuerbrand – Verhalten bei Verdacht auf Befall](https://landwirtschaft.sachsen.de/download/220630_Merkblatt_Feuerbrand.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Birne (Auf Feuerbrand achten)
+- [Bekämpfung von Monilia-Spitzendürre (Pflanzenschutzhinweis)](https://www.gartenakademie.sachsen.de/download/3_Gegenmassnahmen_bei_Monilia_Spitzenduerre.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Sauerkirsche (Monilia-Spitzendürre ausschneiden, Fruchtmumien und dürre Zweige entfernen); Kirschzwetschge (Kirschpflaume) (Krone bei Bedarf auslichten)
+- [Bessere Äpfel durch Handausdünnung (Gartentipp Juni 2023)](https://www.gartenakademie.sachsen.de/download/Bessere_Aepfel_durch_Handausduennung.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Früchte ausdünnen)
+- [Brombeeren im Garten](https://publikationen.sachsen.de/bdb/artikel/13623/documents/32842), abgerufen am 02.12.2026  
+  Genutzt für: Brombeere (Geiztriebe einkürzen, Abgetragene Ruten entfernen, Jungruten auslichten, Jungruten fächerförmig aufbinden, Im zeitigen Frühjahr düngen, Mulchen und bei Trockenheit gießen, Ruten vor starkem Frost schützen)
+- [Der Pflanzschnitt von Obstgehölzen – Besonderheiten bei Spindelerziehung und Pfirsich (Gartentipp)](https://www.gartenakademie.sachsen.de/download/Pflanzschnitt_bei_Obstgehoelzen.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Erziehungsschnitt junger Bäume)
+- [Ernteterminbestimmung und Lagerung von Äpfeln (Gartentipp August 2017)](https://www.gartenakademie.sachsen.de/download/Ernteterminbestimmung_und_Lagerung_bei_Aepfeln.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Äpfel ernten und einlagern)
+- [Gartentipp: Himbeeranbau im Garten](https://www.gartenakademie.sachsen.de/download/Himbeeranbau.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Tragruten am Draht anbinden, Auf Wurzelfäule achten); Herbsthimbeere (Auf Wurzelfäule achten)
+- [Gartentipp: Pflege von Himbeeren im Garten](https://www.gartenakademie.sachsen.de/download/Pflege_von_Himbeeren.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Zu lange Ruten einkürzen und nachlichten, Mulchen und maßvoll düngen); Herbsthimbeere (Alle Ruten bodennah abschneiden, Mulchen, düngen und gießen)
+- [Haselnüsse – knackig, schön (Gartentipp Februar 2023)](https://www.gartenakademie.sachsen.de/download/Gartentipp_Februar_2023.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Haselnuss (Strauch auslichten, Wurzelschosser entfernen, Mit Kompost versorgen)
+- [Kulturheidelbeeren im Garten](https://publikationen.sachsen.de/bdb/artikel/13801/documents/40481), abgerufen am 02.12.2026  
+  Genutzt für: Kulturheidelbeere (Jährlicher Erhaltungsschnitt, Alte Triebe bodennah auslichten, Im Pflanzjahr Blüten entfernen, Sauren Boden erhalten und mulchen, Kalkfrei düngen, Mit Regenwasser gießen, Netz gegen Vögel und Kirschessigfliege, Heidelbeeren ernten)
+- [Pflanzenschutzhinweis: Absterben bei Himbeerruten](https://www.gartenakademie.sachsen.de/download/7_Absterben_bei_Himbeerruten.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Abgetragene Ruten nach der Ernte entfernen, Zu lange Ruten einkürzen und nachlichten, Mulchen und maßvoll düngen, Bei Trockenheit gleichmäßig gießen, Junge Ruten auf Rutenkrankheit prüfen)
+- [Pflanzung von Johannisbeeren im Garten (Gartentipp Februar 2020)](https://www.gartenakademie.sachsen.de/download/Pflanzung_von_Johannisbeeren.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Rote Johannisbeere (Pflanzung und Pflanzschnitt, Mulchen und Gießen, Erneuerungsschnitt nach der Ernte); Schwarze Johannisbeere (Mulchen und Gießen, Säulenrost kontrollieren, Erneuerungsschnitt nach der Ernte)
+- [Rutenkrankheiten an Himbeeren und Brombeeren](https://publikationen.sachsen.de/bdb/artikel/13922/documents/16314) (Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Mulchen und maßvoll düngen, Bei Trockenheit gleichmäßig gießen, Junge Ruten auf Rutenkrankheit prüfen, Auf Wurzelfäule achten); Herbsthimbeere (Mulchen, düngen und gießen, Auf Wurzelfäule achten); Brombeere (Im zeitigen Frühjahr düngen)
+- [Sauerkirschen im Garten](https://publikationen.sachsen.de/bdb/artikel/13958/documents/36748), abgerufen am 02.12.2026  
+  Genutzt für: Sauerkirsche (Schnitt hängender Sorten (Schattenmorelle-Typ), Auslichten aufrecht wachsender Sorten, Düngen im Frühjahr, Baumscheibe pflegen, bei Trockenheit gießen, Sauerkirschen ernten)
+- [Schnitt von Apfelbäumen (Lehrgang im Obstgehölzschnitt)](https://publikationen.sachsen.de/bdb/artikel/41193/documents/62866) (Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Erziehungsschnitt junger Bäume, Erhaltungsschnitt im Spätwinter, Sommerschnitt nach Triebabschluss); Birne (Erziehungsschnitt junger Bäume, Erhaltungsschnitt im Spätwinter)
+- [Sommerschnitt bei Kernobst (Gartentipp August 2014)](https://www.gartenakademie.sachsen.de/download/Sommerschnitt_bei_Kernobst.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Apfel (Sommerschnitt nach Triebabschluss); Birne (Konkurrenz- und Wassertriebe ausreißen)
+- [Sommerzeit ist Steinobstzeit (Gartentipp 2018)](https://www.gartenakademie.sachsen.de/download/Sommerzeit_ist_Steinobstzeit.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Süßkirsche (Sommerschnitt nach der Ernte, Früchte vor Vögeln und Platzen schützen, Süßkirschen ernten); Pfirsich (Kräuselkrankheit beim Knospenschwellen vorbeugen)
+- [Stammpflege bei Obstgehölzen im Frühjahr (Pflanzenschutzhinweis)](https://www.gartenakademie.sachsen.de/download/1_Stammpflege_bei_Obstgehoelzen.pdf) (Sächsische Gartenakademie), abgerufen am 02.12.2026  
+  Genutzt für: Birne (Leimring gegen Frostspanner)
+- [Süßkirschen im Garten](https://publikationen.sachsen.de/bdb/artikel/13550/documents/75438), abgerufen am 02.12.2026  
+  Genutzt für: Süßkirsche (Jungbaum als Spindel formieren, Sommerschnitt nach der Ernte, Düngen im Frühjahr, Baumscheibe mulchen, bei Trockenheit gießen, Kirschfruchtfliege abwehren, Früchte vor Vögeln und Platzen schützen, Süßkirschen ernten)
+
+## Umweltbundesamt
+
+- [Pflanzenschutz im Obstgarten: Beeren](https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/pflanzenschutz-im-obstgarten-beeren), abgerufen am 02.12.2026  
+  Genutzt für: Sommerhimbeere (Bei Trockenheit gleichmäßig gießen, Himbeerkäfer abklopfen); Herbsthimbeere (Mulchen, düngen und gießen, Kirschessigfliege überwachen); Brombeere (Abgetragene Ruten entfernen, Jungruten auslichten, Mulchen und bei Trockenheit gießen, Auf Brombeermilbe achten)
+
+## Universität Hohenheim, Hohenheimer Gärten
+
+- [Hohenheimer Gärten: Die Kirschpflaume (Was blüht uns im Februar 2019)](https://gaerten.uni-hohenheim.de/fileadmin/einrichtungen/gartenbau/pdf_dateien/Was_blueht_uns/19-02_Was_blu__ht_uns_im_Februar_2019.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Kirschzwetschge (Kirschpflaume) (Baumscheibe offen halten, jung gießen, Kirschpflaumen ernten)
+
+## Universität Kassel, Fachgebiet Agroforst / NuPiWi
+
+- [Haselnuss-Einsteiger – Online-Veranstaltung des Projekts NuPiWi (27.11.2025)](https://www.uni-kassel.de/forschung/files/agroforst/pdf/Veranstaltungen/2025-11-27-Haselnuss-Anbau_f%C3%BCr_Neueinsteiger.pdf), abgerufen am 02.12.2026  
+  Genutzt für: Haselnuss (Junge Sträucher gießen, Haselnüsse ernten)
